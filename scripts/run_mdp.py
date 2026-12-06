@@ -29,7 +29,7 @@ HAND_PICKED = [
     State(Battery.LOW, Zone.PICK, QueueLevel.LONG, Congestion.LOW),
     State(Battery.HIGH, Zone.PICK, QueueLevel.LONG, Congestion.HIGH),
     State(Battery.HIGH, Zone.DOCK, QueueLevel.EMPTY, Congestion.LOW),
-    State(Battery.EMPTY, Zone.PICK, QueueLevel.SHORT, Congestion.LOW),
+    State(Battery.EMPTY, Zone.DOCK, QueueLevel.SHORT, Congestion.LOW),
 ]
 
 
@@ -88,6 +88,7 @@ def main():
             "gamma": sweep("gamma", [0.5, 0.8, 0.9, 0.95, 0.99]),
             "drain_pick": sweep("drain_pick", [0.3, 0.45, 0.6, 0.75, 0.9]),
             "order_reward": sweep("order_reward", [5.0, 10.0, 20.0, 40.0]),
+            "battery_died_penalty": sweep("battery_died_penalty", [0.0, 5.0, 25.0, 50.0]),
         }
         rows = [r for rs in sweeps.values() for r in rs]
         with (out / "sensitivity.csv").open("w", newline="") as f:

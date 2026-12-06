@@ -3,10 +3,10 @@
   "n_actions": 4,
   "gamma": 0.95,
   "theta": 1e-06,
-  "vi_sweeps": 223,
-  "pi_steps": 6,
+  "vi_sweeps": 222,
+  "pi_steps": 5,
   "policies_agree": true,
-  "max_value_gap": 1.8153844052903878e-05,
+  "max_value_gap": 1.8064760695324367e-05,
   "params": {
     "gamma": 0.95,
     "p_arrival": 0.35,
@@ -26,7 +26,6 @@
     "backlog_cost": 1.0,
     "move_cost": 0.5,
     "recharge_cost": 0.5,
-    "depletion_penalty": 15.0,
-    "stranded_penalty": 10.0
+    "battery_died_penalty": 25.0
   }
 }

@@ -42,8 +42,8 @@ class WarehouseParams:
     backlog_cost: float = 1.0        # per queue level per step (idle orders)
     move_cost: float = 0.5           # energy/time of PICK or REPOSITION
     recharge_cost: float = 0.5       # dock time while charging
-    depletion_penalty: float = 15.0  # battery hits EMPTY during a step (battery risk)
-    stranded_penalty: float = 10.0   # trying to fly / sitting EMPTY away from dock (rescue)
+    battery_died_penalty: float = 25.0  # battery hits EMPTY away from the dock:
+                                        # order lost + rescue tow back to the dock, one event
 
 
 STATES: List[State] = [State(b, z, q, c) for b, z, q, c in
@@ -58,24 +58,33 @@ def _action_effects(s: State, a: Action, p: WarehouseParams):
 
     # --- battery EMPTY: the drone can't fly ----------------------------------
     if b == Battery.EMPTY:
-        if a == Action.RECHARGE and z == Zone.DOCK:
+        if z != Zone.DOCK:
+            # Not reachable by transitions (a drone that dies away from the dock
+            # is towed in the same step, see drained()). Kept so every state has
+            # actions, e.g. if the simulator starts here: tow it home. Trying to
+            # fly also wastes a move.
+            extra = p.move_cost if a in (Action.PICK, Action.REPOSITION) else 0.0
+            yield 1.0, b, Zone.DOCK, False, -p.battery_died_penalty - extra
+        elif a == Action.RECHARGE:
             yield p.charge_rate, Battery.LOW, z, False, -p.recharge_cost
             yield 1 - p.charge_rate, b, z, False, -p.recharge_cost
-        elif a == Action.WAIT and z == Zone.DOCK:
+        elif a == Action.WAIT:
             yield 1.0, b, z, False, 0.0
-        elif a in (Action.PICK, Action.REPOSITION):
-            # attempted flight fails; rescue crew tows it to the dock
-            yield 1.0, b, Zone.DOCK, False, -p.stranded_penalty - p.move_cost
         else:
-            # RECHARGE / WAIT away from the dock: rescue crew tows it to the dock
-            yield 1.0, b, Zone.DOCK, False, -p.stranded_penalty
+            # PICK / REPOSITION at the dock with no charge: the flight fails
+            yield 1.0, b, z, False, -p.move_cost
         return
 
     def drained(prob_drain, zone_after, completed, reward):
-        # drain one level with prob_drain; hitting EMPTY loses the order + penalty
+        # Drain one level with prob_drain. Hitting EMPTY away from the dock is a
+        # single "battery died" event: the order is lost and the drone is towed
+        # back to the dock in the same step. Hitting EMPTY at the dock (only
+        # possible with WAIT) needs no tow and has no penalty.
         nb = Battery(b - 1)
-        if nb == Battery.EMPTY:
-            yield prob_drain, nb, zone_after, False, reward - p.depletion_penalty
+        if nb == Battery.EMPTY and zone_after != Zone.DOCK:
+            yield prob_drain, nb, Zone.DOCK, False, reward - p.battery_died_penalty
+        elif nb == Battery.EMPTY:
+            yield prob_drain, nb, zone_after, False, reward
         else:
             yield prob_drain, nb, zone_after, completed, reward
         yield 1 - prob_drain, b, zone_after, completed, reward

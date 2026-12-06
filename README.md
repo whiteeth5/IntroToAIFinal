@@ -45,11 +45,12 @@ battery EMPTY/LOW/MEDIUM/HIGH × zone DOCK/TRANSIT/PICK × queue EMPTY/SHORT/LON
 **Transitions** per step: action effect (battery drain, move, order completion) →
 order arrival (p = 0.35) → congestion Markov chain (LOW→HIGH 0.2, HIGH→LOW 0.4).
 Pick success depends on zone (0.3 / 0.6 / 0.9) and is ×0.6 in congestion.
-EMPTY battery away from the dock means a rescue tow.
+If the battery hits EMPTY away from the dock, that is one "battery died" event:
+the order in progress is lost and the drone is towed back to the dock in the same step.
 
 **Rewards** +10 per on-time order (+4 if the queue was LONG, i.e. late), −1 per
-queue level per step (idle backlog), −0.5 for flying or charging, −15 when the
-battery hits EMPTY, −10 for a rescue tow. **gamma = 0.95**.
+queue level per step (idle backlog), −0.5 for flying or charging, −25 when the
+battery dies away from the dock (lost order + tow, charged once). **gamma = 0.95**.
 
 Raw outcomes that land in the same `s'` with different rewards are merged into
 `P(s'|s,a)` and `R(s,a,s') = E[r | s,a,s']`; this keeps every expected value,
@@ -59,8 +60,8 @@ so the optimal policy is unchanged.
 
 | | |
 |---|---|
-| Value Iteration | **223 sweeps**, stop when max\|V_k+1 − V_k\| < **1e-6** |
-| Policy Iteration | **6 improvement steps** (exact linear-solve evaluation, start = all PICK) |
+| Value Iteration | **222 sweeps**, stop when max\|V_k+1 − V_k\| < **1e-6** |
+| Policy Iteration | **5 improvement steps** (exact linear-solve evaluation, start = all PICK) |
 | Same optimal policy? | **Yes**, all 72 states; max value gap 1.8e-5 (≤ θγ/(1−γ) bound) |
 
 Policy highlights: always RECHARGE at LOW battery; at MEDIUM battery it already
@@ -70,8 +71,9 @@ waiting; WAIT out congestion when the queue is LONG and HIGH battery is in the p
 Sensitivity (`results/mdp/sensitivity.png`, `.csv`): higher gamma makes the
 robot recharge earlier (MEDIUM-battery recharges 3 → 6 → 9 → 9 → 10 for
 gamma 0.5 → 0.99); gamma 0.5 changes 15 of 72 actions vs baseline. Pick drain
-probability and order reward shift only 0–5 states. Depletion penalty in 5–30
-changes nothing because the optimal policy never lets the battery run out.
+probability and order reward shift only 0–5 states. The battery-died penalty
+changes nothing from 5 to 50 because the optimal policy never lets the battery run
+out; only at 0 does it stop recharging in 3 LOW-battery states.
 
 ### MDP Explorer check
 

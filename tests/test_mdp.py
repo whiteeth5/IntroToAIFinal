@@ -145,3 +145,19 @@ def test_env_is_reproducible():
     a, b = WarehouseEnv(seed=7), WarehouseEnv(seed=7)
     for act in [Action.PICK, Action.WAIT, Action.REPOSITION] * 10:
         assert a.step(s, act) == b.step(s, act)
+
+
+# ------------------------------------------------------- battery-died event
+def test_battery_died_is_one_event_with_same_step_tow():
+    p = WarehouseParams()
+    s = State(Battery.LOW, Zone.PICK, QueueLevel.SHORT, Congestion.LOW)
+    died = [(pr, s2, r) for pr, s2, r in outcomes(s, Action.PICK, p) if s2.battery == Battery.EMPTY]
+    assert died, "PICK at LOW battery should be able to run the battery out"
+    for _, s2, r in died:
+        assert s2.zone == Zone.DOCK                      # towed in the same step
+        assert r == pytest.approx(-p.move_cost - p.backlog_cost - p.battery_died_penalty)
+
+
+def test_empty_away_from_dock_is_unreachable(mdp):
+    away = [mdp.s_index[s] for s in STATES if s.battery == Battery.EMPTY and s.zone != Zone.DOCK]
+    assert mdp.P[:, :, away].sum() == 0
