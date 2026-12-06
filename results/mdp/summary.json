@@ -1,0 +1,32 @@
+{
+  "n_states": 72,
+  "n_actions": 4,
+  "gamma": 0.95,
+  "theta": 1e-06,
+  "vi_sweeps": 223,
+  "pi_steps": 6,
+  "policies_agree": true,
+  "max_value_gap": 1.8153844052903878e-05,
+  "params": {
+    "gamma": 0.95,
+    "p_arrival": 0.35,
+    "p_congest": 0.2,
+    "p_clear": 0.4,
+    "pick_success_dock": 0.3,
+    "pick_success_transit": 0.6,
+    "pick_success_pick": 0.9,
+    "congestion_factor": 0.6,
+    "drain_pick": 0.6,
+    "drain_pick_congested": 0.8,
+    "drain_reposition": 0.4,
+    "drain_wait": 0.05,
+    "charge_rate": 0.9,
+    "order_reward": 10.0,
+    "late_order_reward": 4.0,
+    "backlog_cost": 1.0,
+    "move_cost": 0.5,
+    "recharge_cost": 0.5,
+    "depletion_penalty": 15.0,
+    "stranded_penalty": 10.0
+  }
+}

@@ -1,0 +1,9355 @@
+{
+ "gamma": 0.95,
+ "states": [
+  "B0-D-Q0-C0",
+  "B0-D-Q0-C1",
+  "B0-D-Q1-C0",
+  "B0-D-Q1-C1",
+  "B0-D-Q2-C0",
+  "B0-D-Q2-C1",
+  "B0-T-Q0-C0",
+  "B0-T-Q0-C1",
+  "B0-T-Q1-C0",
+  "B0-T-Q1-C1",
+  "B0-T-Q2-C0",
+  "B0-T-Q2-C1",
+  "B0-P-Q0-C0",
+  "B0-P-Q0-C1",
+  "B0-P-Q1-C0",
+  "B0-P-Q1-C1",
+  "B0-P-Q2-C0",
+  "B0-P-Q2-C1",
+  "B1-D-Q0-C0",
+  "B1-D-Q0-C1",
+  "B1-D-Q1-C0",
+  "B1-D-Q1-C1",
+  "B1-D-Q2-C0",
+  "B1-D-Q2-C1",
+  "B1-T-Q0-C0",
+  "B1-T-Q0-C1",
+  "B1-T-Q1-C0",
+  "B1-T-Q1-C1",
+  "B1-T-Q2-C0",
+  "B1-T-Q2-C1",
+  "B1-P-Q0-C0",
+  "B1-P-Q0-C1",
+  "B1-P-Q1-C0",
+  "B1-P-Q1-C1",
+  "B1-P-Q2-C0",
+  "B1-P-Q2-C1",
+  "B2-D-Q0-C0",
+  "B2-D-Q0-C1",
+  "B2-D-Q1-C0",
+  "B2-D-Q1-C1",
+  "B2-D-Q2-C0",
+  "B2-D-Q2-C1",
+  "B2-T-Q0-C0",
+  "B2-T-Q0-C1",
+  "B2-T-Q1-C0",
+  "B2-T-Q1-C1",
+  "B2-T-Q2-C0",
+  "B2-T-Q2-C1",
+  "B2-P-Q0-C0",
+  "B2-P-Q0-C1",
+  "B2-P-Q1-C0",
+  "B2-P-Q1-C1",
+  "B2-P-Q2-C0",
+  "B2-P-Q2-C1",
+  "B3-D-Q0-C0",
+  "B3-D-Q0-C1",
+  "B3-D-Q1-C0",
+  "B3-D-Q1-C1",
+  "B3-D-Q2-C0",
+  "B3-D-Q2-C1",
+  "B3-T-Q0-C0",
+  "B3-T-Q0-C1",
+  "B3-T-Q1-C0",
+  "B3-T-Q1-C1",
+  "B3-T-Q2-C0",
+  "B3-T-Q2-C1",
+  "B3-P-Q0-C0",
+  "B3-P-Q0-C1",
+  "B3-P-Q1-C0",
+  "B3-P-Q1-C1",
+  "B3-P-Q2-C0",
+  "B3-P-Q2-C1"
+ ],
+ "actions": [
+  "pick",
+  "reposition",
+  "recharge",
+  "wait"
+ ],
+ "transitions": {
+  "B0-D-Q0-C0": {
+   "pick": [
+    {
+     "next_state": "B0-D-Q0-C0",
+     "probability": 0.52,
+     "reward": -10.5
+    },
+    {
+     "next_state": "B0-D-Q0-C1",
+     "probability": 0.13,
+     "reward": -10.5
+    },
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.28,
+     "reward": -10.5
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.07,
+     "reward": -10.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B0-D-Q0-C0",
+     "probability": 0.52,
+     "reward": -10.5
+    },
+    {
+     "next_state": "B0-D-Q0-C1",
+     "probability": 0.13,
+     "reward": -10.5
+    },
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.28,
+     "reward": -10.5
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.07,
+     "reward": -10.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B0-D-Q0-C0",
+     "probability": 0.052,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B0-D-Q0-C1",
+     "probability": 0.013,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.028,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.007,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-D-Q0-C0",
+     "probability": 0.468,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-D-Q0-C1",
+     "probability": 0.117,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-D-Q1-C0",
+     "probability": 0.252,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-D-Q1-C1",
+     "probability": 0.063,
+     "reward": -0.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B0-D-Q0-C0",
+     "probability": 0.52,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B0-D-Q0-C1",
+     "probability": 0.13,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.28,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.07,
+     "reward": 0.0
+    }
+   ]
+  },
+  "B0-D-Q0-C1": {
+   "pick": [
+    {
+     "next_state": "B0-D-Q0-C0",
+     "probability": 0.26,
+     "reward": -10.5
+    },
+    {
+     "next_state": "B0-D-Q0-C1",
+     "probability": 0.39,
+     "reward": -10.5
+    },
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.14,
+     "reward": -10.5
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.21,
+     "reward": -10.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B0-D-Q0-C0",
+     "probability": 0.26,
+     "reward": -10.5
+    },
+    {
+     "next_state": "B0-D-Q0-C1",
+     "probability": 0.39,
+     "reward": -10.5
+    },
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.14,
+     "reward": -10.5
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.21,
+     "reward": -10.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B0-D-Q0-C0",
+     "probability": 0.026,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B0-D-Q0-C1",
+     "probability": 0.039,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.014,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.021,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-D-Q0-C0",
+     "probability": 0.234,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-D-Q0-C1",
+     "probability": 0.351,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-D-Q1-C0",
+     "probability": 0.126,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-D-Q1-C1",
+     "probability": 0.189,
+     "reward": -0.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B0-D-Q0-C0",
+     "probability": 0.26,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B0-D-Q0-C1",
+     "probability": 0.39,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.14,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.21,
+     "reward": 0.0
+    }
+   ]
+  },
+  "B0-D-Q1-C0": {
+   "pick": [
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.52,
+     "reward": -11.5
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.13,
+     "reward": -11.5
+    },
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.28,
+     "reward": -11.5
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.07,
+     "reward": -11.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.52,
+     "reward": -11.5
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.13,
+     "reward": -11.5
+    },
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.28,
+     "reward": -11.5
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.07,
+     "reward": -11.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.052,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.013,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.028,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.007,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-D-Q1-C0",
+     "probability": 0.468,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-D-Q1-C1",
+     "probability": 0.117,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-D-Q2-C0",
+     "probability": 0.252,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-D-Q2-C1",
+     "probability": 0.063,
+     "reward": -1.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.52,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.13,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.28,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.07,
+     "reward": -1.0
+    }
+   ]
+  },
+  "B0-D-Q1-C1": {
+   "pick": [
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.26,
+     "reward": -11.5
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.39,
+     "reward": -11.5
+    },
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.14,
+     "reward": -11.5
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.21,
+     "reward": -11.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.26,
+     "reward": -11.5
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.39,
+     "reward": -11.5
+    },
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.14,
+     "reward": -11.5
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.21,
+     "reward": -11.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.026,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.039,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.014,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.021,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-D-Q1-C0",
+     "probability": 0.234,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-D-Q1-C1",
+     "probability": 0.351,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-D-Q2-C0",
+     "probability": 0.126,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-D-Q2-C1",
+     "probability": 0.189,
+     "reward": -1.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.26,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.39,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.14,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.21,
+     "reward": -1.0
+    }
+   ]
+  },
+  "B0-D-Q2-C0": {
+   "pick": [
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.8,
+     "reward": -12.5
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.2,
+     "reward": -12.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.8,
+     "reward": -12.5
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.2,
+     "reward": -12.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.08,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.02,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B1-D-Q2-C0",
+     "probability": 0.72,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B1-D-Q2-C1",
+     "probability": 0.18,
+     "reward": -2.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.8,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.2,
+     "reward": -2.0
+    }
+   ]
+  },
+  "B0-D-Q2-C1": {
+   "pick": [
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.4,
+     "reward": -12.5
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.6,
+     "reward": -12.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.4,
+     "reward": -12.5
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.6,
+     "reward": -12.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.04,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.06,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B1-D-Q2-C0",
+     "probability": 0.36,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B1-D-Q2-C1",
+     "probability": 0.54,
+     "reward": -2.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.4,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.6,
+     "reward": -2.0
+    }
+   ]
+  },
+  "B0-T-Q0-C0": {
+   "pick": [
+    {
+     "next_state": "B0-D-Q0-C0",
+     "probability": 0.52,
+     "reward": -10.5
+    },
+    {
+     "next_state": "B0-D-Q0-C1",
+     "probability": 0.13,
+     "reward": -10.5
+    },
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.28,
+     "reward": -10.5
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.07,
+     "reward": -10.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B0-D-Q0-C0",
+     "probability": 0.52,
+     "reward": -10.5
+    },
+    {
+     "next_state": "B0-D-Q0-C1",
+     "probability": 0.13,
+     "reward": -10.5
+    },
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.28,
+     "reward": -10.5
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.07,
+     "reward": -10.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B0-D-Q0-C0",
+     "probability": 0.52,
+     "reward": -10.0
+    },
+    {
+     "next_state": "B0-D-Q0-C1",
+     "probability": 0.13,
+     "reward": -10.0
+    },
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.28,
+     "reward": -10.0
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.07,
+     "reward": -10.0
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B0-D-Q0-C0",
+     "probability": 0.52,
+     "reward": -10.0
+    },
+    {
+     "next_state": "B0-D-Q0-C1",
+     "probability": 0.13,
+     "reward": -10.0
+    },
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.28,
+     "reward": -10.0
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.07,
+     "reward": -10.0
+    }
+   ]
+  },
+  "B0-T-Q0-C1": {
+   "pick": [
+    {
+     "next_state": "B0-D-Q0-C0",
+     "probability": 0.26,
+     "reward": -10.5
+    },
+    {
+     "next_state": "B0-D-Q0-C1",
+     "probability": 0.39,
+     "reward": -10.5
+    },
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.14,
+     "reward": -10.5
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.21,
+     "reward": -10.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B0-D-Q0-C0",
+     "probability": 0.26,
+     "reward": -10.5
+    },
+    {
+     "next_state": "B0-D-Q0-C1",
+     "probability": 0.39,
+     "reward": -10.5
+    },
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.14,
+     "reward": -10.5
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.21,
+     "reward": -10.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B0-D-Q0-C0",
+     "probability": 0.26,
+     "reward": -10.0
+    },
+    {
+     "next_state": "B0-D-Q0-C1",
+     "probability": 0.39,
+     "reward": -10.0
+    },
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.14,
+     "reward": -10.0
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.21,
+     "reward": -10.0
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B0-D-Q0-C0",
+     "probability": 0.26,
+     "reward": -10.0
+    },
+    {
+     "next_state": "B0-D-Q0-C1",
+     "probability": 0.39,
+     "reward": -10.0
+    },
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.14,
+     "reward": -10.0
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.21,
+     "reward": -10.0
+    }
+   ]
+  },
+  "B0-T-Q1-C0": {
+   "pick": [
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.52,
+     "reward": -11.5
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.13,
+     "reward": -11.5
+    },
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.28,
+     "reward": -11.5
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.07,
+     "reward": -11.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.52,
+     "reward": -11.5
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.13,
+     "reward": -11.5
+    },
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.28,
+     "reward": -11.5
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.07,
+     "reward": -11.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.52,
+     "reward": -11.0
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.13,
+     "reward": -11.0
+    },
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.28,
+     "reward": -11.0
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.07,
+     "reward": -11.0
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.52,
+     "reward": -11.0
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.13,
+     "reward": -11.0
+    },
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.28,
+     "reward": -11.0
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.07,
+     "reward": -11.0
+    }
+   ]
+  },
+  "B0-T-Q1-C1": {
+   "pick": [
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.26,
+     "reward": -11.5
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.39,
+     "reward": -11.5
+    },
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.14,
+     "reward": -11.5
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.21,
+     "reward": -11.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.26,
+     "reward": -11.5
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.39,
+     "reward": -11.5
+    },
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.14,
+     "reward": -11.5
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.21,
+     "reward": -11.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.26,
+     "reward": -11.0
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.39,
+     "reward": -11.0
+    },
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.14,
+     "reward": -11.0
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.21,
+     "reward": -11.0
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.26,
+     "reward": -11.0
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.39,
+     "reward": -11.0
+    },
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.14,
+     "reward": -11.0
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.21,
+     "reward": -11.0
+    }
+   ]
+  },
+  "B0-T-Q2-C0": {
+   "pick": [
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.8,
+     "reward": -12.5
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.2,
+     "reward": -12.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.8,
+     "reward": -12.5
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.2,
+     "reward": -12.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.8,
+     "reward": -12.0
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.2,
+     "reward": -12.0
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.8,
+     "reward": -12.0
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.2,
+     "reward": -12.0
+    }
+   ]
+  },
+  "B0-T-Q2-C1": {
+   "pick": [
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.4,
+     "reward": -12.5
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.6,
+     "reward": -12.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.4,
+     "reward": -12.5
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.6,
+     "reward": -12.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.4,
+     "reward": -12.0
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.6,
+     "reward": -12.0
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.4,
+     "reward": -12.0
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.6,
+     "reward": -12.0
+    }
+   ]
+  },
+  "B0-P-Q0-C0": {
+   "pick": [
+    {
+     "next_state": "B0-D-Q0-C0",
+     "probability": 0.52,
+     "reward": -10.5
+    },
+    {
+     "next_state": "B0-D-Q0-C1",
+     "probability": 0.13,
+     "reward": -10.5
+    },
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.28,
+     "reward": -10.5
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.07,
+     "reward": -10.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B0-D-Q0-C0",
+     "probability": 0.52,
+     "reward": -10.5
+    },
+    {
+     "next_state": "B0-D-Q0-C1",
+     "probability": 0.13,
+     "reward": -10.5
+    },
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.28,
+     "reward": -10.5
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.07,
+     "reward": -10.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B0-D-Q0-C0",
+     "probability": 0.52,
+     "reward": -10.0
+    },
+    {
+     "next_state": "B0-D-Q0-C1",
+     "probability": 0.13,
+     "reward": -10.0
+    },
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.28,
+     "reward": -10.0
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.07,
+     "reward": -10.0
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B0-D-Q0-C0",
+     "probability": 0.52,
+     "reward": -10.0
+    },
+    {
+     "next_state": "B0-D-Q0-C1",
+     "probability": 0.13,
+     "reward": -10.0
+    },
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.28,
+     "reward": -10.0
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.07,
+     "reward": -10.0
+    }
+   ]
+  },
+  "B0-P-Q0-C1": {
+   "pick": [
+    {
+     "next_state": "B0-D-Q0-C0",
+     "probability": 0.26,
+     "reward": -10.5
+    },
+    {
+     "next_state": "B0-D-Q0-C1",
+     "probability": 0.39,
+     "reward": -10.5
+    },
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.14,
+     "reward": -10.5
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.21,
+     "reward": -10.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B0-D-Q0-C0",
+     "probability": 0.26,
+     "reward": -10.5
+    },
+    {
+     "next_state": "B0-D-Q0-C1",
+     "probability": 0.39,
+     "reward": -10.5
+    },
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.14,
+     "reward": -10.5
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.21,
+     "reward": -10.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B0-D-Q0-C0",
+     "probability": 0.26,
+     "reward": -10.0
+    },
+    {
+     "next_state": "B0-D-Q0-C1",
+     "probability": 0.39,
+     "reward": -10.0
+    },
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.14,
+     "reward": -10.0
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.21,
+     "reward": -10.0
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B0-D-Q0-C0",
+     "probability": 0.26,
+     "reward": -10.0
+    },
+    {
+     "next_state": "B0-D-Q0-C1",
+     "probability": 0.39,
+     "reward": -10.0
+    },
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.14,
+     "reward": -10.0
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.21,
+     "reward": -10.0
+    }
+   ]
+  },
+  "B0-P-Q1-C0": {
+   "pick": [
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.52,
+     "reward": -11.5
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.13,
+     "reward": -11.5
+    },
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.28,
+     "reward": -11.5
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.07,
+     "reward": -11.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.52,
+     "reward": -11.5
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.13,
+     "reward": -11.5
+    },
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.28,
+     "reward": -11.5
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.07,
+     "reward": -11.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.52,
+     "reward": -11.0
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.13,
+     "reward": -11.0
+    },
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.28,
+     "reward": -11.0
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.07,
+     "reward": -11.0
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.52,
+     "reward": -11.0
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.13,
+     "reward": -11.0
+    },
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.28,
+     "reward": -11.0
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.07,
+     "reward": -11.0
+    }
+   ]
+  },
+  "B0-P-Q1-C1": {
+   "pick": [
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.26,
+     "reward": -11.5
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.39,
+     "reward": -11.5
+    },
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.14,
+     "reward": -11.5
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.21,
+     "reward": -11.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.26,
+     "reward": -11.5
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.39,
+     "reward": -11.5
+    },
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.14,
+     "reward": -11.5
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.21,
+     "reward": -11.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.26,
+     "reward": -11.0
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.39,
+     "reward": -11.0
+    },
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.14,
+     "reward": -11.0
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.21,
+     "reward": -11.0
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.26,
+     "reward": -11.0
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.39,
+     "reward": -11.0
+    },
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.14,
+     "reward": -11.0
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.21,
+     "reward": -11.0
+    }
+   ]
+  },
+  "B0-P-Q2-C0": {
+   "pick": [
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.8,
+     "reward": -12.5
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.2,
+     "reward": -12.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.8,
+     "reward": -12.5
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.2,
+     "reward": -12.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.8,
+     "reward": -12.0
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.2,
+     "reward": -12.0
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.8,
+     "reward": -12.0
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.2,
+     "reward": -12.0
+    }
+   ]
+  },
+  "B0-P-Q2-C1": {
+   "pick": [
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.4,
+     "reward": -12.5
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.6,
+     "reward": -12.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.4,
+     "reward": -12.5
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.6,
+     "reward": -12.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.4,
+     "reward": -12.0
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.6,
+     "reward": -12.0
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.4,
+     "reward": -12.0
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.6,
+     "reward": -12.0
+    }
+   ]
+  },
+  "B1-D-Q0-C0": {
+   "pick": [
+    {
+     "next_state": "B0-D-Q0-C0",
+     "probability": 0.208,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B0-D-Q0-C1",
+     "probability": 0.052,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.112,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.028,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B1-D-Q0-C0",
+     "probability": 0.312,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-D-Q0-C1",
+     "probability": 0.078,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-D-Q1-C0",
+     "probability": 0.168,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-D-Q1-C1",
+     "probability": 0.042,
+     "reward": -0.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B0-T-Q0-C0",
+     "probability": 0.208,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B0-T-Q0-C1",
+     "probability": 0.052,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B0-T-Q1-C0",
+     "probability": 0.112,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B0-T-Q1-C1",
+     "probability": 0.028,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B1-T-Q0-C0",
+     "probability": 0.312,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-T-Q0-C1",
+     "probability": 0.078,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-T-Q1-C0",
+     "probability": 0.168,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-T-Q1-C1",
+     "probability": 0.042,
+     "reward": -0.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B1-D-Q0-C0",
+     "probability": 0.052,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-D-Q0-C1",
+     "probability": 0.013,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-D-Q1-C0",
+     "probability": 0.028,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-D-Q1-C1",
+     "probability": 0.007,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-D-Q0-C0",
+     "probability": 0.468,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-D-Q0-C1",
+     "probability": 0.117,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-D-Q1-C0",
+     "probability": 0.252,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-D-Q1-C1",
+     "probability": 0.063,
+     "reward": -0.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B0-D-Q0-C0",
+     "probability": 0.026,
+     "reward": -15.0
+    },
+    {
+     "next_state": "B0-D-Q0-C1",
+     "probability": 0.0065,
+     "reward": -15.0
+    },
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.014,
+     "reward": -15.0
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.0035,
+     "reward": -15.0
+    },
+    {
+     "next_state": "B1-D-Q0-C0",
+     "probability": 0.494,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B1-D-Q0-C1",
+     "probability": 0.1235,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B1-D-Q1-C0",
+     "probability": 0.266,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B1-D-Q1-C1",
+     "probability": 0.0665,
+     "reward": 0.0
+    }
+   ]
+  },
+  "B1-D-Q0-C1": {
+   "pick": [
+    {
+     "next_state": "B0-D-Q0-C0",
+     "probability": 0.104,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B0-D-Q0-C1",
+     "probability": 0.156,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.056,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.084,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B1-D-Q0-C0",
+     "probability": 0.156,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-D-Q0-C1",
+     "probability": 0.234,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-D-Q1-C0",
+     "probability": 0.084,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-D-Q1-C1",
+     "probability": 0.126,
+     "reward": -0.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B0-T-Q0-C0",
+     "probability": 0.104,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B0-T-Q0-C1",
+     "probability": 0.156,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B0-T-Q1-C0",
+     "probability": 0.056,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B0-T-Q1-C1",
+     "probability": 0.084,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B1-T-Q0-C0",
+     "probability": 0.156,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-T-Q0-C1",
+     "probability": 0.234,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-T-Q1-C0",
+     "probability": 0.084,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-T-Q1-C1",
+     "probability": 0.126,
+     "reward": -0.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B1-D-Q0-C0",
+     "probability": 0.026,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-D-Q0-C1",
+     "probability": 0.039,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-D-Q1-C0",
+     "probability": 0.014,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-D-Q1-C1",
+     "probability": 0.021,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-D-Q0-C0",
+     "probability": 0.234,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-D-Q0-C1",
+     "probability": 0.351,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-D-Q1-C0",
+     "probability": 0.126,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-D-Q1-C1",
+     "probability": 0.189,
+     "reward": -0.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B0-D-Q0-C0",
+     "probability": 0.013,
+     "reward": -15.0
+    },
+    {
+     "next_state": "B0-D-Q0-C1",
+     "probability": 0.0195,
+     "reward": -15.0
+    },
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.007,
+     "reward": -15.0
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.0105,
+     "reward": -15.0
+    },
+    {
+     "next_state": "B1-D-Q0-C0",
+     "probability": 0.247,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B1-D-Q0-C1",
+     "probability": 0.3705,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B1-D-Q1-C0",
+     "probability": 0.133,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B1-D-Q1-C1",
+     "probability": 0.1995,
+     "reward": 0.0
+    }
+   ]
+  },
+  "B1-D-Q1-C0": {
+   "pick": [
+    {
+     "next_state": "B0-P-Q1-C0",
+     "probability": 0.312,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B0-P-Q1-C1",
+     "probability": 0.078,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B0-P-Q2-C0",
+     "probability": 0.168,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B0-P-Q2-C1",
+     "probability": 0.042,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B1-P-Q0-C0",
+     "probability": 0.0624,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B1-P-Q0-C1",
+     "probability": 0.0156,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.1792,
+     "reward": 0.375
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.0448,
+     "reward": 0.375
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.0784,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.0196,
+     "reward": -1.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B0-T-Q1-C0",
+     "probability": 0.208,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B0-T-Q1-C1",
+     "probability": 0.052,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B0-T-Q2-C0",
+     "probability": 0.112,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B0-T-Q2-C1",
+     "probability": 0.028,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B1-T-Q1-C0",
+     "probability": 0.312,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-T-Q1-C1",
+     "probability": 0.078,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-T-Q2-C0",
+     "probability": 0.168,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-T-Q2-C1",
+     "probability": 0.042,
+     "reward": -1.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B1-D-Q1-C0",
+     "probability": 0.052,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-D-Q1-C1",
+     "probability": 0.013,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-D-Q2-C0",
+     "probability": 0.028,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-D-Q2-C1",
+     "probability": 0.007,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-D-Q1-C0",
+     "probability": 0.468,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-D-Q1-C1",
+     "probability": 0.117,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-D-Q2-C0",
+     "probability": 0.252,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-D-Q2-C1",
+     "probability": 0.063,
+     "reward": -1.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.026,
+     "reward": -16.0
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.0065,
+     "reward": -16.0
+    },
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.014,
+     "reward": -16.0
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.0035,
+     "reward": -16.0
+    },
+    {
+     "next_state": "B1-D-Q1-C0",
+     "probability": 0.494,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B1-D-Q1-C1",
+     "probability": 0.1235,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B1-D-Q2-C0",
+     "probability": 0.266,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B1-D-Q2-C1",
+     "probability": 0.0665,
+     "reward": -1.0
+    }
+   ]
+  },
+  "B1-D-Q1-C1": {
+   "pick": [
+    {
+     "next_state": "B0-P-Q1-C0",
+     "probability": 0.208,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B0-P-Q1-C1",
+     "probability": 0.312,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B0-P-Q2-C0",
+     "probability": 0.112,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B0-P-Q2-C1",
+     "probability": 0.168,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B1-P-Q0-C0",
+     "probability": 0.00936,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B1-P-Q0-C1",
+     "probability": 0.01404,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.04768,
+     "reward": -0.4429530201
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.07152,
+     "reward": -0.4429530201
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.02296,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.03444,
+     "reward": -1.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B0-T-Q1-C0",
+     "probability": 0.104,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B0-T-Q1-C1",
+     "probability": 0.156,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B0-T-Q2-C0",
+     "probability": 0.056,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B0-T-Q2-C1",
+     "probability": 0.084,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B1-T-Q1-C0",
+     "probability": 0.156,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-T-Q1-C1",
+     "probability": 0.234,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-T-Q2-C0",
+     "probability": 0.084,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-T-Q2-C1",
+     "probability": 0.126,
+     "reward": -1.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B1-D-Q1-C0",
+     "probability": 0.026,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-D-Q1-C1",
+     "probability": 0.039,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-D-Q2-C0",
+     "probability": 0.014,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-D-Q2-C1",
+     "probability": 0.021,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-D-Q1-C0",
+     "probability": 0.234,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-D-Q1-C1",
+     "probability": 0.351,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-D-Q2-C0",
+     "probability": 0.126,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-D-Q2-C1",
+     "probability": 0.189,
+     "reward": -1.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B0-D-Q1-C0",
+     "probability": 0.013,
+     "reward": -16.0
+    },
+    {
+     "next_state": "B0-D-Q1-C1",
+     "probability": 0.0195,
+     "reward": -16.0
+    },
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.007,
+     "reward": -16.0
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.0105,
+     "reward": -16.0
+    },
+    {
+     "next_state": "B1-D-Q1-C0",
+     "probability": 0.247,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B1-D-Q1-C1",
+     "probability": 0.3705,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B1-D-Q2-C0",
+     "probability": 0.133,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B1-D-Q2-C1",
+     "probability": 0.1995,
+     "reward": -1.0
+    }
+   ]
+  },
+  "B1-D-Q2-C0": {
+   "pick": [
+    {
+     "next_state": "B0-P-Q2-C0",
+     "probability": 0.48,
+     "reward": -17.5
+    },
+    {
+     "next_state": "B0-P-Q2-C1",
+     "probability": 0.12,
+     "reward": -17.5
+    },
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.0624,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.0156,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.2576,
+     "reward": -1.9782608696
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.0644,
+     "reward": -1.9782608696
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B0-T-Q2-C0",
+     "probability": 0.32,
+     "reward": -17.5
+    },
+    {
+     "next_state": "B0-T-Q2-C1",
+     "probability": 0.08,
+     "reward": -17.5
+    },
+    {
+     "next_state": "B1-T-Q2-C0",
+     "probability": 0.48,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B1-T-Q2-C1",
+     "probability": 0.12,
+     "reward": -2.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B1-D-Q2-C0",
+     "probability": 0.08,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B1-D-Q2-C1",
+     "probability": 0.02,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B2-D-Q2-C0",
+     "probability": 0.72,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B2-D-Q2-C1",
+     "probability": 0.18,
+     "reward": -2.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.04,
+     "reward": -17.0
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.01,
+     "reward": -17.0
+    },
+    {
+     "next_state": "B1-D-Q2-C0",
+     "probability": 0.76,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B1-D-Q2-C1",
+     "probability": 0.19,
+     "reward": -2.0
+    }
+   ]
+  },
+  "B1-D-Q2-C1": {
+   "pick": [
+    {
+     "next_state": "B0-P-Q2-C0",
+     "probability": 0.32,
+     "reward": -17.5
+    },
+    {
+     "next_state": "B0-P-Q2-C1",
+     "probability": 0.48,
+     "reward": -17.5
+    },
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.00936,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.01404,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.07064,
+     "reward": -2.2146092865
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.10596,
+     "reward": -2.2146092865
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B0-T-Q2-C0",
+     "probability": 0.16,
+     "reward": -17.5
+    },
+    {
+     "next_state": "B0-T-Q2-C1",
+     "probability": 0.24,
+     "reward": -17.5
+    },
+    {
+     "next_state": "B1-T-Q2-C0",
+     "probability": 0.24,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B1-T-Q2-C1",
+     "probability": 0.36,
+     "reward": -2.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B1-D-Q2-C0",
+     "probability": 0.04,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B1-D-Q2-C1",
+     "probability": 0.06,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B2-D-Q2-C0",
+     "probability": 0.36,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B2-D-Q2-C1",
+     "probability": 0.54,
+     "reward": -2.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B0-D-Q2-C0",
+     "probability": 0.02,
+     "reward": -17.0
+    },
+    {
+     "next_state": "B0-D-Q2-C1",
+     "probability": 0.03,
+     "reward": -17.0
+    },
+    {
+     "next_state": "B1-D-Q2-C0",
+     "probability": 0.38,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B1-D-Q2-C1",
+     "probability": 0.57,
+     "reward": -2.0
+    }
+   ]
+  },
+  "B1-T-Q0-C0": {
+   "pick": [
+    {
+     "next_state": "B0-T-Q0-C0",
+     "probability": 0.208,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B0-T-Q0-C1",
+     "probability": 0.052,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B0-T-Q1-C0",
+     "probability": 0.112,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B0-T-Q1-C1",
+     "probability": 0.028,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B1-T-Q0-C0",
+     "probability": 0.312,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-T-Q0-C1",
+     "probability": 0.078,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-T-Q1-C0",
+     "probability": 0.168,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-T-Q1-C1",
+     "probability": 0.042,
+     "reward": -0.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B0-P-Q0-C0",
+     "probability": 0.208,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B0-P-Q0-C1",
+     "probability": 0.052,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B0-P-Q1-C0",
+     "probability": 0.112,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B0-P-Q1-C1",
+     "probability": 0.028,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B1-P-Q0-C0",
+     "probability": 0.312,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-P-Q0-C1",
+     "probability": 0.078,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.168,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.042,
+     "reward": -0.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B1-D-Q0-C0",
+     "probability": 0.52,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-D-Q0-C1",
+     "probability": 0.13,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-D-Q1-C0",
+     "probability": 0.28,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-D-Q1-C1",
+     "probability": 0.07,
+     "reward": -0.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B0-T-Q0-C0",
+     "probability": 0.026,
+     "reward": -15.0
+    },
+    {
+     "next_state": "B0-T-Q0-C1",
+     "probability": 0.0065,
+     "reward": -15.0
+    },
+    {
+     "next_state": "B0-T-Q1-C0",
+     "probability": 0.014,
+     "reward": -15.0
+    },
+    {
+     "next_state": "B0-T-Q1-C1",
+     "probability": 0.0035,
+     "reward": -15.0
+    },
+    {
+     "next_state": "B1-T-Q0-C0",
+     "probability": 0.494,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B1-T-Q0-C1",
+     "probability": 0.1235,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B1-T-Q1-C0",
+     "probability": 0.266,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B1-T-Q1-C1",
+     "probability": 0.0665,
+     "reward": 0.0
+    }
+   ]
+  },
+  "B1-T-Q0-C1": {
+   "pick": [
+    {
+     "next_state": "B0-T-Q0-C0",
+     "probability": 0.104,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B0-T-Q0-C1",
+     "probability": 0.156,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B0-T-Q1-C0",
+     "probability": 0.056,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B0-T-Q1-C1",
+     "probability": 0.084,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B1-T-Q0-C0",
+     "probability": 0.156,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-T-Q0-C1",
+     "probability": 0.234,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-T-Q1-C0",
+     "probability": 0.084,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-T-Q1-C1",
+     "probability": 0.126,
+     "reward": -0.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B0-P-Q0-C0",
+     "probability": 0.104,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B0-P-Q0-C1",
+     "probability": 0.156,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B0-P-Q1-C0",
+     "probability": 0.056,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B0-P-Q1-C1",
+     "probability": 0.084,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B1-P-Q0-C0",
+     "probability": 0.156,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-P-Q0-C1",
+     "probability": 0.234,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.084,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.126,
+     "reward": -0.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B1-D-Q0-C0",
+     "probability": 0.26,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-D-Q0-C1",
+     "probability": 0.39,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-D-Q1-C0",
+     "probability": 0.14,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-D-Q1-C1",
+     "probability": 0.21,
+     "reward": -0.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B0-T-Q0-C0",
+     "probability": 0.013,
+     "reward": -15.0
+    },
+    {
+     "next_state": "B0-T-Q0-C1",
+     "probability": 0.0195,
+     "reward": -15.0
+    },
+    {
+     "next_state": "B0-T-Q1-C0",
+     "probability": 0.007,
+     "reward": -15.0
+    },
+    {
+     "next_state": "B0-T-Q1-C1",
+     "probability": 0.0105,
+     "reward": -15.0
+    },
+    {
+     "next_state": "B1-T-Q0-C0",
+     "probability": 0.247,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B1-T-Q0-C1",
+     "probability": 0.3705,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B1-T-Q1-C0",
+     "probability": 0.133,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B1-T-Q1-C1",
+     "probability": 0.1995,
+     "reward": 0.0
+    }
+   ]
+  },
+  "B1-T-Q1-C0": {
+   "pick": [
+    {
+     "next_state": "B0-P-Q1-C0",
+     "probability": 0.312,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B0-P-Q1-C1",
+     "probability": 0.078,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B0-P-Q2-C0",
+     "probability": 0.168,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B0-P-Q2-C1",
+     "probability": 0.042,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B1-P-Q0-C0",
+     "probability": 0.1248,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B1-P-Q0-C1",
+     "probability": 0.0312,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.1504,
+     "reward": 2.9680851064
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.0376,
+     "reward": 2.9680851064
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.0448,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.0112,
+     "reward": -1.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B0-P-Q1-C0",
+     "probability": 0.208,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B0-P-Q1-C1",
+     "probability": 0.052,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B0-P-Q2-C0",
+     "probability": 0.112,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B0-P-Q2-C1",
+     "probability": 0.028,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.312,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.078,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.168,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.042,
+     "reward": -1.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B1-D-Q1-C0",
+     "probability": 0.52,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-D-Q1-C1",
+     "probability": 0.13,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-D-Q2-C0",
+     "probability": 0.28,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-D-Q2-C1",
+     "probability": 0.07,
+     "reward": -1.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B0-T-Q1-C0",
+     "probability": 0.026,
+     "reward": -16.0
+    },
+    {
+     "next_state": "B0-T-Q1-C1",
+     "probability": 0.0065,
+     "reward": -16.0
+    },
+    {
+     "next_state": "B0-T-Q2-C0",
+     "probability": 0.014,
+     "reward": -16.0
+    },
+    {
+     "next_state": "B0-T-Q2-C1",
+     "probability": 0.0035,
+     "reward": -16.0
+    },
+    {
+     "next_state": "B1-T-Q1-C0",
+     "probability": 0.494,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B1-T-Q1-C1",
+     "probability": 0.1235,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B1-T-Q2-C0",
+     "probability": 0.266,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B1-T-Q2-C1",
+     "probability": 0.0665,
+     "reward": -1.0
+    }
+   ]
+  },
+  "B1-T-Q1-C1": {
+   "pick": [
+    {
+     "next_state": "B0-P-Q1-C0",
+     "probability": 0.208,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B0-P-Q1-C1",
+     "probability": 0.312,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B0-P-Q2-C0",
+     "probability": 0.112,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B0-P-Q2-C1",
+     "probability": 0.168,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B1-P-Q0-C0",
+     "probability": 0.01872,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B1-P-Q0-C1",
+     "probability": 0.02808,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.04336,
+     "reward": 0.8247232472
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.06504,
+     "reward": 0.8247232472
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.01792,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.02688,
+     "reward": -1.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B0-P-Q1-C0",
+     "probability": 0.104,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B0-P-Q1-C1",
+     "probability": 0.156,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B0-P-Q2-C0",
+     "probability": 0.056,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B0-P-Q2-C1",
+     "probability": 0.084,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.156,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.234,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.084,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.126,
+     "reward": -1.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B1-D-Q1-C0",
+     "probability": 0.26,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-D-Q1-C1",
+     "probability": 0.39,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-D-Q2-C0",
+     "probability": 0.14,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-D-Q2-C1",
+     "probability": 0.21,
+     "reward": -1.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B0-T-Q1-C0",
+     "probability": 0.013,
+     "reward": -16.0
+    },
+    {
+     "next_state": "B0-T-Q1-C1",
+     "probability": 0.0195,
+     "reward": -16.0
+    },
+    {
+     "next_state": "B0-T-Q2-C0",
+     "probability": 0.007,
+     "reward": -16.0
+    },
+    {
+     "next_state": "B0-T-Q2-C1",
+     "probability": 0.0105,
+     "reward": -16.0
+    },
+    {
+     "next_state": "B1-T-Q1-C0",
+     "probability": 0.247,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B1-T-Q1-C1",
+     "probability": 0.3705,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B1-T-Q2-C0",
+     "probability": 0.133,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B1-T-Q2-C1",
+     "probability": 0.1995,
+     "reward": -1.0
+    }
+   ]
+  },
+  "B1-T-Q2-C0": {
+   "pick": [
+    {
+     "next_state": "B0-P-Q2-C0",
+     "probability": 0.48,
+     "reward": -17.5
+    },
+    {
+     "next_state": "B0-P-Q2-C1",
+     "probability": 0.12,
+     "reward": -17.5
+    },
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.1248,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.0312,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.1952,
+     "reward": -1.1229508197
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.0488,
+     "reward": -1.1229508197
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B0-P-Q2-C0",
+     "probability": 0.32,
+     "reward": -17.5
+    },
+    {
+     "next_state": "B0-P-Q2-C1",
+     "probability": 0.08,
+     "reward": -17.5
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.48,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.12,
+     "reward": -2.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B1-D-Q2-C0",
+     "probability": 0.8,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B1-D-Q2-C1",
+     "probability": 0.2,
+     "reward": -2.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B0-T-Q2-C0",
+     "probability": 0.04,
+     "reward": -17.0
+    },
+    {
+     "next_state": "B0-T-Q2-C1",
+     "probability": 0.01,
+     "reward": -17.0
+    },
+    {
+     "next_state": "B1-T-Q2-C0",
+     "probability": 0.76,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B1-T-Q2-C1",
+     "probability": 0.19,
+     "reward": -2.0
+    }
+   ]
+  },
+  "B1-T-Q2-C1": {
+   "pick": [
+    {
+     "next_state": "B0-P-Q2-C0",
+     "probability": 0.32,
+     "reward": -17.5
+    },
+    {
+     "next_state": "B0-P-Q2-C1",
+     "probability": 0.48,
+     "reward": -17.5
+    },
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.01872,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.02808,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.06128,
+     "reward": -1.8420365535
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.09192,
+     "reward": -1.8420365535
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B0-P-Q2-C0",
+     "probability": 0.16,
+     "reward": -17.5
+    },
+    {
+     "next_state": "B0-P-Q2-C1",
+     "probability": 0.24,
+     "reward": -17.5
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.24,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.36,
+     "reward": -2.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B1-D-Q2-C0",
+     "probability": 0.4,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B1-D-Q2-C1",
+     "probability": 0.6,
+     "reward": -2.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B0-T-Q2-C0",
+     "probability": 0.02,
+     "reward": -17.0
+    },
+    {
+     "next_state": "B0-T-Q2-C1",
+     "probability": 0.03,
+     "reward": -17.0
+    },
+    {
+     "next_state": "B1-T-Q2-C0",
+     "probability": 0.38,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B1-T-Q2-C1",
+     "probability": 0.57,
+     "reward": -2.0
+    }
+   ]
+  },
+  "B1-P-Q0-C0": {
+   "pick": [
+    {
+     "next_state": "B0-P-Q0-C0",
+     "probability": 0.208,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B0-P-Q0-C1",
+     "probability": 0.052,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B0-P-Q1-C0",
+     "probability": 0.112,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B0-P-Q1-C1",
+     "probability": 0.028,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B1-P-Q0-C0",
+     "probability": 0.312,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-P-Q0-C1",
+     "probability": 0.078,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.168,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.042,
+     "reward": -0.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B0-P-Q0-C0",
+     "probability": 0.208,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B0-P-Q0-C1",
+     "probability": 0.052,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B0-P-Q1-C0",
+     "probability": 0.112,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B0-P-Q1-C1",
+     "probability": 0.028,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B1-P-Q0-C0",
+     "probability": 0.312,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-P-Q0-C1",
+     "probability": 0.078,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.168,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.042,
+     "reward": -0.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B1-D-Q0-C0",
+     "probability": 0.52,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-D-Q0-C1",
+     "probability": 0.13,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-D-Q1-C0",
+     "probability": 0.28,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-D-Q1-C1",
+     "probability": 0.07,
+     "reward": -0.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B0-P-Q0-C0",
+     "probability": 0.026,
+     "reward": -15.0
+    },
+    {
+     "next_state": "B0-P-Q0-C1",
+     "probability": 0.0065,
+     "reward": -15.0
+    },
+    {
+     "next_state": "B0-P-Q1-C0",
+     "probability": 0.014,
+     "reward": -15.0
+    },
+    {
+     "next_state": "B0-P-Q1-C1",
+     "probability": 0.0035,
+     "reward": -15.0
+    },
+    {
+     "next_state": "B1-P-Q0-C0",
+     "probability": 0.494,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B1-P-Q0-C1",
+     "probability": 0.1235,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.266,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.0665,
+     "reward": 0.0
+    }
+   ]
+  },
+  "B1-P-Q0-C1": {
+   "pick": [
+    {
+     "next_state": "B0-P-Q0-C0",
+     "probability": 0.104,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B0-P-Q0-C1",
+     "probability": 0.156,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B0-P-Q1-C0",
+     "probability": 0.056,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B0-P-Q1-C1",
+     "probability": 0.084,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B1-P-Q0-C0",
+     "probability": 0.156,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-P-Q0-C1",
+     "probability": 0.234,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.084,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.126,
+     "reward": -0.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B0-P-Q0-C0",
+     "probability": 0.104,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B0-P-Q0-C1",
+     "probability": 0.156,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B0-P-Q1-C0",
+     "probability": 0.056,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B0-P-Q1-C1",
+     "probability": 0.084,
+     "reward": -15.5
+    },
+    {
+     "next_state": "B1-P-Q0-C0",
+     "probability": 0.156,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-P-Q0-C1",
+     "probability": 0.234,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.084,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.126,
+     "reward": -0.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B1-D-Q0-C0",
+     "probability": 0.26,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-D-Q0-C1",
+     "probability": 0.39,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-D-Q1-C0",
+     "probability": 0.14,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-D-Q1-C1",
+     "probability": 0.21,
+     "reward": -0.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B0-P-Q0-C0",
+     "probability": 0.013,
+     "reward": -15.0
+    },
+    {
+     "next_state": "B0-P-Q0-C1",
+     "probability": 0.0195,
+     "reward": -15.0
+    },
+    {
+     "next_state": "B0-P-Q1-C0",
+     "probability": 0.007,
+     "reward": -15.0
+    },
+    {
+     "next_state": "B0-P-Q1-C1",
+     "probability": 0.0105,
+     "reward": -15.0
+    },
+    {
+     "next_state": "B1-P-Q0-C0",
+     "probability": 0.247,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B1-P-Q0-C1",
+     "probability": 0.3705,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.133,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.1995,
+     "reward": 0.0
+    }
+   ]
+  },
+  "B1-P-Q1-C0": {
+   "pick": [
+    {
+     "next_state": "B0-P-Q1-C0",
+     "probability": 0.312,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B0-P-Q1-C1",
+     "probability": 0.078,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B0-P-Q2-C0",
+     "probability": 0.168,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B0-P-Q2-C1",
+     "probability": 0.042,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B1-P-Q0-C0",
+     "probability": 0.1872,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B1-P-Q0-C1",
+     "probability": 0.0468,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.1216,
+     "reward": 6.7894736842
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.0304,
+     "reward": 6.7894736842
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.0112,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.0028,
+     "reward": -1.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B0-P-Q1-C0",
+     "probability": 0.208,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B0-P-Q1-C1",
+     "probability": 0.052,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B0-P-Q2-C0",
+     "probability": 0.112,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B0-P-Q2-C1",
+     "probability": 0.028,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.312,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.078,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.168,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.042,
+     "reward": -1.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B1-D-Q1-C0",
+     "probability": 0.52,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-D-Q1-C1",
+     "probability": 0.13,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-D-Q2-C0",
+     "probability": 0.28,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-D-Q2-C1",
+     "probability": 0.07,
+     "reward": -1.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B0-P-Q1-C0",
+     "probability": 0.026,
+     "reward": -16.0
+    },
+    {
+     "next_state": "B0-P-Q1-C1",
+     "probability": 0.0065,
+     "reward": -16.0
+    },
+    {
+     "next_state": "B0-P-Q2-C0",
+     "probability": 0.014,
+     "reward": -16.0
+    },
+    {
+     "next_state": "B0-P-Q2-C1",
+     "probability": 0.0035,
+     "reward": -16.0
+    },
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.494,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.1235,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.266,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.0665,
+     "reward": -1.0
+    }
+   ]
+  },
+  "B1-P-Q1-C1": {
+   "pick": [
+    {
+     "next_state": "B0-P-Q1-C0",
+     "probability": 0.208,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B0-P-Q1-C1",
+     "probability": 0.312,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B0-P-Q2-C0",
+     "probability": 0.112,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B0-P-Q2-C1",
+     "probability": 0.168,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B1-P-Q0-C0",
+     "probability": 0.02808,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B1-P-Q0-C1",
+     "probability": 0.04212,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.03904,
+     "reward": 2.3729508197
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.05856,
+     "reward": 2.3729508197
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.01288,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.01932,
+     "reward": -1.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B0-P-Q1-C0",
+     "probability": 0.104,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B0-P-Q1-C1",
+     "probability": 0.156,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B0-P-Q2-C0",
+     "probability": 0.056,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B0-P-Q2-C1",
+     "probability": 0.084,
+     "reward": -16.5
+    },
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.156,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.234,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.084,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.126,
+     "reward": -1.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B1-D-Q1-C0",
+     "probability": 0.26,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-D-Q1-C1",
+     "probability": 0.39,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-D-Q2-C0",
+     "probability": 0.14,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-D-Q2-C1",
+     "probability": 0.21,
+     "reward": -1.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B0-P-Q1-C0",
+     "probability": 0.013,
+     "reward": -16.0
+    },
+    {
+     "next_state": "B0-P-Q1-C1",
+     "probability": 0.0195,
+     "reward": -16.0
+    },
+    {
+     "next_state": "B0-P-Q2-C0",
+     "probability": 0.007,
+     "reward": -16.0
+    },
+    {
+     "next_state": "B0-P-Q2-C1",
+     "probability": 0.0105,
+     "reward": -16.0
+    },
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.247,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.3705,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.133,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.1995,
+     "reward": -1.0
+    }
+   ]
+  },
+  "B1-P-Q2-C0": {
+   "pick": [
+    {
+     "next_state": "B0-P-Q2-C0",
+     "probability": 0.48,
+     "reward": -17.5
+    },
+    {
+     "next_state": "B0-P-Q2-C1",
+     "probability": 0.12,
+     "reward": -17.5
+    },
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.1872,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.0468,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.1328,
+     "reward": 0.5361445783
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.0332,
+     "reward": 0.5361445783
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B0-P-Q2-C0",
+     "probability": 0.32,
+     "reward": -17.5
+    },
+    {
+     "next_state": "B0-P-Q2-C1",
+     "probability": 0.08,
+     "reward": -17.5
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.48,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.12,
+     "reward": -2.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B1-D-Q2-C0",
+     "probability": 0.8,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B1-D-Q2-C1",
+     "probability": 0.2,
+     "reward": -2.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B0-P-Q2-C0",
+     "probability": 0.04,
+     "reward": -17.0
+    },
+    {
+     "next_state": "B0-P-Q2-C1",
+     "probability": 0.01,
+     "reward": -17.0
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.76,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.19,
+     "reward": -2.0
+    }
+   ]
+  },
+  "B1-P-Q2-C1": {
+   "pick": [
+    {
+     "next_state": "B0-P-Q2-C0",
+     "probability": 0.32,
+     "reward": -17.5
+    },
+    {
+     "next_state": "B0-P-Q2-C1",
+     "probability": 0.48,
+     "reward": -17.5
+    },
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.02808,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.04212,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.05192,
+     "reward": -1.3351309707
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.07788,
+     "reward": -1.3351309707
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B0-P-Q2-C0",
+     "probability": 0.16,
+     "reward": -17.5
+    },
+    {
+     "next_state": "B0-P-Q2-C1",
+     "probability": 0.24,
+     "reward": -17.5
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.24,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.36,
+     "reward": -2.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B1-D-Q2-C0",
+     "probability": 0.4,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B1-D-Q2-C1",
+     "probability": 0.6,
+     "reward": -2.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B0-P-Q2-C0",
+     "probability": 0.02,
+     "reward": -17.0
+    },
+    {
+     "next_state": "B0-P-Q2-C1",
+     "probability": 0.03,
+     "reward": -17.0
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.38,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.57,
+     "reward": -2.0
+    }
+   ]
+  },
+  "B2-D-Q0-C0": {
+   "pick": [
+    {
+     "next_state": "B1-D-Q0-C0",
+     "probability": 0.208,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-D-Q0-C1",
+     "probability": 0.052,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-D-Q1-C0",
+     "probability": 0.112,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-D-Q1-C1",
+     "probability": 0.028,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-D-Q0-C0",
+     "probability": 0.312,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-D-Q0-C1",
+     "probability": 0.078,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-D-Q1-C0",
+     "probability": 0.168,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-D-Q1-C1",
+     "probability": 0.042,
+     "reward": -0.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B1-T-Q0-C0",
+     "probability": 0.208,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-T-Q0-C1",
+     "probability": 0.052,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-T-Q1-C0",
+     "probability": 0.112,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-T-Q1-C1",
+     "probability": 0.028,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-T-Q0-C0",
+     "probability": 0.312,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-T-Q0-C1",
+     "probability": 0.078,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-T-Q1-C0",
+     "probability": 0.168,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-T-Q1-C1",
+     "probability": 0.042,
+     "reward": -0.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B2-D-Q0-C0",
+     "probability": 0.052,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-D-Q0-C1",
+     "probability": 0.013,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-D-Q1-C0",
+     "probability": 0.028,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-D-Q1-C1",
+     "probability": 0.007,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-D-Q0-C0",
+     "probability": 0.468,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-D-Q0-C1",
+     "probability": 0.117,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-D-Q1-C0",
+     "probability": 0.252,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-D-Q1-C1",
+     "probability": 0.063,
+     "reward": -0.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B1-D-Q0-C0",
+     "probability": 0.026,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B1-D-Q0-C1",
+     "probability": 0.0065,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B1-D-Q1-C0",
+     "probability": 0.014,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B1-D-Q1-C1",
+     "probability": 0.0035,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-D-Q0-C0",
+     "probability": 0.494,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-D-Q0-C1",
+     "probability": 0.1235,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-D-Q1-C0",
+     "probability": 0.266,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-D-Q1-C1",
+     "probability": 0.0665,
+     "reward": 0.0
+    }
+   ]
+  },
+  "B2-D-Q0-C1": {
+   "pick": [
+    {
+     "next_state": "B1-D-Q0-C0",
+     "probability": 0.104,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-D-Q0-C1",
+     "probability": 0.156,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-D-Q1-C0",
+     "probability": 0.056,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-D-Q1-C1",
+     "probability": 0.084,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-D-Q0-C0",
+     "probability": 0.156,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-D-Q0-C1",
+     "probability": 0.234,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-D-Q1-C0",
+     "probability": 0.084,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-D-Q1-C1",
+     "probability": 0.126,
+     "reward": -0.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B1-T-Q0-C0",
+     "probability": 0.104,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-T-Q0-C1",
+     "probability": 0.156,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-T-Q1-C0",
+     "probability": 0.056,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-T-Q1-C1",
+     "probability": 0.084,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-T-Q0-C0",
+     "probability": 0.156,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-T-Q0-C1",
+     "probability": 0.234,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-T-Q1-C0",
+     "probability": 0.084,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-T-Q1-C1",
+     "probability": 0.126,
+     "reward": -0.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B2-D-Q0-C0",
+     "probability": 0.026,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-D-Q0-C1",
+     "probability": 0.039,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-D-Q1-C0",
+     "probability": 0.014,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-D-Q1-C1",
+     "probability": 0.021,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-D-Q0-C0",
+     "probability": 0.234,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-D-Q0-C1",
+     "probability": 0.351,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-D-Q1-C0",
+     "probability": 0.126,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-D-Q1-C1",
+     "probability": 0.189,
+     "reward": -0.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B1-D-Q0-C0",
+     "probability": 0.013,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B1-D-Q0-C1",
+     "probability": 0.0195,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B1-D-Q1-C0",
+     "probability": 0.007,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B1-D-Q1-C1",
+     "probability": 0.0105,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-D-Q0-C0",
+     "probability": 0.247,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-D-Q0-C1",
+     "probability": 0.3705,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-D-Q1-C0",
+     "probability": 0.133,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-D-Q1-C1",
+     "probability": 0.1995,
+     "reward": 0.0
+    }
+   ]
+  },
+  "B2-D-Q1-C0": {
+   "pick": [
+    {
+     "next_state": "B1-P-Q0-C0",
+     "probability": 0.0936,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B1-P-Q0-C1",
+     "probability": 0.0234,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.2688,
+     "reward": 0.375
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.0672,
+     "reward": 0.375
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.1176,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.0294,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q0-C0",
+     "probability": 0.0624,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B2-P-Q0-C1",
+     "probability": 0.0156,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.1792,
+     "reward": 0.375
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.0448,
+     "reward": 0.375
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.0784,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.0196,
+     "reward": -1.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B1-T-Q1-C0",
+     "probability": 0.208,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-T-Q1-C1",
+     "probability": 0.052,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-T-Q2-C0",
+     "probability": 0.112,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-T-Q2-C1",
+     "probability": 0.028,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-T-Q1-C0",
+     "probability": 0.312,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-T-Q1-C1",
+     "probability": 0.078,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-T-Q2-C0",
+     "probability": 0.168,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-T-Q2-C1",
+     "probability": 0.042,
+     "reward": -1.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B2-D-Q1-C0",
+     "probability": 0.052,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-D-Q1-C1",
+     "probability": 0.013,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-D-Q2-C0",
+     "probability": 0.028,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-D-Q2-C1",
+     "probability": 0.007,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-D-Q1-C0",
+     "probability": 0.468,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-D-Q1-C1",
+     "probability": 0.117,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-D-Q2-C0",
+     "probability": 0.252,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-D-Q2-C1",
+     "probability": 0.063,
+     "reward": -1.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B1-D-Q1-C0",
+     "probability": 0.026,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B1-D-Q1-C1",
+     "probability": 0.0065,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B1-D-Q2-C0",
+     "probability": 0.014,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B1-D-Q2-C1",
+     "probability": 0.0035,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-D-Q1-C0",
+     "probability": 0.494,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-D-Q1-C1",
+     "probability": 0.1235,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-D-Q2-C0",
+     "probability": 0.266,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-D-Q2-C1",
+     "probability": 0.0665,
+     "reward": -1.0
+    }
+   ]
+  },
+  "B2-D-Q1-C1": {
+   "pick": [
+    {
+     "next_state": "B1-P-Q0-C0",
+     "probability": 0.03744,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B1-P-Q0-C1",
+     "probability": 0.05616,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.19072,
+     "reward": -0.4429530201
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.28608,
+     "reward": -0.4429530201
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.09184,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.13776,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q0-C0",
+     "probability": 0.00936,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B2-P-Q0-C1",
+     "probability": 0.01404,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.04768,
+     "reward": -0.4429530201
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.07152,
+     "reward": -0.4429530201
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.02296,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.03444,
+     "reward": -1.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B1-T-Q1-C0",
+     "probability": 0.104,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-T-Q1-C1",
+     "probability": 0.156,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-T-Q2-C0",
+     "probability": 0.056,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-T-Q2-C1",
+     "probability": 0.084,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-T-Q1-C0",
+     "probability": 0.156,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-T-Q1-C1",
+     "probability": 0.234,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-T-Q2-C0",
+     "probability": 0.084,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-T-Q2-C1",
+     "probability": 0.126,
+     "reward": -1.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B2-D-Q1-C0",
+     "probability": 0.026,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-D-Q1-C1",
+     "probability": 0.039,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-D-Q2-C0",
+     "probability": 0.014,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-D-Q2-C1",
+     "probability": 0.021,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-D-Q1-C0",
+     "probability": 0.234,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-D-Q1-C1",
+     "probability": 0.351,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-D-Q2-C0",
+     "probability": 0.126,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-D-Q2-C1",
+     "probability": 0.189,
+     "reward": -1.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B1-D-Q1-C0",
+     "probability": 0.013,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B1-D-Q1-C1",
+     "probability": 0.0195,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B1-D-Q2-C0",
+     "probability": 0.007,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B1-D-Q2-C1",
+     "probability": 0.0105,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-D-Q1-C0",
+     "probability": 0.247,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-D-Q1-C1",
+     "probability": 0.3705,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-D-Q2-C0",
+     "probability": 0.133,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-D-Q2-C1",
+     "probability": 0.1995,
+     "reward": -1.0
+    }
+   ]
+  },
+  "B2-D-Q2-C0": {
+   "pick": [
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.0936,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.0234,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.3864,
+     "reward": -1.9782608696
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.0966,
+     "reward": -1.9782608696
+    },
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.0624,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.0156,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.2576,
+     "reward": -1.9782608696
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.0644,
+     "reward": -1.9782608696
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B1-T-Q2-C0",
+     "probability": 0.32,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B1-T-Q2-C1",
+     "probability": 0.08,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B2-T-Q2-C0",
+     "probability": 0.48,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B2-T-Q2-C1",
+     "probability": 0.12,
+     "reward": -2.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B2-D-Q2-C0",
+     "probability": 0.08,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B2-D-Q2-C1",
+     "probability": 0.02,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B3-D-Q2-C0",
+     "probability": 0.72,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B3-D-Q2-C1",
+     "probability": 0.18,
+     "reward": -2.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B1-D-Q2-C0",
+     "probability": 0.04,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B1-D-Q2-C1",
+     "probability": 0.01,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B2-D-Q2-C0",
+     "probability": 0.76,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B2-D-Q2-C1",
+     "probability": 0.19,
+     "reward": -2.0
+    }
+   ]
+  },
+  "B2-D-Q2-C1": {
+   "pick": [
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.03744,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.05616,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.28256,
+     "reward": -2.2146092865
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.42384,
+     "reward": -2.2146092865
+    },
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.00936,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.01404,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.07064,
+     "reward": -2.2146092865
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.10596,
+     "reward": -2.2146092865
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B1-T-Q2-C0",
+     "probability": 0.16,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B1-T-Q2-C1",
+     "probability": 0.24,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B2-T-Q2-C0",
+     "probability": 0.24,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B2-T-Q2-C1",
+     "probability": 0.36,
+     "reward": -2.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B2-D-Q2-C0",
+     "probability": 0.04,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B2-D-Q2-C1",
+     "probability": 0.06,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B3-D-Q2-C0",
+     "probability": 0.36,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B3-D-Q2-C1",
+     "probability": 0.54,
+     "reward": -2.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B1-D-Q2-C0",
+     "probability": 0.02,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B1-D-Q2-C1",
+     "probability": 0.03,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B2-D-Q2-C0",
+     "probability": 0.38,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B2-D-Q2-C1",
+     "probability": 0.57,
+     "reward": -2.0
+    }
+   ]
+  },
+  "B2-T-Q0-C0": {
+   "pick": [
+    {
+     "next_state": "B1-T-Q0-C0",
+     "probability": 0.208,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-T-Q0-C1",
+     "probability": 0.052,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-T-Q1-C0",
+     "probability": 0.112,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-T-Q1-C1",
+     "probability": 0.028,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-T-Q0-C0",
+     "probability": 0.312,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-T-Q0-C1",
+     "probability": 0.078,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-T-Q1-C0",
+     "probability": 0.168,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-T-Q1-C1",
+     "probability": 0.042,
+     "reward": -0.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B1-P-Q0-C0",
+     "probability": 0.208,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-P-Q0-C1",
+     "probability": 0.052,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.112,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.028,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q0-C0",
+     "probability": 0.312,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q0-C1",
+     "probability": 0.078,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.168,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.042,
+     "reward": -0.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B2-D-Q0-C0",
+     "probability": 0.52,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-D-Q0-C1",
+     "probability": 0.13,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-D-Q1-C0",
+     "probability": 0.28,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-D-Q1-C1",
+     "probability": 0.07,
+     "reward": -0.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B1-T-Q0-C0",
+     "probability": 0.026,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B1-T-Q0-C1",
+     "probability": 0.0065,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B1-T-Q1-C0",
+     "probability": 0.014,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B1-T-Q1-C1",
+     "probability": 0.0035,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-T-Q0-C0",
+     "probability": 0.494,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-T-Q0-C1",
+     "probability": 0.1235,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-T-Q1-C0",
+     "probability": 0.266,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-T-Q1-C1",
+     "probability": 0.0665,
+     "reward": 0.0
+    }
+   ]
+  },
+  "B2-T-Q0-C1": {
+   "pick": [
+    {
+     "next_state": "B1-T-Q0-C0",
+     "probability": 0.104,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-T-Q0-C1",
+     "probability": 0.156,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-T-Q1-C0",
+     "probability": 0.056,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-T-Q1-C1",
+     "probability": 0.084,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-T-Q0-C0",
+     "probability": 0.156,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-T-Q0-C1",
+     "probability": 0.234,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-T-Q1-C0",
+     "probability": 0.084,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-T-Q1-C1",
+     "probability": 0.126,
+     "reward": -0.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B1-P-Q0-C0",
+     "probability": 0.104,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-P-Q0-C1",
+     "probability": 0.156,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.056,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.084,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q0-C0",
+     "probability": 0.156,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q0-C1",
+     "probability": 0.234,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.084,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.126,
+     "reward": -0.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B2-D-Q0-C0",
+     "probability": 0.26,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-D-Q0-C1",
+     "probability": 0.39,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-D-Q1-C0",
+     "probability": 0.14,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-D-Q1-C1",
+     "probability": 0.21,
+     "reward": -0.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B1-T-Q0-C0",
+     "probability": 0.013,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B1-T-Q0-C1",
+     "probability": 0.0195,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B1-T-Q1-C0",
+     "probability": 0.007,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B1-T-Q1-C1",
+     "probability": 0.0105,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-T-Q0-C0",
+     "probability": 0.247,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-T-Q0-C1",
+     "probability": 0.3705,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-T-Q1-C0",
+     "probability": 0.133,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-T-Q1-C1",
+     "probability": 0.1995,
+     "reward": 0.0
+    }
+   ]
+  },
+  "B2-T-Q1-C0": {
+   "pick": [
+    {
+     "next_state": "B1-P-Q0-C0",
+     "probability": 0.1872,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B1-P-Q0-C1",
+     "probability": 0.0468,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.2256,
+     "reward": 2.9680851064
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.0564,
+     "reward": 2.9680851064
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.0672,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.0168,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q0-C0",
+     "probability": 0.1248,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B2-P-Q0-C1",
+     "probability": 0.0312,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.1504,
+     "reward": 2.9680851064
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.0376,
+     "reward": 2.9680851064
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.0448,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.0112,
+     "reward": -1.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.208,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.052,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.112,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.028,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.312,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.078,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.168,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.042,
+     "reward": -1.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B2-D-Q1-C0",
+     "probability": 0.52,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-D-Q1-C1",
+     "probability": 0.13,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-D-Q2-C0",
+     "probability": 0.28,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-D-Q2-C1",
+     "probability": 0.07,
+     "reward": -1.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B1-T-Q1-C0",
+     "probability": 0.026,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B1-T-Q1-C1",
+     "probability": 0.0065,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B1-T-Q2-C0",
+     "probability": 0.014,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B1-T-Q2-C1",
+     "probability": 0.0035,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-T-Q1-C0",
+     "probability": 0.494,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-T-Q1-C1",
+     "probability": 0.1235,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-T-Q2-C0",
+     "probability": 0.266,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-T-Q2-C1",
+     "probability": 0.0665,
+     "reward": -1.0
+    }
+   ]
+  },
+  "B2-T-Q1-C1": {
+   "pick": [
+    {
+     "next_state": "B1-P-Q0-C0",
+     "probability": 0.07488,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B1-P-Q0-C1",
+     "probability": 0.11232,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.17344,
+     "reward": 0.8247232472
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.26016,
+     "reward": 0.8247232472
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.07168,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.10752,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q0-C0",
+     "probability": 0.01872,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B2-P-Q0-C1",
+     "probability": 0.02808,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.04336,
+     "reward": 0.8247232472
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.06504,
+     "reward": 0.8247232472
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.01792,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.02688,
+     "reward": -1.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.104,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.156,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.056,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.084,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.156,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.234,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.084,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.126,
+     "reward": -1.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B2-D-Q1-C0",
+     "probability": 0.26,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-D-Q1-C1",
+     "probability": 0.39,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-D-Q2-C0",
+     "probability": 0.14,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-D-Q2-C1",
+     "probability": 0.21,
+     "reward": -1.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B1-T-Q1-C0",
+     "probability": 0.013,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B1-T-Q1-C1",
+     "probability": 0.0195,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B1-T-Q2-C0",
+     "probability": 0.007,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B1-T-Q2-C1",
+     "probability": 0.0105,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-T-Q1-C0",
+     "probability": 0.247,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-T-Q1-C1",
+     "probability": 0.3705,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-T-Q2-C0",
+     "probability": 0.133,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-T-Q2-C1",
+     "probability": 0.1995,
+     "reward": -1.0
+    }
+   ]
+  },
+  "B2-T-Q2-C0": {
+   "pick": [
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.1872,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.0468,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.2928,
+     "reward": -1.1229508197
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.0732,
+     "reward": -1.1229508197
+    },
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.1248,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.0312,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.1952,
+     "reward": -1.1229508197
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.0488,
+     "reward": -1.1229508197
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.32,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.08,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.48,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.12,
+     "reward": -2.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B2-D-Q2-C0",
+     "probability": 0.8,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B2-D-Q2-C1",
+     "probability": 0.2,
+     "reward": -2.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B1-T-Q2-C0",
+     "probability": 0.04,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B1-T-Q2-C1",
+     "probability": 0.01,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B2-T-Q2-C0",
+     "probability": 0.76,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B2-T-Q2-C1",
+     "probability": 0.19,
+     "reward": -2.0
+    }
+   ]
+  },
+  "B2-T-Q2-C1": {
+   "pick": [
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.07488,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.11232,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.24512,
+     "reward": -1.8420365535
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.36768,
+     "reward": -1.8420365535
+    },
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.01872,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.02808,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.06128,
+     "reward": -1.8420365535
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.09192,
+     "reward": -1.8420365535
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.16,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.24,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.24,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.36,
+     "reward": -2.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B2-D-Q2-C0",
+     "probability": 0.4,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B2-D-Q2-C1",
+     "probability": 0.6,
+     "reward": -2.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B1-T-Q2-C0",
+     "probability": 0.02,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B1-T-Q2-C1",
+     "probability": 0.03,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B2-T-Q2-C0",
+     "probability": 0.38,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B2-T-Q2-C1",
+     "probability": 0.57,
+     "reward": -2.0
+    }
+   ]
+  },
+  "B2-P-Q0-C0": {
+   "pick": [
+    {
+     "next_state": "B1-P-Q0-C0",
+     "probability": 0.208,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-P-Q0-C1",
+     "probability": 0.052,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.112,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.028,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q0-C0",
+     "probability": 0.312,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q0-C1",
+     "probability": 0.078,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.168,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.042,
+     "reward": -0.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B1-P-Q0-C0",
+     "probability": 0.208,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-P-Q0-C1",
+     "probability": 0.052,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.112,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.028,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q0-C0",
+     "probability": 0.312,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q0-C1",
+     "probability": 0.078,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.168,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.042,
+     "reward": -0.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B2-D-Q0-C0",
+     "probability": 0.52,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-D-Q0-C1",
+     "probability": 0.13,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-D-Q1-C0",
+     "probability": 0.28,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-D-Q1-C1",
+     "probability": 0.07,
+     "reward": -0.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B1-P-Q0-C0",
+     "probability": 0.026,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B1-P-Q0-C1",
+     "probability": 0.0065,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.014,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.0035,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-P-Q0-C0",
+     "probability": 0.494,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-P-Q0-C1",
+     "probability": 0.1235,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.266,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.0665,
+     "reward": 0.0
+    }
+   ]
+  },
+  "B2-P-Q0-C1": {
+   "pick": [
+    {
+     "next_state": "B1-P-Q0-C0",
+     "probability": 0.104,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-P-Q0-C1",
+     "probability": 0.156,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.056,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.084,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q0-C0",
+     "probability": 0.156,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q0-C1",
+     "probability": 0.234,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.084,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.126,
+     "reward": -0.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B1-P-Q0-C0",
+     "probability": 0.104,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-P-Q0-C1",
+     "probability": 0.156,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.056,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.084,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q0-C0",
+     "probability": 0.156,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q0-C1",
+     "probability": 0.234,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.084,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.126,
+     "reward": -0.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B2-D-Q0-C0",
+     "probability": 0.26,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-D-Q0-C1",
+     "probability": 0.39,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-D-Q1-C0",
+     "probability": 0.14,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-D-Q1-C1",
+     "probability": 0.21,
+     "reward": -0.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B1-P-Q0-C0",
+     "probability": 0.013,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B1-P-Q0-C1",
+     "probability": 0.0195,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.007,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.0105,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-P-Q0-C0",
+     "probability": 0.247,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-P-Q0-C1",
+     "probability": 0.3705,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.133,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.1995,
+     "reward": 0.0
+    }
+   ]
+  },
+  "B2-P-Q1-C0": {
+   "pick": [
+    {
+     "next_state": "B1-P-Q0-C0",
+     "probability": 0.2808,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B1-P-Q0-C1",
+     "probability": 0.0702,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.1824,
+     "reward": 6.7894736842
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.0456,
+     "reward": 6.7894736842
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.0168,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.0042,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q0-C0",
+     "probability": 0.1872,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B2-P-Q0-C1",
+     "probability": 0.0468,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.1216,
+     "reward": 6.7894736842
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.0304,
+     "reward": 6.7894736842
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.0112,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.0028,
+     "reward": -1.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.208,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.052,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.112,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.028,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.312,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.078,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.168,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.042,
+     "reward": -1.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B2-D-Q1-C0",
+     "probability": 0.52,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-D-Q1-C1",
+     "probability": 0.13,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-D-Q2-C0",
+     "probability": 0.28,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-D-Q2-C1",
+     "probability": 0.07,
+     "reward": -1.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.026,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.0065,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.014,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.0035,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.494,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.1235,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.266,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.0665,
+     "reward": -1.0
+    }
+   ]
+  },
+  "B2-P-Q1-C1": {
+   "pick": [
+    {
+     "next_state": "B1-P-Q0-C0",
+     "probability": 0.11232,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B1-P-Q0-C1",
+     "probability": 0.16848,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.15616,
+     "reward": 2.3729508197
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.23424,
+     "reward": 2.3729508197
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.05152,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.07728,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q0-C0",
+     "probability": 0.02808,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B2-P-Q0-C1",
+     "probability": 0.04212,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.03904,
+     "reward": 2.3729508197
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.05856,
+     "reward": 2.3729508197
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.01288,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.01932,
+     "reward": -1.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.104,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.156,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.056,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.084,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.156,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.234,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.084,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.126,
+     "reward": -1.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B2-D-Q1-C0",
+     "probability": 0.26,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-D-Q1-C1",
+     "probability": 0.39,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-D-Q2-C0",
+     "probability": 0.14,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-D-Q2-C1",
+     "probability": 0.21,
+     "reward": -1.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.013,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.0195,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.007,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.0105,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.247,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.3705,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.133,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.1995,
+     "reward": -1.0
+    }
+   ]
+  },
+  "B2-P-Q2-C0": {
+   "pick": [
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.2808,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.0702,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.1992,
+     "reward": 0.5361445783
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.0498,
+     "reward": 0.5361445783
+    },
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.1872,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.0468,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.1328,
+     "reward": 0.5361445783
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.0332,
+     "reward": 0.5361445783
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.32,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.08,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.48,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.12,
+     "reward": -2.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B2-D-Q2-C0",
+     "probability": 0.8,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B2-D-Q2-C1",
+     "probability": 0.2,
+     "reward": -2.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.04,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.01,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.76,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.19,
+     "reward": -2.0
+    }
+   ]
+  },
+  "B2-P-Q2-C1": {
+   "pick": [
+    {
+     "next_state": "B1-P-Q1-C0",
+     "probability": 0.11232,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B1-P-Q1-C1",
+     "probability": 0.16848,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.20768,
+     "reward": -1.3351309707
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.31152,
+     "reward": -1.3351309707
+    },
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.02808,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.04212,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.05192,
+     "reward": -1.3351309707
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.07788,
+     "reward": -1.3351309707
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.16,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.24,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.24,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.36,
+     "reward": -2.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B2-D-Q2-C0",
+     "probability": 0.4,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B2-D-Q2-C1",
+     "probability": 0.6,
+     "reward": -2.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B1-P-Q2-C0",
+     "probability": 0.02,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B1-P-Q2-C1",
+     "probability": 0.03,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.38,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.57,
+     "reward": -2.0
+    }
+   ]
+  },
+  "B3-D-Q0-C0": {
+   "pick": [
+    {
+     "next_state": "B2-D-Q0-C0",
+     "probability": 0.208,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-D-Q0-C1",
+     "probability": 0.052,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-D-Q1-C0",
+     "probability": 0.112,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-D-Q1-C1",
+     "probability": 0.028,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-D-Q0-C0",
+     "probability": 0.312,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-D-Q0-C1",
+     "probability": 0.078,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-D-Q1-C0",
+     "probability": 0.168,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-D-Q1-C1",
+     "probability": 0.042,
+     "reward": -0.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B2-T-Q0-C0",
+     "probability": 0.208,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-T-Q0-C1",
+     "probability": 0.052,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-T-Q1-C0",
+     "probability": 0.112,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-T-Q1-C1",
+     "probability": 0.028,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-T-Q0-C0",
+     "probability": 0.312,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-T-Q0-C1",
+     "probability": 0.078,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-T-Q1-C0",
+     "probability": 0.168,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-T-Q1-C1",
+     "probability": 0.042,
+     "reward": -0.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B3-D-Q0-C0",
+     "probability": 0.52,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-D-Q0-C1",
+     "probability": 0.13,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-D-Q1-C0",
+     "probability": 0.28,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-D-Q1-C1",
+     "probability": 0.07,
+     "reward": -0.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B2-D-Q0-C0",
+     "probability": 0.026,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-D-Q0-C1",
+     "probability": 0.0065,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-D-Q1-C0",
+     "probability": 0.014,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-D-Q1-C1",
+     "probability": 0.0035,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B3-D-Q0-C0",
+     "probability": 0.494,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B3-D-Q0-C1",
+     "probability": 0.1235,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B3-D-Q1-C0",
+     "probability": 0.266,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B3-D-Q1-C1",
+     "probability": 0.0665,
+     "reward": 0.0
+    }
+   ]
+  },
+  "B3-D-Q0-C1": {
+   "pick": [
+    {
+     "next_state": "B2-D-Q0-C0",
+     "probability": 0.104,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-D-Q0-C1",
+     "probability": 0.156,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-D-Q1-C0",
+     "probability": 0.056,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-D-Q1-C1",
+     "probability": 0.084,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-D-Q0-C0",
+     "probability": 0.156,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-D-Q0-C1",
+     "probability": 0.234,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-D-Q1-C0",
+     "probability": 0.084,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-D-Q1-C1",
+     "probability": 0.126,
+     "reward": -0.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B2-T-Q0-C0",
+     "probability": 0.104,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-T-Q0-C1",
+     "probability": 0.156,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-T-Q1-C0",
+     "probability": 0.056,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-T-Q1-C1",
+     "probability": 0.084,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-T-Q0-C0",
+     "probability": 0.156,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-T-Q0-C1",
+     "probability": 0.234,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-T-Q1-C0",
+     "probability": 0.084,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-T-Q1-C1",
+     "probability": 0.126,
+     "reward": -0.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B3-D-Q0-C0",
+     "probability": 0.26,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-D-Q0-C1",
+     "probability": 0.39,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-D-Q1-C0",
+     "probability": 0.14,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-D-Q1-C1",
+     "probability": 0.21,
+     "reward": -0.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B2-D-Q0-C0",
+     "probability": 0.013,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-D-Q0-C1",
+     "probability": 0.0195,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-D-Q1-C0",
+     "probability": 0.007,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-D-Q1-C1",
+     "probability": 0.0105,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B3-D-Q0-C0",
+     "probability": 0.247,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B3-D-Q0-C1",
+     "probability": 0.3705,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B3-D-Q1-C0",
+     "probability": 0.133,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B3-D-Q1-C1",
+     "probability": 0.1995,
+     "reward": 0.0
+    }
+   ]
+  },
+  "B3-D-Q1-C0": {
+   "pick": [
+    {
+     "next_state": "B2-P-Q0-C0",
+     "probability": 0.0936,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B2-P-Q0-C1",
+     "probability": 0.0234,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.2688,
+     "reward": 0.375
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.0672,
+     "reward": 0.375
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.1176,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.0294,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-P-Q0-C0",
+     "probability": 0.0624,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B3-P-Q0-C1",
+     "probability": 0.0156,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B3-P-Q1-C0",
+     "probability": 0.1792,
+     "reward": 0.375
+    },
+    {
+     "next_state": "B3-P-Q1-C1",
+     "probability": 0.0448,
+     "reward": 0.375
+    },
+    {
+     "next_state": "B3-P-Q2-C0",
+     "probability": 0.0784,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-P-Q2-C1",
+     "probability": 0.0196,
+     "reward": -1.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B2-T-Q1-C0",
+     "probability": 0.208,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-T-Q1-C1",
+     "probability": 0.052,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-T-Q2-C0",
+     "probability": 0.112,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-T-Q2-C1",
+     "probability": 0.028,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-T-Q1-C0",
+     "probability": 0.312,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-T-Q1-C1",
+     "probability": 0.078,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-T-Q2-C0",
+     "probability": 0.168,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-T-Q2-C1",
+     "probability": 0.042,
+     "reward": -1.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B3-D-Q1-C0",
+     "probability": 0.52,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-D-Q1-C1",
+     "probability": 0.13,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-D-Q2-C0",
+     "probability": 0.28,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-D-Q2-C1",
+     "probability": 0.07,
+     "reward": -1.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B2-D-Q1-C0",
+     "probability": 0.026,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-D-Q1-C1",
+     "probability": 0.0065,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-D-Q2-C0",
+     "probability": 0.014,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-D-Q2-C1",
+     "probability": 0.0035,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B3-D-Q1-C0",
+     "probability": 0.494,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B3-D-Q1-C1",
+     "probability": 0.1235,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B3-D-Q2-C0",
+     "probability": 0.266,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B3-D-Q2-C1",
+     "probability": 0.0665,
+     "reward": -1.0
+    }
+   ]
+  },
+  "B3-D-Q1-C1": {
+   "pick": [
+    {
+     "next_state": "B2-P-Q0-C0",
+     "probability": 0.03744,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B2-P-Q0-C1",
+     "probability": 0.05616,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.19072,
+     "reward": -0.4429530201
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.28608,
+     "reward": -0.4429530201
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.09184,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.13776,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-P-Q0-C0",
+     "probability": 0.00936,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B3-P-Q0-C1",
+     "probability": 0.01404,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B3-P-Q1-C0",
+     "probability": 0.04768,
+     "reward": -0.4429530201
+    },
+    {
+     "next_state": "B3-P-Q1-C1",
+     "probability": 0.07152,
+     "reward": -0.4429530201
+    },
+    {
+     "next_state": "B3-P-Q2-C0",
+     "probability": 0.02296,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-P-Q2-C1",
+     "probability": 0.03444,
+     "reward": -1.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B2-T-Q1-C0",
+     "probability": 0.104,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-T-Q1-C1",
+     "probability": 0.156,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-T-Q2-C0",
+     "probability": 0.056,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-T-Q2-C1",
+     "probability": 0.084,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-T-Q1-C0",
+     "probability": 0.156,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-T-Q1-C1",
+     "probability": 0.234,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-T-Q2-C0",
+     "probability": 0.084,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-T-Q2-C1",
+     "probability": 0.126,
+     "reward": -1.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B3-D-Q1-C0",
+     "probability": 0.26,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-D-Q1-C1",
+     "probability": 0.39,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-D-Q2-C0",
+     "probability": 0.14,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-D-Q2-C1",
+     "probability": 0.21,
+     "reward": -1.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B2-D-Q1-C0",
+     "probability": 0.013,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-D-Q1-C1",
+     "probability": 0.0195,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-D-Q2-C0",
+     "probability": 0.007,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-D-Q2-C1",
+     "probability": 0.0105,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B3-D-Q1-C0",
+     "probability": 0.247,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B3-D-Q1-C1",
+     "probability": 0.3705,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B3-D-Q2-C0",
+     "probability": 0.133,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B3-D-Q2-C1",
+     "probability": 0.1995,
+     "reward": -1.0
+    }
+   ]
+  },
+  "B3-D-Q2-C0": {
+   "pick": [
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.0936,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.0234,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.3864,
+     "reward": -1.9782608696
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.0966,
+     "reward": -1.9782608696
+    },
+    {
+     "next_state": "B3-P-Q1-C0",
+     "probability": 0.0624,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B3-P-Q1-C1",
+     "probability": 0.0156,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B3-P-Q2-C0",
+     "probability": 0.2576,
+     "reward": -1.9782608696
+    },
+    {
+     "next_state": "B3-P-Q2-C1",
+     "probability": 0.0644,
+     "reward": -1.9782608696
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B2-T-Q2-C0",
+     "probability": 0.32,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B2-T-Q2-C1",
+     "probability": 0.08,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B3-T-Q2-C0",
+     "probability": 0.48,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B3-T-Q2-C1",
+     "probability": 0.12,
+     "reward": -2.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B3-D-Q2-C0",
+     "probability": 0.8,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B3-D-Q2-C1",
+     "probability": 0.2,
+     "reward": -2.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B2-D-Q2-C0",
+     "probability": 0.04,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B2-D-Q2-C1",
+     "probability": 0.01,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B3-D-Q2-C0",
+     "probability": 0.76,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B3-D-Q2-C1",
+     "probability": 0.19,
+     "reward": -2.0
+    }
+   ]
+  },
+  "B3-D-Q2-C1": {
+   "pick": [
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.03744,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.05616,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.28256,
+     "reward": -2.2146092865
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.42384,
+     "reward": -2.2146092865
+    },
+    {
+     "next_state": "B3-P-Q1-C0",
+     "probability": 0.00936,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B3-P-Q1-C1",
+     "probability": 0.01404,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B3-P-Q2-C0",
+     "probability": 0.07064,
+     "reward": -2.2146092865
+    },
+    {
+     "next_state": "B3-P-Q2-C1",
+     "probability": 0.10596,
+     "reward": -2.2146092865
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B2-T-Q2-C0",
+     "probability": 0.16,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B2-T-Q2-C1",
+     "probability": 0.24,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B3-T-Q2-C0",
+     "probability": 0.24,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B3-T-Q2-C1",
+     "probability": 0.36,
+     "reward": -2.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B3-D-Q2-C0",
+     "probability": 0.4,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B3-D-Q2-C1",
+     "probability": 0.6,
+     "reward": -2.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B2-D-Q2-C0",
+     "probability": 0.02,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B2-D-Q2-C1",
+     "probability": 0.03,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B3-D-Q2-C0",
+     "probability": 0.38,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B3-D-Q2-C1",
+     "probability": 0.57,
+     "reward": -2.0
+    }
+   ]
+  },
+  "B3-T-Q0-C0": {
+   "pick": [
+    {
+     "next_state": "B2-T-Q0-C0",
+     "probability": 0.208,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-T-Q0-C1",
+     "probability": 0.052,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-T-Q1-C0",
+     "probability": 0.112,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-T-Q1-C1",
+     "probability": 0.028,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-T-Q0-C0",
+     "probability": 0.312,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-T-Q0-C1",
+     "probability": 0.078,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-T-Q1-C0",
+     "probability": 0.168,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-T-Q1-C1",
+     "probability": 0.042,
+     "reward": -0.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B2-P-Q0-C0",
+     "probability": 0.208,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q0-C1",
+     "probability": 0.052,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.112,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.028,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-P-Q0-C0",
+     "probability": 0.312,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-P-Q0-C1",
+     "probability": 0.078,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-P-Q1-C0",
+     "probability": 0.168,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-P-Q1-C1",
+     "probability": 0.042,
+     "reward": -0.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B3-D-Q0-C0",
+     "probability": 0.52,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-D-Q0-C1",
+     "probability": 0.13,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-D-Q1-C0",
+     "probability": 0.28,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-D-Q1-C1",
+     "probability": 0.07,
+     "reward": -0.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B2-T-Q0-C0",
+     "probability": 0.026,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-T-Q0-C1",
+     "probability": 0.0065,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-T-Q1-C0",
+     "probability": 0.014,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-T-Q1-C1",
+     "probability": 0.0035,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B3-T-Q0-C0",
+     "probability": 0.494,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B3-T-Q0-C1",
+     "probability": 0.1235,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B3-T-Q1-C0",
+     "probability": 0.266,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B3-T-Q1-C1",
+     "probability": 0.0665,
+     "reward": 0.0
+    }
+   ]
+  },
+  "B3-T-Q0-C1": {
+   "pick": [
+    {
+     "next_state": "B2-T-Q0-C0",
+     "probability": 0.104,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-T-Q0-C1",
+     "probability": 0.156,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-T-Q1-C0",
+     "probability": 0.056,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-T-Q1-C1",
+     "probability": 0.084,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-T-Q0-C0",
+     "probability": 0.156,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-T-Q0-C1",
+     "probability": 0.234,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-T-Q1-C0",
+     "probability": 0.084,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-T-Q1-C1",
+     "probability": 0.126,
+     "reward": -0.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B2-P-Q0-C0",
+     "probability": 0.104,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q0-C1",
+     "probability": 0.156,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.056,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.084,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-P-Q0-C0",
+     "probability": 0.156,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-P-Q0-C1",
+     "probability": 0.234,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-P-Q1-C0",
+     "probability": 0.084,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-P-Q1-C1",
+     "probability": 0.126,
+     "reward": -0.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B3-D-Q0-C0",
+     "probability": 0.26,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-D-Q0-C1",
+     "probability": 0.39,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-D-Q1-C0",
+     "probability": 0.14,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-D-Q1-C1",
+     "probability": 0.21,
+     "reward": -0.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B2-T-Q0-C0",
+     "probability": 0.013,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-T-Q0-C1",
+     "probability": 0.0195,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-T-Q1-C0",
+     "probability": 0.007,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-T-Q1-C1",
+     "probability": 0.0105,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B3-T-Q0-C0",
+     "probability": 0.247,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B3-T-Q0-C1",
+     "probability": 0.3705,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B3-T-Q1-C0",
+     "probability": 0.133,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B3-T-Q1-C1",
+     "probability": 0.1995,
+     "reward": 0.0
+    }
+   ]
+  },
+  "B3-T-Q1-C0": {
+   "pick": [
+    {
+     "next_state": "B2-P-Q0-C0",
+     "probability": 0.1872,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B2-P-Q0-C1",
+     "probability": 0.0468,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.2256,
+     "reward": 2.9680851064
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.0564,
+     "reward": 2.9680851064
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.0672,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.0168,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-P-Q0-C0",
+     "probability": 0.1248,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B3-P-Q0-C1",
+     "probability": 0.0312,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B3-P-Q1-C0",
+     "probability": 0.1504,
+     "reward": 2.9680851064
+    },
+    {
+     "next_state": "B3-P-Q1-C1",
+     "probability": 0.0376,
+     "reward": 2.9680851064
+    },
+    {
+     "next_state": "B3-P-Q2-C0",
+     "probability": 0.0448,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-P-Q2-C1",
+     "probability": 0.0112,
+     "reward": -1.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.208,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.052,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.112,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.028,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-P-Q1-C0",
+     "probability": 0.312,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-P-Q1-C1",
+     "probability": 0.078,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-P-Q2-C0",
+     "probability": 0.168,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-P-Q2-C1",
+     "probability": 0.042,
+     "reward": -1.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B3-D-Q1-C0",
+     "probability": 0.52,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-D-Q1-C1",
+     "probability": 0.13,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-D-Q2-C0",
+     "probability": 0.28,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-D-Q2-C1",
+     "probability": 0.07,
+     "reward": -1.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B2-T-Q1-C0",
+     "probability": 0.026,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-T-Q1-C1",
+     "probability": 0.0065,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-T-Q2-C0",
+     "probability": 0.014,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-T-Q2-C1",
+     "probability": 0.0035,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B3-T-Q1-C0",
+     "probability": 0.494,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B3-T-Q1-C1",
+     "probability": 0.1235,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B3-T-Q2-C0",
+     "probability": 0.266,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B3-T-Q2-C1",
+     "probability": 0.0665,
+     "reward": -1.0
+    }
+   ]
+  },
+  "B3-T-Q1-C1": {
+   "pick": [
+    {
+     "next_state": "B2-P-Q0-C0",
+     "probability": 0.07488,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B2-P-Q0-C1",
+     "probability": 0.11232,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.17344,
+     "reward": 0.8247232472
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.26016,
+     "reward": 0.8247232472
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.07168,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.10752,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-P-Q0-C0",
+     "probability": 0.01872,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B3-P-Q0-C1",
+     "probability": 0.02808,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B3-P-Q1-C0",
+     "probability": 0.04336,
+     "reward": 0.8247232472
+    },
+    {
+     "next_state": "B3-P-Q1-C1",
+     "probability": 0.06504,
+     "reward": 0.8247232472
+    },
+    {
+     "next_state": "B3-P-Q2-C0",
+     "probability": 0.01792,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-P-Q2-C1",
+     "probability": 0.02688,
+     "reward": -1.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.104,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.156,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.056,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.084,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-P-Q1-C0",
+     "probability": 0.156,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-P-Q1-C1",
+     "probability": 0.234,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-P-Q2-C0",
+     "probability": 0.084,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-P-Q2-C1",
+     "probability": 0.126,
+     "reward": -1.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B3-D-Q1-C0",
+     "probability": 0.26,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-D-Q1-C1",
+     "probability": 0.39,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-D-Q2-C0",
+     "probability": 0.14,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-D-Q2-C1",
+     "probability": 0.21,
+     "reward": -1.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B2-T-Q1-C0",
+     "probability": 0.013,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-T-Q1-C1",
+     "probability": 0.0195,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-T-Q2-C0",
+     "probability": 0.007,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-T-Q2-C1",
+     "probability": 0.0105,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B3-T-Q1-C0",
+     "probability": 0.247,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B3-T-Q1-C1",
+     "probability": 0.3705,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B3-T-Q2-C0",
+     "probability": 0.133,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B3-T-Q2-C1",
+     "probability": 0.1995,
+     "reward": -1.0
+    }
+   ]
+  },
+  "B3-T-Q2-C0": {
+   "pick": [
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.1872,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.0468,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.2928,
+     "reward": -1.1229508197
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.0732,
+     "reward": -1.1229508197
+    },
+    {
+     "next_state": "B3-P-Q1-C0",
+     "probability": 0.1248,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B3-P-Q1-C1",
+     "probability": 0.0312,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B3-P-Q2-C0",
+     "probability": 0.1952,
+     "reward": -1.1229508197
+    },
+    {
+     "next_state": "B3-P-Q2-C1",
+     "probability": 0.0488,
+     "reward": -1.1229508197
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.32,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.08,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B3-P-Q2-C0",
+     "probability": 0.48,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B3-P-Q2-C1",
+     "probability": 0.12,
+     "reward": -2.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B3-D-Q2-C0",
+     "probability": 0.8,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B3-D-Q2-C1",
+     "probability": 0.2,
+     "reward": -2.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B2-T-Q2-C0",
+     "probability": 0.04,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B2-T-Q2-C1",
+     "probability": 0.01,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B3-T-Q2-C0",
+     "probability": 0.76,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B3-T-Q2-C1",
+     "probability": 0.19,
+     "reward": -2.0
+    }
+   ]
+  },
+  "B3-T-Q2-C1": {
+   "pick": [
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.07488,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.11232,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.24512,
+     "reward": -1.8420365535
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.36768,
+     "reward": -1.8420365535
+    },
+    {
+     "next_state": "B3-P-Q1-C0",
+     "probability": 0.01872,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B3-P-Q1-C1",
+     "probability": 0.02808,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B3-P-Q2-C0",
+     "probability": 0.06128,
+     "reward": -1.8420365535
+    },
+    {
+     "next_state": "B3-P-Q2-C1",
+     "probability": 0.09192,
+     "reward": -1.8420365535
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.16,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.24,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B3-P-Q2-C0",
+     "probability": 0.24,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B3-P-Q2-C1",
+     "probability": 0.36,
+     "reward": -2.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B3-D-Q2-C0",
+     "probability": 0.4,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B3-D-Q2-C1",
+     "probability": 0.6,
+     "reward": -2.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B2-T-Q2-C0",
+     "probability": 0.02,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B2-T-Q2-C1",
+     "probability": 0.03,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B3-T-Q2-C0",
+     "probability": 0.38,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B3-T-Q2-C1",
+     "probability": 0.57,
+     "reward": -2.0
+    }
+   ]
+  },
+  "B3-P-Q0-C0": {
+   "pick": [
+    {
+     "next_state": "B2-P-Q0-C0",
+     "probability": 0.208,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q0-C1",
+     "probability": 0.052,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.112,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.028,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-P-Q0-C0",
+     "probability": 0.312,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-P-Q0-C1",
+     "probability": 0.078,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-P-Q1-C0",
+     "probability": 0.168,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-P-Q1-C1",
+     "probability": 0.042,
+     "reward": -0.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B2-P-Q0-C0",
+     "probability": 0.208,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q0-C1",
+     "probability": 0.052,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.112,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.028,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-P-Q0-C0",
+     "probability": 0.312,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-P-Q0-C1",
+     "probability": 0.078,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-P-Q1-C0",
+     "probability": 0.168,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-P-Q1-C1",
+     "probability": 0.042,
+     "reward": -0.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B3-D-Q0-C0",
+     "probability": 0.52,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-D-Q0-C1",
+     "probability": 0.13,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-D-Q1-C0",
+     "probability": 0.28,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-D-Q1-C1",
+     "probability": 0.07,
+     "reward": -0.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B2-P-Q0-C0",
+     "probability": 0.026,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-P-Q0-C1",
+     "probability": 0.0065,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.014,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.0035,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B3-P-Q0-C0",
+     "probability": 0.494,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B3-P-Q0-C1",
+     "probability": 0.1235,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B3-P-Q1-C0",
+     "probability": 0.266,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B3-P-Q1-C1",
+     "probability": 0.0665,
+     "reward": 0.0
+    }
+   ]
+  },
+  "B3-P-Q0-C1": {
+   "pick": [
+    {
+     "next_state": "B2-P-Q0-C0",
+     "probability": 0.104,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q0-C1",
+     "probability": 0.156,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.056,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.084,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-P-Q0-C0",
+     "probability": 0.156,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-P-Q0-C1",
+     "probability": 0.234,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-P-Q1-C0",
+     "probability": 0.084,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-P-Q1-C1",
+     "probability": 0.126,
+     "reward": -0.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B2-P-Q0-C0",
+     "probability": 0.104,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q0-C1",
+     "probability": 0.156,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.056,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.084,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-P-Q0-C0",
+     "probability": 0.156,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-P-Q0-C1",
+     "probability": 0.234,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-P-Q1-C0",
+     "probability": 0.084,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-P-Q1-C1",
+     "probability": 0.126,
+     "reward": -0.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B3-D-Q0-C0",
+     "probability": 0.26,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-D-Q0-C1",
+     "probability": 0.39,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-D-Q1-C0",
+     "probability": 0.14,
+     "reward": -0.5
+    },
+    {
+     "next_state": "B3-D-Q1-C1",
+     "probability": 0.21,
+     "reward": -0.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B2-P-Q0-C0",
+     "probability": 0.013,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-P-Q0-C1",
+     "probability": 0.0195,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.007,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.0105,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B3-P-Q0-C0",
+     "probability": 0.247,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B3-P-Q0-C1",
+     "probability": 0.3705,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B3-P-Q1-C0",
+     "probability": 0.133,
+     "reward": 0.0
+    },
+    {
+     "next_state": "B3-P-Q1-C1",
+     "probability": 0.1995,
+     "reward": 0.0
+    }
+   ]
+  },
+  "B3-P-Q1-C0": {
+   "pick": [
+    {
+     "next_state": "B2-P-Q0-C0",
+     "probability": 0.2808,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B2-P-Q0-C1",
+     "probability": 0.0702,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.1824,
+     "reward": 6.7894736842
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.0456,
+     "reward": 6.7894736842
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.0168,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.0042,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-P-Q0-C0",
+     "probability": 0.1872,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B3-P-Q0-C1",
+     "probability": 0.0468,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B3-P-Q1-C0",
+     "probability": 0.1216,
+     "reward": 6.7894736842
+    },
+    {
+     "next_state": "B3-P-Q1-C1",
+     "probability": 0.0304,
+     "reward": 6.7894736842
+    },
+    {
+     "next_state": "B3-P-Q2-C0",
+     "probability": 0.0112,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-P-Q2-C1",
+     "probability": 0.0028,
+     "reward": -1.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.208,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.052,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.112,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.028,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-P-Q1-C0",
+     "probability": 0.312,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-P-Q1-C1",
+     "probability": 0.078,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-P-Q2-C0",
+     "probability": 0.168,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-P-Q2-C1",
+     "probability": 0.042,
+     "reward": -1.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B3-D-Q1-C0",
+     "probability": 0.52,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-D-Q1-C1",
+     "probability": 0.13,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-D-Q2-C0",
+     "probability": 0.28,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-D-Q2-C1",
+     "probability": 0.07,
+     "reward": -1.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.026,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.0065,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.014,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.0035,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B3-P-Q1-C0",
+     "probability": 0.494,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B3-P-Q1-C1",
+     "probability": 0.1235,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B3-P-Q2-C0",
+     "probability": 0.266,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B3-P-Q2-C1",
+     "probability": 0.0665,
+     "reward": -1.0
+    }
+   ]
+  },
+  "B3-P-Q1-C1": {
+   "pick": [
+    {
+     "next_state": "B2-P-Q0-C0",
+     "probability": 0.11232,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B2-P-Q0-C1",
+     "probability": 0.16848,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.15616,
+     "reward": 2.3729508197
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.23424,
+     "reward": 2.3729508197
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.05152,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.07728,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-P-Q0-C0",
+     "probability": 0.02808,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B3-P-Q0-C1",
+     "probability": 0.04212,
+     "reward": 8.5
+    },
+    {
+     "next_state": "B3-P-Q1-C0",
+     "probability": 0.03904,
+     "reward": 2.3729508197
+    },
+    {
+     "next_state": "B3-P-Q1-C1",
+     "probability": 0.05856,
+     "reward": 2.3729508197
+    },
+    {
+     "next_state": "B3-P-Q2-C0",
+     "probability": 0.01288,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-P-Q2-C1",
+     "probability": 0.01932,
+     "reward": -1.5
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.104,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.156,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.056,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.084,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-P-Q1-C0",
+     "probability": 0.156,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-P-Q1-C1",
+     "probability": 0.234,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-P-Q2-C0",
+     "probability": 0.084,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-P-Q2-C1",
+     "probability": 0.126,
+     "reward": -1.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B3-D-Q1-C0",
+     "probability": 0.26,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-D-Q1-C1",
+     "probability": 0.39,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-D-Q2-C0",
+     "probability": 0.14,
+     "reward": -1.5
+    },
+    {
+     "next_state": "B3-D-Q2-C1",
+     "probability": 0.21,
+     "reward": -1.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.013,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.0195,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.007,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.0105,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B3-P-Q1-C0",
+     "probability": 0.247,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B3-P-Q1-C1",
+     "probability": 0.3705,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B3-P-Q2-C0",
+     "probability": 0.133,
+     "reward": -1.0
+    },
+    {
+     "next_state": "B3-P-Q2-C1",
+     "probability": 0.1995,
+     "reward": -1.0
+    }
+   ]
+  },
+  "B3-P-Q2-C0": {
+   "pick": [
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.2808,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.0702,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.1992,
+     "reward": 0.5361445783
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.0498,
+     "reward": 0.5361445783
+    },
+    {
+     "next_state": "B3-P-Q1-C0",
+     "probability": 0.1872,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B3-P-Q1-C1",
+     "probability": 0.0468,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B3-P-Q2-C0",
+     "probability": 0.1328,
+     "reward": 0.5361445783
+    },
+    {
+     "next_state": "B3-P-Q2-C1",
+     "probability": 0.0332,
+     "reward": 0.5361445783
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.32,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.08,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B3-P-Q2-C0",
+     "probability": 0.48,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B3-P-Q2-C1",
+     "probability": 0.12,
+     "reward": -2.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B3-D-Q2-C0",
+     "probability": 0.8,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B3-D-Q2-C1",
+     "probability": 0.2,
+     "reward": -2.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.04,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.01,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B3-P-Q2-C0",
+     "probability": 0.76,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B3-P-Q2-C1",
+     "probability": 0.19,
+     "reward": -2.0
+    }
+   ]
+  },
+  "B3-P-Q2-C1": {
+   "pick": [
+    {
+     "next_state": "B2-P-Q1-C0",
+     "probability": 0.11232,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B2-P-Q1-C1",
+     "probability": 0.16848,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.20768,
+     "reward": -1.3351309707
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.31152,
+     "reward": -1.3351309707
+    },
+    {
+     "next_state": "B3-P-Q1-C0",
+     "probability": 0.02808,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B3-P-Q1-C1",
+     "probability": 0.04212,
+     "reward": 1.5
+    },
+    {
+     "next_state": "B3-P-Q2-C0",
+     "probability": 0.05192,
+     "reward": -1.3351309707
+    },
+    {
+     "next_state": "B3-P-Q2-C1",
+     "probability": 0.07788,
+     "reward": -1.3351309707
+    }
+   ],
+   "reposition": [
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.16,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.24,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B3-P-Q2-C0",
+     "probability": 0.24,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B3-P-Q2-C1",
+     "probability": 0.36,
+     "reward": -2.5
+    }
+   ],
+   "recharge": [
+    {
+     "next_state": "B3-D-Q2-C0",
+     "probability": 0.4,
+     "reward": -2.5
+    },
+    {
+     "next_state": "B3-D-Q2-C1",
+     "probability": 0.6,
+     "reward": -2.5
+    }
+   ],
+   "wait": [
+    {
+     "next_state": "B2-P-Q2-C0",
+     "probability": 0.02,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B2-P-Q2-C1",
+     "probability": 0.03,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B3-P-Q2-C0",
+     "probability": 0.38,
+     "reward": -2.0
+    },
+    {
+     "next_state": "B3-P-Q2-C1",
+     "probability": 0.57,
+     "reward": -2.0
+    }
+   ]
+  }
+ },
+ "solver": {
+  "policy": {
+   "B0-D-Q0-C0": "recharge",
+   "B0-D-Q0-C1": "recharge",
+   "B0-D-Q1-C0": "recharge",
+   "B0-D-Q1-C1": "recharge",
+   "B0-D-Q2-C0": "recharge",
+   "B0-D-Q2-C1": "recharge",
+   "B0-T-Q0-C0": "recharge",
+   "B0-T-Q0-C1": "recharge",
+   "B0-T-Q1-C0": "recharge",
+   "B0-T-Q1-C1": "recharge",
+   "B0-T-Q2-C0": "recharge",
+   "B0-T-Q2-C1": "recharge",
+   "B0-P-Q0-C0": "recharge",
+   "B0-P-Q0-C1": "recharge",
+   "B0-P-Q1-C0": "recharge",
+   "B0-P-Q1-C1": "recharge",
+   "B0-P-Q2-C0": "recharge",
+   "B0-P-Q2-C1": "recharge",
+   "B1-D-Q0-C0": "recharge",
+   "B1-D-Q0-C1": "recharge",
+   "B1-D-Q1-C0": "recharge",
+   "B1-D-Q1-C1": "recharge",
+   "B1-D-Q2-C0": "recharge",
+   "B1-D-Q2-C1": "recharge",
+   "B1-T-Q0-C0": "recharge",
+   "B1-T-Q0-C1": "recharge",
+   "B1-T-Q1-C0": "recharge",
+   "B1-T-Q1-C1": "recharge",
+   "B1-T-Q2-C0": "recharge",
+   "B1-T-Q2-C1": "recharge",
+   "B1-P-Q0-C0": "recharge",
+   "B1-P-Q0-C1": "recharge",
+   "B1-P-Q1-C0": "recharge",
+   "B1-P-Q1-C1": "recharge",
+   "B1-P-Q2-C0": "recharge",
+   "B1-P-Q2-C1": "recharge",
+   "B2-D-Q0-C0": "recharge",
+   "B2-D-Q0-C1": "recharge",
+   "B2-D-Q1-C0": "recharge",
+   "B2-D-Q1-C1": "recharge",
+   "B2-D-Q2-C0": "recharge",
+   "B2-D-Q2-C1": "recharge",
+   "B2-T-Q0-C0": "recharge",
+   "B2-T-Q0-C1": "recharge",
+   "B2-T-Q1-C0": "pick",
+   "B2-T-Q1-C1": "pick",
+   "B2-T-Q2-C0": "pick",
+   "B2-T-Q2-C1": "recharge",
+   "B2-P-Q0-C0": "wait",
+   "B2-P-Q0-C1": "wait",
+   "B2-P-Q1-C0": "pick",
+   "B2-P-Q1-C1": "pick",
+   "B2-P-Q2-C0": "pick",
+   "B2-P-Q2-C1": "pick",
+   "B3-D-Q0-C0": "reposition",
+   "B3-D-Q0-C1": "wait",
+   "B3-D-Q1-C0": "pick",
+   "B3-D-Q1-C1": "pick",
+   "B3-D-Q2-C0": "pick",
+   "B3-D-Q2-C1": "pick",
+   "B3-T-Q0-C0": "reposition",
+   "B3-T-Q0-C1": "wait",
+   "B3-T-Q1-C0": "pick",
+   "B3-T-Q1-C1": "pick",
+   "B3-T-Q2-C0": "pick",
+   "B3-T-Q2-C1": "pick",
+   "B3-P-Q0-C0": "wait",
+   "B3-P-Q0-C1": "wait",
+   "B3-P-Q1-C0": "pick",
+   "B3-P-Q1-C1": "pick",
+   "B3-P-Q2-C0": "pick",
+   "B3-P-Q2-C1": "wait"
+  },
+  "values": {
+   "B0-D-Q0-C0": 1.6609942267845688,
+   "B0-D-Q0-C1": 1.4978646609211321,
+   "B0-D-Q1-C0": -3.4557094062547544,
+   "B0-D-Q1-C1": -3.6612400653867447,
+   "B0-D-Q2-C0": -6.949902565827893,
+   "B0-D-Q2-C1": -7.153418445290591,
+   "B0-T-Q0-C0": -10.157173732756647,
+   "B0-T-Q0-C1": -10.22480231318947,
+   "B0-T-Q1-C0": -15.483660003887154,
+   "B0-T-Q1-C1": -15.561493688661294,
+   "B0-T-Q2-C0": -18.64107545463441,
+   "B0-T-Q2-C1": -18.718411488830238,
+   "B0-P-Q0-C0": -10.157173732756647,
+   "B0-P-Q0-C1": -10.22480231318947,
+   "B0-P-Q1-C0": -15.483660003887154,
+   "B0-P-Q1-C1": -15.561493688661294,
+   "B0-P-Q2-C0": -18.64107545463441,
+   "B0-P-Q2-C1": -18.718411488830238,
+   "B1-D-Q0-C0": 4.171432674299484,
+   "B1-D-Q0-C1": 3.7810375937134415,
+   "B1-D-Q1-C0": -0.21179199589516612,
+   "B1-D-Q1-C1": -0.7930942632792649,
+   "B1-D-Q2-C0": -4.313337874085255,
+   "B1-D-Q2-C1": -4.885800669532965,
+   "B1-T-Q0-C0": 1.9185684445113707,
+   "B1-T-Q0-C1": 1.744827658044532,
+   "B1-T-Q1-C0": -3.1748260065178204,
+   "B1-T-Q1-C1": -3.394545218356239,
+   "B1-T-Q2-C0": -6.706438911516057,
+   "B1-T-Q2-C1": -6.9239747737861865,
+   "B1-P-Q0-C0": 1.9185684445113707,
+   "B1-P-Q0-C1": 1.744827658044532,
+   "B1-P-Q1-C0": -3.1748260065178204,
+   "B1-P-Q1-C1": -3.394545218356239,
+   "B1-P-Q2-C0": -6.706438911516057,
+   "B1-P-Q2-C1": -6.9239747737861865,
+   "B2-D-Q0-C0": 6.245773262568954,
+   "B2-D-Q0-C1": 5.4557119578869315,
+   "B2-D-Q1-C0": 3.8262250297254154,
+   "B2-D-Q1-C1": 2.177182641182847,
+   "B2-D-Q2-C0": -1.3068296822494727,
+   "B2-D-Q2-C1": -2.9170905279240302,
+   "B2-T-Q0-C0": 4.421750922053719,
+   "B2-T-Q0-C1": 4.007283142121097,
+   "B2-T-Q1-C0": 5.882029017885697,
+   "B2-T-Q1-C1": 0.6301938717591453,
+   "B2-T-Q2-C0": -2.074697758010935,
+   "B2-T-Q2-C1": -4.659336880171496,
+   "B2-P-Q0-C0": 6.194078026386233,
+   "B2-P-Q0-C1": 5.084489609138241,
+   "B2-P-Q1-C0": 9.841921311960348,
+   "B2-P-Q1-C1": 3.1492686513417607,
+   "B2-P-Q2-C0": 0.2030088827995626,
+   "B2-P-Q2-C1": -4.531006212369042,
+   "B3-D-Q0-C0": 6.87321632634562,
+   "B3-D-Q0-C1": 6.036180225429478,
+   "B3-D-Q1-C0": 9.38384447900211,
+   "B3-D-Q1-C1": 4.684250481883478,
+   "B3-D-Q2-C0": 2.482397146668429,
+   "B3-D-Q2-C1": -2.0470500274219954,
+   "B3-T-Q0-C0": 9.271708883632044,
+   "B3-T-Q0-C1": 8.135291570108578,
+   "B3-T-Q1-C0": 12.727711732761655,
+   "B3-T-Q1-C1": 6.932458682527497,
+   "B3-T-Q2-C0": 5.292788608914487,
+   "B3-T-Q2-C1": -0.4044200084475302,
+   "B3-P-Q0-C0": 11.671346972216293,
+   "B3-P-Q0-C1": 10.457684855009319,
+   "B3-P-Q1-C0": 16.0715789865212,
+   "B3-P-Q1-C1": 9.180666883171517,
+   "B3-P-Q2-C0": 8.103180071160546,
+   "B3-P-Q2-C1": 1.7447579005662608
+  }
+ }
+}
