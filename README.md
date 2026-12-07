@@ -1,8 +1,9 @@
 # Intro to AI Capstone: Warehouse and Drone Picker (Option 4)
 
 One agent that combines search, CSP, game trees, an MDP, Q-learning and a
-Bayes' net with VPI. This README currently covers Partner B's Days 1–2 work
-(Component 3: MDP planning); Partner A adds search/CSP/games sections.
+Bayes' net with VPI. This README currently covers Partner B's work: Component 3 (MDP planning),
+Component 4 (Q-learning) and Component 5 (Bayes' net + VPI); Partner A adds
+search/CSP/games sections.
 
 ## Setup
 
@@ -16,6 +17,8 @@ pip install -r requirements.txt
 
 ```bash
 python -m scripts.run_mdp          # solve, compare VI/PI, export, sensitivity -> results/mdp/
+python -m scripts.run_rl           # Q-learning, 2 strategies x 10 seeds (~25 s) -> results/rl/
+python -m scripts.run_bayes        # Bayes' net, VE vs enumeration, VPI sweep -> results/bayes/
 python -m pytest tests -q          # unit tests
 ```
 
@@ -31,7 +34,14 @@ python -m pytest tests -q          # unit tests
 | `mdp/export.py` | B | Export for MDP Explorer (JSON + CSV) and a checker for Explorer's answer |
 | `mdp/sensitivity.py` | B | Sweeps over gamma and model parameters, plot |
 | `mdp/env.py` | B | `WarehouseEnv.step(s, a) -> (s', r)` sampler: the only door Q-learning may use |
+| `rl/qlearning.py` | B | Tabular Q-learning; sees only `env.step` (imports nothing from `mdp/`) |
+| `rl/compare.py` | B | Scores learned policies against the MDP optimum (evaluation only) |
+| `bayes/factors.py` | B | Factors, Variable Elimination (min-degree order), brute-force enumeration |
+| `bayes/network.py` | B | 6-node package-quality Bayes' net + camera node, CPTs, evidence sampler |
+| `bayes/decision.py` | B | Ship/discard/inspect decision network, VPI, `should_inspect()` gate |
 | `tests/test_mdp.py` | B | Row sums, VI == PI, hand-solved MDPs, env sampling |
+| `tests/test_rl.py` | B | Learner never imports the model, solves a hand MDP, reproducible |
+| `tests/test_bayes.py` | B | CPT rows, VE == enumeration, explaining away, VPI ≥ 0 and edge cases |
 | `docs/decision_log.md` | both | Design decisions (8 needed) |
 
 ## Component 3: the MDP
@@ -101,14 +111,55 @@ the visualization's step control), `pi_history.json`, `optimal_policy.csv`
 (the offline optimum Q-learning is compared against), `vi_convergence.png`,
 `sensitivity.png/.csv`, `mdp_events.jsonl` (logging hooks).
 
-## For Q-learning (Days 3–4)
+## Component 4: Q-learning
 
-```python
-from mdp.env import WarehouseEnv
-env = WarehouseEnv(seed=0)
-s = env.reset()
-s2, r = env.step(s, action)   # samples the model; never read P or R directly
-```
+The learner only calls `WarehouseEnv.step(s, a) -> (s', r)`. Every episode
+starts at full battery, at the dock, no orders, clear aisles, and lasts 50
+steps; gamma 0.95; learning rate 1/N(s,a)^0.6. Two strategies, 10 seeds each,
+3,000 episodes:
+
+| | ε-greedy, 1.0 → 0.05 | Optimistic Q₀ = 20, ε = 0.05 |
+|---|---|---|
+| Agreement with MDP policy, visited states | 90.7% (87.5–94.6) | 89.2% (83.3–94.4) |
+| Agreement, all 72 states | 76.1% | 74.0% |
+| Value gap at start state (V* = 6.87) | 0.21 | 0.23 |
+| RECHARGE at MEDIUM battery (MDP: 9) | 10.4 | 10.2 |
+| Battery deaths during training | 2,766 | 528 |
+| … in the first 500 episodes | 1,560 | 141 |
+
+Both find the optimal behaviour, including recharging early. Optimism learns
+almost as well with about 5× fewer battery deaths, so it does not over-explore
+into dangerous states here. Plots: `results/rl/learning_curves.png` (greedy-policy
+value with min/max band, training reward, battery deaths); per-seed numbers in
+`per_seed.csv`; side-by-side policies in `learned_vs_optimal_policy.csv`.
+
+## Component 5: Bayes' net and VPI
+
+Nodes (all binary): HandlingRoughness → DamagedItem (hidden) → BarcodeScanFail;
+DamagedItem + ConveyorJam (hidden) → WeightScaleDeviation; ConveyorJam →
+MotorTempHigh. The jam prior is 0.05, or 0.20 when aisles are congested (the
+MDP's congestion feeds in). The decision network adds CameraFlagsDamage (95%
+sensitive, 98% specific). All CPTs: `results/bayes/cpts.csv`.
+
+Variable Elimination (min-degree order) equals brute-force enumeration on all 5
+reported queries (`ve_vs_enumeration.csv`) and on every 2-evidence query in the
+tests. Explaining away: P(Damaged | ScaleDev) = 0.46, but 0.28 once MotorTempHigh
+is also seen.
+
+Decision: ship (+$20 if OK, −$60 if damaged), discard (−$30 / −$5), or pause the
+line for the camera first (downtime cost, default $5).
+
+| Evidence | P(damaged) | Act now | VPI(camera) | At $5 downtime |
+|---|---|---|---|---|
+| none | 0.07 | ship | $2.51 | ship |
+| BarcodeScanFail | 0.36 | ship | $18.23 | inspect first |
+| WeightScaleDeviation | 0.46 | ship | $23.35 | inspect first |
+| both | 0.87 | discard | $3.93 | discard |
+
+Inspection stops being worthwhile when downtime cost exceeds VPI
+(`results/bayes/vpi_sweep.png`). The main loop calls
+`bayes.decision.should_inspect(evidence, downtime_cost)`, and
+`bayes.network.sample_evidence(rng, congestion_high=...)` produces seeded readings.
 
 ## Schema sign-off
 

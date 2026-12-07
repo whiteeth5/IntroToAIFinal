@@ -7,6 +7,8 @@ from __future__ import annotations
 
 from typing import Optional, Tuple
 
+import numpy as np
+
 from shared.schemas import (Action, Battery, Congestion, QueueLevel, State,
                             Zone, make_rng)
 
@@ -31,8 +33,11 @@ class WarehouseEnv:
     def step(self, s: State, a: Action) -> Tuple[State, float]:
         key = (s, a)
         if key not in self._cache:
-            self._cache[key] = outcomes(s, a, self._params)
-        outs = self._cache[key]
-        i = self._rng.choice(len(outs), p=[o[0] for o in outs])
-        _, s2, r = outs[i]
+            outs = outcomes(s, a, self._params)
+            cum = np.cumsum([o[0] for o in outs])
+            cum[-1] = 1.0
+            self._cache[key] = (outs, cum)
+        outs, cum = self._cache[key]
+        i = int(np.searchsorted(cum, self._rng.random(), side="right"))
+        _, s2, r = outs[min(i, len(outs) - 1)]
         return s2, r

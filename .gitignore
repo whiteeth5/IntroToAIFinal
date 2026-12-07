@@ -3,3 +3,4 @@ __pycache__/
 .venv/
 *.pyc
 results/mdp/mdp_events.jsonl
+results/rl/rl_events.jsonl

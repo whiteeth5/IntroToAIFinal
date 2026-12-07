@@ -50,7 +50,39 @@ Format: decision · alternatives considered · evidence for the choice.
   same policy (test `test_iterative_pi_matches_linear_pi`). PI converges in 5 improvement
   steps from an all-PICK start, and from random starts to the same policy.
 
-## 6–8. To do
+## 6. Q-learning exploration: optimistic start (Q₀ = 20) + ε = 0.05 vs ε-greedy decaying 1.0 → 0.05 (Partner B)
 
-Candidates: Q-learning exploration strategy (Days 3–4), epsilon schedule, Bayes' net
-structure and sensor cost, Partner A's heuristics and CSP ordering.
+- **Alternatives:** pure greedy with optimism; a constant ε; Q₀ = V_max = 200 (10/(1−γ)).
+- **Evidence:** 10 seeds × 3,000 episodes each (`results/rl/`). Both reach about the same
+  policy (strict agreement with the MDP on visited states: 90.7% decay vs 89.2% optimistic;
+  value gap at the start state 0.21 vs 0.23 reward units, out of 6.87). The big difference is safety while learning:
+  ε-decay ran the battery out 2,766 times on average, optimism 528, and in the first 500
+  episodes 1,560 vs 141. So in this domain optimism does **not** over-explore into dangerous
+  states; random ε exploration does. Q₀ = 20 sits just above the best true value (≈16), so
+  optimism washes out quickly; Q₀ = 200 would take far longer. A small ε stays because pure
+  greedy can stop trying an action after one unlucky battery death.
+
+## 7. Q-learning setup: fixed start, α = 1/N(s,a)^0.6, 3,000 × 50-step episodes (Partner B)
+
+- **Alternatives:** random start states; constant α = 0.1; fewer episodes.
+- **Evidence:** every episode starts like a real shift (full battery, at the dock, no
+  orders, clear aisles). The cost: only ~56 of 72 states are visited ≥ 100 times (the 12
+  EMPTY-away-from-dock states are unreachable by design), so agreement is reported both on
+  all states (76% / 74%) and on visited states (~90%). The decaying α averages out the noisy
+  rewards (pick success, arrivals); value curves flatten by ~2,000 episodes
+  (`learning_curves.png`). Q-learning does find recharge-early: it recharges in 10.4 / 10.2
+  visited MEDIUM-battery states vs the MDP's 9.
+
+## 8. Bayes' net structure, CPTs and camera accuracy (Partner B)
+
+- **Alternatives:** BarcodeScanFail also caused by ConveyorJam; a 5-node net without
+  MotorTempHigh; a perfect camera.
+- **Evidence:** the 6-node net (HandlingRoughness → DamagedItem; DamagedItem + ConveyorJam →
+  WeightScaleDeviation; DamagedItem → BarcodeScanFail; ConveyorJam → MotorTempHigh) has two
+  hidden causes sharing one noisy sensor, which shows explaining away:
+  P(Damaged | ScaleDev) = 0.46 drops to 0.28 once the motor runs hot. CPT numbers are
+  plausible estimates (3% base damage rate, 15% when handled roughly, jams 4× likelier in
+  congestion); see `results/bayes/cpts.csv`. The camera is 95% sensitive / 98% specific: a
+  perfect camera makes VPI trivial, and a test checks VPI = 0 when the camera is pure noise.
+  VPI(Camera) is $2.51 with no evidence but $18.23 after a barcode failure and $23.35 after a
+  scale deviation, so with the default $5 downtime the robot inspects only suspicious packages.

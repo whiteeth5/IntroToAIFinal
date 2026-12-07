@@ -1,0 +1,15 @@
+node,given,P(node=True)
+HandlingRoughness,(prior),0.3
+DamagedItem,HandlingRoughness=F,0.03
+DamagedItem,HandlingRoughness=T,0.15
+ConveyorJam,(prior),0.05
+WeightScaleDeviation,"DamagedItem=F, ConveyorJam=F",0.05
+WeightScaleDeviation,"DamagedItem=F, ConveyorJam=T",0.4
+WeightScaleDeviation,"DamagedItem=T, ConveyorJam=F",0.8
+WeightScaleDeviation,"DamagedItem=T, ConveyorJam=T",0.9
+BarcodeScanFail,DamagedItem=F,0.05
+BarcodeScanFail,DamagedItem=T,0.4
+MotorTempHigh,ConveyorJam=F,0.1
+MotorTempHigh,ConveyorJam=T,0.8
+CameraFlagsDamage,DamagedItem=F,0.020000000000000018
+CameraFlagsDamage,DamagedItem=T,0.95

@@ -1,0 +1,132 @@
+{
+  "config": {
+    "seeds": 10,
+    "episodes": 3000,
+    "steps": 50,
+    "gamma": 0.95,
+    "start_state": "B3-D-Q0-C0",
+    "alpha": "1/N(s,a)^0.6",
+    "strategies": [
+      {
+        "start": 1.0,
+        "end": 0.05,
+        "decay_frac": 0.7,
+        "q_init": 0.0,
+        "name": "epsilon-decay"
+      },
+      {
+        "q_init": 20.0,
+        "eps": 0.05,
+        "name": "optimistic"
+      }
+    ]
+  },
+  "optimal": {
+    "V_start": 6.87321632634562,
+    "recharge_at_medium_all": 9
+  },
+  "epsilon-decay": {
+    "agree_strict_all": {
+      "mean": 0.7611111111111111,
+      "min": 0.7361111111111112,
+      "max": 0.7916666666666666
+    },
+    "agree_strict_visited": {
+      "mean": 0.9071428571428571,
+      "min": 0.875,
+      "max": 0.9464285714285714
+    },
+    "agree_near_visited": {
+      "mean": 0.9071428571428571,
+      "min": 0.875,
+      "max": 0.9464285714285714
+    },
+    "n_visited_states": {
+      "mean": 56.0,
+      "min": 56.0,
+      "max": 56.0
+    },
+    "value_gap_start": {
+      "mean": 0.20652710911665723,
+      "min": 0.06226627915916527,
+      "max": 0.7302728323975645
+    },
+    "value_gap_mean": {
+      "mean": 0.29167621604302363,
+      "min": 0.11187165383033193,
+      "max": 0.7630621360478023
+    },
+    "recharge_at_medium_visited": {
+      "mean": 10.4,
+      "min": 10.0,
+      "max": 11.0
+    },
+    "recharge_at_medium_optimal_visited": {
+      "mean": 9.0,
+      "min": 9.0,
+      "max": 9.0
+    },
+    "battery_deaths_total": {
+      "mean": 2765.9,
+      "min": 2672.0,
+      "max": 2845.0
+    },
+    "battery_deaths_first_500": {
+      "mean": 1559.8,
+      "min": 1502.0,
+      "max": 1605.0
+    }
+  },
+  "optimistic": {
+    "agree_strict_all": {
+      "mean": 0.7402777777777778,
+      "min": 0.6944444444444444,
+      "max": 0.7916666666666666
+    },
+    "agree_strict_visited": {
+      "mean": 0.8921942697414394,
+      "min": 0.8333333333333334,
+      "max": 0.9444444444444444
+    },
+    "agree_near_visited": {
+      "mean": 0.8921942697414394,
+      "min": 0.8333333333333334,
+      "max": 0.9444444444444444
+    },
+    "n_visited_states": {
+      "mean": 53.8,
+      "min": 53.0,
+      "max": 55.0
+    },
+    "value_gap_start": {
+      "mean": 0.22507954343357,
+      "min": 0.06226627915916527,
+      "max": 0.46413179866383825
+    },
+    "value_gap_mean": {
+      "mean": 0.6256125806519253,
+      "min": 0.2019624066028999,
+      "max": 1.3328088060657357
+    },
+    "recharge_at_medium_visited": {
+      "mean": 10.2,
+      "min": 8.0,
+      "max": 11.0
+    },
+    "recharge_at_medium_optimal_visited": {
+      "mean": 9.0,
+      "min": 9.0,
+      "max": 9.0
+    },
+    "battery_deaths_total": {
+      "mean": 527.8,
+      "min": 501.0,
+      "max": 562.0
+    },
+    "battery_deaths_first_500": {
+      "mean": 140.5,
+      "min": 129.0,
+      "max": 157.0
+    }
+  }
+}

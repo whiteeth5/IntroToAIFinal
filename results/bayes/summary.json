@@ -1,0 +1,89 @@
+{
+  "queries": [
+    {
+      "query": "P(Damaged | ScaleDev)",
+      "VE": 0.4573273079406069,
+      "enumeration": 0.457327307940607,
+      "abs_diff": 1.1102230246251565e-16,
+      "elim_order": "BarcodeScanFail > HandlingRoughness > MotorTempHigh > ConveyorJam",
+      "max_factor_vars": 2
+    },
+    {
+      "query": "P(Damaged | ScaleDev, MotorHot)  [explaining away]",
+      "VE": 0.27610421141096275,
+      "enumeration": 0.2761042114109628,
+      "abs_diff": 5.551115123125783e-17,
+      "elim_order": "BarcodeScanFail > ConveyorJam > HandlingRoughness",
+      "max_factor_vars": 2
+    },
+    {
+      "query": "P(Jam | ScaleDev, MotorHot)",
+      "VE": 0.6469324866934354,
+      "enumeration": 0.6469324866934355,
+      "abs_diff": 1.1102230246251565e-16,
+      "elim_order": "BarcodeScanFail > HandlingRoughness > DamagedItem",
+      "max_factor_vars": 2
+    },
+    {
+      "query": "P(Damaged | BarcodeFail)",
+      "VE": 0.3611491108071136,
+      "enumeration": 0.36114911080711354,
+      "abs_diff": 5.551115123125783e-17,
+      "elim_order": "HandlingRoughness > MotorTempHigh > ConveyorJam > WeightScaleDeviation",
+      "max_factor_vars": 3
+    },
+    {
+      "query": "P(Jam | BarcodeFail, MotorHot)",
+      "VE": 0.29629629629629634,
+      "enumeration": 0.29629629629629634,
+      "abs_diff": 0.0,
+      "elim_order": "HandlingRoughness > DamagedItem > WeightScaleDeviation",
+      "max_factor_vars": 3
+    }
+  ],
+  "vpi": [
+    {
+      "evidence": "no evidence",
+      "P(damaged)": 0.066,
+      "act_now": "ship",
+      "EU_act_now": 14.719999999999999,
+      "EU_with_camera": 17.2345,
+      "VPI": 2.5145000000000017,
+      "decision_at_$5": "ship"
+    },
+    {
+      "evidence": "BarcodeScanFail",
+      "P(damaged)": 0.3611491108071136,
+      "act_now": "ship",
+      "EU_act_now": -8.891928864569088,
+      "EU_with_camera": 9.33926128590971,
+      "VPI": 18.2311901504788,
+      "decision_at_$5": "inspect first"
+    },
+    {
+      "evidence": "WeightScaleDeviation",
+      "P(damaged)": 0.4573273079406069,
+      "act_now": "ship",
+      "EU_act_now": -16.58618463524855,
+      "EU_with_camera": 6.766494512588762,
+      "VPI": 23.352679147837314,
+      "decision_at_$5": "inspect first"
+    },
+    {
+      "evidence": "BarcodeScanFail + WeightScaleDeviation",
+      "P(damaged)": 0.8708319247672025,
+      "act_now": "discard",
+      "EU_act_now": -8.229201880819938,
+      "EU_with_camera": -4.294753987522668,
+      "VPI": 3.9344478932972695,
+      "decision_at_$5": "discard"
+    }
+  ],
+  "utilities": {
+    "ship_ok": 20.0,
+    "ship_damaged": -60.0,
+    "discard_ok": -30.0,
+    "discard_damaged": -5.0,
+    "downtime_cost": 5.0
+  }
+}

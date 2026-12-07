@@ -1,0 +1,6 @@
+query,VE,enumeration,abs_diff,elim_order,max_factor_vars
+P(Damaged | ScaleDev),0.4573273079406069,0.457327307940607,1.1102230246251565e-16,BarcodeScanFail > HandlingRoughness > MotorTempHigh > ConveyorJam,2
+"P(Damaged | ScaleDev, MotorHot)  [explaining away]",0.27610421141096275,0.2761042114109628,5.551115123125783e-17,BarcodeScanFail > ConveyorJam > HandlingRoughness,2
+"P(Jam | ScaleDev, MotorHot)",0.6469324866934354,0.6469324866934355,1.1102230246251565e-16,BarcodeScanFail > HandlingRoughness > DamagedItem,2
+P(Damaged | BarcodeFail),0.3611491108071136,0.36114911080711354,5.551115123125783e-17,HandlingRoughness > MotorTempHigh > ConveyorJam > WeightScaleDeviation,3
+"P(Jam | BarcodeFail, MotorHot)",0.29629629629629634,0.29629629629629634,0.0,HandlingRoughness > DamagedItem > WeightScaleDeviation,3
