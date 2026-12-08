@@ -1,0 +1,160 @@
+{
+  "difficulty": "medium",
+  "mode": "minimax",
+  "steps": 6,
+  "csp_solved": true,
+  "csp_assignment": {
+    "5": "P1:T0",
+    "1": "P1:T1",
+    "3": "P2:T0",
+    "4": "P2:T1",
+    "2": "P1:T0"
+  },
+  "csp_stats": {
+    "backtracks": 0,
+    "assignments_tried": 5,
+    "pruned": 0,
+    "ac3_revisions": 0,
+    "runtime_ms": 0.20891602616757154
+  },
+  "initial_route_check": {
+    "goal": [
+      13,
+      8
+    ],
+    "ucs_cost": 33.0,
+    "astar_cost": 33.0,
+    "ucs_steps": 33,
+    "astar_steps": 33
+  },
+  "game_totals": {
+    "nodes_evaluated": 64,
+    "pruned_branches": 0,
+    "chance_branches": 0,
+    "final_cell": [
+      14,
+      2
+    ],
+    "final_battery_kwh": 8.94
+  },
+  "trajectory": [
+    {
+      "t": 0,
+      "from": [
+        14,
+        2
+      ],
+      "to": [
+        14,
+        2
+      ],
+      "goal": [
+        13,
+        8
+      ],
+      "score": -44.01,
+      "battery_kwh": 8.99,
+      "congested_next": []
+    },
+    {
+      "t": 1,
+      "from": [
+        14,
+        2
+      ],
+      "to": [
+        14,
+        2
+      ],
+      "goal": [
+        11,
+        9
+      ],
+      "score": -44.02,
+      "battery_kwh": 8.98,
+      "congested_next": []
+    },
+    {
+      "t": 2,
+      "from": [
+        14,
+        2
+      ],
+      "to": [
+        14,
+        2
+      ],
+      "goal": [
+        3,
+        0
+      ],
+      "score": -44.03,
+      "battery_kwh": 8.97,
+      "congested_next": [
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "t": 3,
+      "from": [
+        14,
+        2
+      ],
+      "to": [
+        14,
+        2
+      ],
+      "goal": [
+        4,
+        2
+      ],
+      "score": -44.04,
+      "battery_kwh": 8.96,
+      "congested_next": []
+    },
+    {
+      "t": 4,
+      "from": [
+        14,
+        2
+      ],
+      "to": [
+        14,
+        2
+      ],
+      "goal": [
+        13,
+        5
+      ],
+      "score": -44.05,
+      "battery_kwh": 8.95,
+      "congested_next": []
+    },
+    {
+      "t": 5,
+      "from": [
+        14,
+        2
+      ],
+      "to": [
+        14,
+        2
+      ],
+      "goal": [
+        13,
+        8
+      ],
+      "score": -44.06,
+      "battery_kwh": 8.94,
+      "congested_next": [
+        [
+          14,
+          8
+        ]
+      ]
+    }
+  ]
+}
