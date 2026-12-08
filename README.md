@@ -20,6 +20,8 @@ python -m scripts.run_mdp          # solve, compare VI/PI, export, sensitivity -
 python -m scripts.run_rl           # Q-learning, 2 strategies x 10 seeds (~25 s) -> results/rl/
 python -m scripts.run_bayes        # Bayes' net, VE vs enumeration, VPI sweep -> results/bayes/
 python -m pytest tests -q          # unit tests
+python3 -m scripts.run_search_experiments
+python3 -m scripts.run_warehouse_sim
 ```
 
 ## Layout
@@ -43,6 +45,12 @@ python -m pytest tests -q          # unit tests
 | `tests/test_rl.py` | B | Learner never imports the model, solves a hand MDP, reproducible |
 | `tests/test_bayes.py` | B | CPT rows, VE == enumeration, explaining away, VPI ≥ 0 and edge cases |
 | `docs/decision_log.md` | both | Design decisions (8 needed) |
+
+| `search/` | A | Grid pathfinding and admissible/consistent heuristics (`BFS`, `UCS`, `A*`) |
+| `csp/` | A | Order-to-tote assignment CSP with MRV, LCV, forward checking, and AC-3 |
+| `game/` | A | Minimax with alpha-beta pruning and Expectimax for aisle contention |
+| `scripts/run_search_experiments.py` | A | Benchmark runner comparing search algorithms and heuristics across trials |
+| `scripts/run_warehouse_sim.py` | A | Unified warehouse simulation runner connecting core AI modules |
 
 ## Component 3: the MDP
 
@@ -163,5 +171,5 @@ Inspection stops being worthwhile when downtime cost exceeds VPI
 
 ## Schema sign-off
 
-- [ ] Partner A reviewed `shared/schemas.py`
+- [x] Partner A reviewed `shared/schemas.py`
 - [x] Partner B reviewed `shared/schemas.py`
