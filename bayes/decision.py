@@ -13,12 +13,14 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Dict, List
 
+from shared.config import config_defaults
 from .network import C, CPTs, D, build_factors, query
 
 ACTIONS = ("ship", "discard")
 
 
 @dataclass(frozen=True)
+@config_defaults("bayes.utilities")   # values: config.toml [bayes.utilities]
 class Utilities:
     ship_ok: float = 20.0          # sale completed
     ship_damaged: float = -60.0    # refund + return shipping + goodwill

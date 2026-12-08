@@ -7,6 +7,7 @@ from typing import Dict, List
 from csp.tote_csp import TotePackingCSP, ToteSlot
 from game.warehouse_games import WarehouseGameSolver
 from search.grid_search import astar_search, build_warehouse, ucs_search
+from shared.config import get
 from shared.logging_hooks import EventLogger
 from shared.schemas import Cell, DIFFICULTY_SEEDS, Order, WorldState, make_rng
 
@@ -172,7 +173,8 @@ def run_unified_simulation(
 
 
 if __name__ == "__main__":
-    exp_res = run_unified_simulation("medium", sim_steps=6, mode="expectimax")
-    mm_res = run_unified_simulation("medium", sim_steps=6, mode="minimax")
+    diff, steps = get("warehouse_sim.difficulty"), get("warehouse_sim.steps")
+    exp_res = run_unified_simulation(diff, sim_steps=steps, mode="expectimax")
+    mm_res = run_unified_simulation(diff, sim_steps=steps, mode="minimax")
     print("Expectimax summary:", json.dumps({k: v for k, v in exp_res.items() if k != "trajectory"}, indent=2))
     print("Minimax summary:", json.dumps({k: v for k, v in mm_res.items() if k != "trajectory"}, indent=2))

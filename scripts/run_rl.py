@@ -4,6 +4,8 @@ plot learning curves, compare with the MDP optimum.
     python -m scripts.run_rl
     python -m scripts.run_rl --seeds 5 --episodes 1000     # quicker
 
+Defaults (seeds, episodes, learning rate, exploration) come from config.toml [rl].
+
 Writes everything to results/rl/.
 """
 from __future__ import annotations
@@ -20,6 +22,7 @@ from mdp.solvers import policy_iteration
 from mdp.warehouse import WarehouseParams, build_mdp
 from rl.compare import compare_policies, start_value_fn
 from rl.qlearning import EpsilonDecay, Optimistic, train
+from shared.config import get
 from shared.logging_hooks import EventLogger
 from shared.schemas import Action, Battery
 
@@ -40,9 +43,9 @@ def recharge_at_medium(mdp, policy, visited=None) -> int:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--seeds", type=int, default=10)
-    ap.add_argument("--episodes", type=int, default=3000)
-    ap.add_argument("--steps", type=int, default=50)
+    ap.add_argument("--seeds", type=int, default=get("rl.seeds"))
+    ap.add_argument("--episodes", type=int, default=get("rl.episodes"))
+    ap.add_argument("--steps", type=int, default=get("rl.steps"))
     ap.add_argument("--out", default="results/rl")
     args = ap.parse_args()
     out = Path(args.out)
@@ -63,12 +66,12 @@ def main():
         for seed in range(args.seeds):
             env = WarehouseEnv(params, seed=seed)           # env RNG
             r = train(env, mdp.states, mdp.actions, start, args.episodes, args.steps, strat,
-                      params.gamma, seed=10_000 + seed, event_fn=battery_died,
+                      params.gamma, seed=get("rl.agent_seed_offset") + seed, event_fn=battery_died,
                       eval_fn=eval_fn, logger=logger)
             runs[strat.name].append(r)
             pol = r.greedy_policy()
             c = compare_policies(mdp, pol, opt.policy, opt.V, si, r.visits)
-            visited = r.visits.sum(axis=1) >= 100
+            visited = r.visits.sum(axis=1) >= get("rl.min_visits")
             rows.append({"strategy": strat.name, "seed": seed, **c,
                          "recharge_at_medium_visited": recharge_at_medium(mdp, pol, visited),
                          "recharge_at_medium_optimal_visited": recharge_at_medium(mdp, opt.policy, visited),
@@ -82,7 +85,7 @@ def main():
 
     summary = {"config": {"seeds": args.seeds, "episodes": args.episodes, "steps": args.steps,
                           "gamma": params.gamma, "start_state": start.short(),
-                          "alpha": "1/N(s,a)^0.6",
+                          "alpha": f"1/N(s,a)^{get('rl.alpha_power')}",
                           "strategies": [vars(s) for s in STRATEGIES]},
                "optimal": {"V_start": float(opt.V[si]),
                            "recharge_at_medium_all": recharge_at_medium(mdp, opt.policy)}}

@@ -12,11 +12,13 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Set, Tuple
 
+from shared.config import config_defaults
 from search.grid_search import WarehouseLayout, build_warehouse
 from shared.schemas import DIFFICULTY_SEEDS, Cell, Order, WorldState, make_rng
 
 
 @dataclass(frozen=True)
+@config_defaults("sim.world")   # values: config.toml [sim.world]
 class WorldConfig:
     difficulty: str = "easy"
     horizon: int = 300                 # turns per episode

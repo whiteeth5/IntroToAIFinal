@@ -19,6 +19,7 @@ from pathlib import Path
 
 import numpy as np
 
+from shared.config import get
 from shared.logging_hooks import EventLogger
 from shared.schemas import DIFFICULTY_SEEDS
 from sim.episode import RunConfig, run_episode
@@ -33,12 +34,13 @@ SUMMARY_KEYS = ["net_utility", "delivered_on_time", "delivered_late", "undeliver
                 "csp_backtracks", "csp_excluded_orders", "runtime_s"]
 
 
-def main(out="results/integration", extra_seeds=10):
+def main(out="results/integration", extra_seeds=None):
+    extra_seeds = get("integration.extra_seeds") if extra_seeds is None else extra_seeds
     out = Path(out)
     (out / "logs").mkdir(parents=True, exist_ok=True)
     policies = {"mdp": HighLevelPolicy("mdp"), "q": HighLevelPolicy("q", seed=0)}
     agree = np.mean([policies["mdp"].table[s] == policies["q"].table[s] for s in policies["mdp"].table])
-    print(f"Q-learning policy agrees with the MDP policy on {agree:.0%} of the 72 states\n")
+    print(f"Q-learning policy agrees with the MDP policy on {agree:.0%} of the {len(policies['mdp'].table)} states\n")
 
     rows, curves = [], {}
     print("Main runs (VPI inspection):")
@@ -89,7 +91,7 @@ def main(out="results/integration", extra_seeds=10):
     summary = {"policy_agreement_q_vs_mdp": float(agree), "main_runs": rows,
                "inspection": _inspection_summary(exp_rows)}
     (out / "summary.json").write_text(json.dumps(summary, indent=2))
-    plot(curves, summary["inspection"], out)
+    plot(curves, summary["inspection"], out, extra_seeds)
     print(f"\nSaved to {out}/")
 
 
@@ -110,7 +112,7 @@ def _inspection_summary(exp_rows):
     return out
 
 
-def plot(curves, insp, out):
+def plot(curves, insp, out, extra_seeds):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -121,7 +123,8 @@ def plot(curves, insp, out):
         d, pol, _ = name.split("_")
         axes[0].plot(ys, color=colors[d], ls="-" if pol == "mdp" else "--",
                      label=f"{d}, {'MDP' if pol == 'mdp' else 'Q-learning'} policy")
-    axes[0].set(title="Cumulative net utility per turn (difficulty seeds 11 / 22 / 33)",
+    axes[0].set(title="Cumulative net utility per turn (difficulty seeds "
+                      + " / ".join(str(DIFFICULTY_SEEDS[d]) for d in DIFFS) + ")",
                 xlabel="turn", ylabel="net utility")
     axes[0].grid(alpha=0.3)
     axes[0].legend(fontsize=8)
@@ -133,7 +136,7 @@ def plot(curves, insp, out):
                     0.27, label={"vpi": "VPI gate", "never": "never inspect",
                                  "always": "always inspect"}[mode])
     axes[1].set_xticks(x, DIFFS)
-    axes[1].set(title="Package utility per package ($), 10 seeds per difficulty",
+    axes[1].set(title=f"Package utility per package ($), {extra_seeds} seeds per difficulty",
                 ylabel="$ per package")
     axes[1].grid(alpha=0.3, axis="y")
     axes[1].legend(fontsize=8)

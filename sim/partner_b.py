@@ -20,10 +20,11 @@ from mdp.solvers import policy_iteration
 from mdp.warehouse import WarehouseParams, build_mdp
 from rl.qlearning import Optimistic, train
 from search.grid_search import WarehouseLayout
+from shared.config import get
 from shared.schemas import (Action, Congestion, State, WorldState, Zone,
                             battery_bucket, queue_bucket)
 
-CONGESTION_HIGH_CELLS = 2  # this many congested cells counts as HIGH congestion
+CONGESTION_HIGH_CELLS = get("sim.agent.congestion_high_cells")  # config.toml [sim.agent]; this many congested cells counts as HIGH congestion
 
 
 def zone_of(cell, layout: WarehouseLayout) -> Zone:
@@ -52,15 +53,16 @@ class HighLevelPolicy:
     """'mdp': the Policy Iteration optimum.  'q': a Q-learning agent trained only
     through env.step (optimistic init, the Days 3-4 default), greedy at run time."""
 
-    def __init__(self, mode: str = "mdp", seed: int = 0, episodes: int = 3000):
+    def __init__(self, mode: str = "mdp", seed: int = 0, episodes: Optional[int] = None):
+        episodes = get("sim.agent.q_policy_episodes") if episodes is None else episodes
         self.mode = mode
         mdp = build_mdp(WarehouseParams())
         if mode == "mdp":
             pol = policy_iteration(mdp).policy
         elif mode == "q":
             start = WarehouseEnv().reset()
-            r = train(WarehouseEnv(seed=seed), mdp.states, mdp.actions, start, episodes, 50,
-                      Optimistic(), mdp.gamma, seed=10_000 + seed)
+            r = train(WarehouseEnv(seed=seed), mdp.states, mdp.actions, start, episodes, get("rl.steps"),
+                      Optimistic(), mdp.gamma, seed=get("rl.agent_seed_offset") + seed)
             pol = r.greedy_policy()
         else:
             raise ValueError(mode)

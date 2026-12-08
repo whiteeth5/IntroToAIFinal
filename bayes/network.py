@@ -20,6 +20,7 @@ from typing import Dict, List, Sequence, Tuple
 
 import numpy as np
 
+from shared.config import config_defaults
 from .factors import Factor, enumerate_query, variable_elimination
 
 R, D, J, W, B, M, C = ("HandlingRoughness", "DamagedItem", "ConveyorJam",
@@ -29,6 +30,7 @@ CORE_NODES = (R, D, J, W, B, M)
 
 
 @dataclass(frozen=True)
+@config_defaults("bayes.cpts")   # values: config.toml [bayes.cpts]
 class CPTs:
     """P(node = True | parents). One line of justification each (see decision log)."""
     p_rough: float = 0.30                 # ~30% of picks are rushed / rough handling

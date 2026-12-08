@@ -14,6 +14,7 @@ import itertools
 from dataclasses import dataclass, replace
 from typing import List, Tuple
 
+from shared.config import config_defaults
 from shared.schemas import (ACTIONS, Action, Battery, Congestion, QueueLevel,
                             State, Zone)
 
@@ -21,6 +22,7 @@ from .core import TabularMDP
 
 
 @dataclass(frozen=True)
+@config_defaults("mdp")   # values: config.toml [mdp]
 class WarehouseParams:
     gamma: float = 0.95
     # dynamics

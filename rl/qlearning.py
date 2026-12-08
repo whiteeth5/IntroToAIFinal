@@ -7,7 +7,8 @@ reward table: this module imports nothing from mdp/ on purpose.
 
 Update rule (per step):
     Q(s,a) <- Q(s,a) + alpha(s,a) * [ r + gamma * max_a' Q(s',a') - Q(s,a) ]
-with a decaying, per state-action learning rate alpha = 1 / N(s,a)^0.6.
+with a decaying, per state-action learning rate alpha = 1 / N(s,a)^alpha_power
+(alpha_power = 0.6 by default; set in config.toml [rl]).
 """
 from __future__ import annotations
 
@@ -17,11 +18,13 @@ from typing import Callable, Hashable, List, Optional, Sequence
 
 import numpy as np
 
+from shared.config import config_defaults, get
 from shared.logging_hooks import EventLogger, NULL_LOGGER
 
 
 # ---------------------------------------------------------------- exploration
 @dataclass(frozen=True)
+@config_defaults("rl.epsilon_decay")   # values: config.toml [rl.epsilon_decay]
 class EpsilonDecay:
     """Strategy A: Q starts at 0; epsilon decays exponentially from `start`
     to `end`, reaching `end` after `decay_frac` of training, then stays."""
@@ -37,6 +40,7 @@ class EpsilonDecay:
 
 
 @dataclass(frozen=True)
+@config_defaults("rl.optimistic")   # values: config.toml [rl.optimistic]
 class Optimistic:
     """Strategy B: every Q starts at an optimistic value, so untried actions look
     better than they are; plus a small fixed epsilon (allowed by the brief)."""
@@ -66,9 +70,9 @@ class TrainResult:
 # ---------------------------------------------------------------- learner
 def train(env, states: Sequence[Hashable], actions: Sequence[Hashable], start_state: Hashable,
           n_episodes: int, steps_per_episode: int, strategy, gamma: float, seed: int,
-          alpha_power: float = 0.6,
+          alpha_power: Optional[float] = None,
           event_fn: Optional[Callable] = None,
-          eval_fn: Optional[Callable[[np.ndarray], float]] = None, eval_every: int = 100,
+          eval_fn: Optional[Callable[[np.ndarray], float]] = None, eval_every: Optional[int] = None,
           logger: EventLogger = NULL_LOGGER) -> TrainResult:
     """Train one Q-learning agent.
 
@@ -78,6 +82,8 @@ def train(env, states: Sequence[Hashable], actions: Sequence[Hashable], start_st
     eval_fn    : optional policy -> value, called every `eval_every` episodes.
                  Evaluation only (for plots); the agent never sees its output.
     """
+    alpha_power = get("rl.alpha_power") if alpha_power is None else alpha_power
+    eval_every = get("rl.eval_every") if eval_every is None else eval_every
     s_idx = {s: i for i, s in enumerate(states)}
     S, A = len(states), len(actions)
     rng = np.random.default_rng(seed)

@@ -3,6 +3,8 @@
     python -m scripts.run_mdp            # from the project root
     python -m scripts.run_mdp --gamma 0.9 --theta 1e-8
 
+Defaults (gamma, rewards, noise, theta, sensitivity sweeps) come from config.toml.
+
 Writes everything to results/mdp/.
 """
 from __future__ import annotations
@@ -19,6 +21,7 @@ from mdp.export import export
 from mdp.sensitivity import plot, sweep
 from mdp.solvers import policy_iteration, value_iteration
 from mdp.warehouse import WarehouseParams, build_mdp
+from shared.config import get
 from shared.logging_hooks import EventLogger
 from shared.schemas import Battery, Congestion, QueueLevel, State, Zone
 
@@ -36,7 +39,7 @@ HAND_PICKED = [
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--gamma", type=float, default=WarehouseParams().gamma)
-    ap.add_argument("--theta", type=float, default=1e-6)
+    ap.add_argument("--theta", type=float, default=get("mdp.solver.theta"))
     ap.add_argument("--out", default="results/mdp")
     ap.add_argument("--no-sensitivity", action="store_true")
     args = ap.parse_args()
@@ -84,12 +87,9 @@ def main():
     _plot_convergence(vi, out / "vi_convergence.png")
 
     if not args.no_sensitivity:
-        sweeps = {
-            "gamma": sweep("gamma", [0.5, 0.8, 0.9, 0.95, 0.99]),
-            "drain_pick": sweep("drain_pick", [0.3, 0.45, 0.6, 0.75, 0.9]),
-            "order_reward": sweep("order_reward", [5.0, 10.0, 20.0, 40.0]),
-            "battery_died_penalty": sweep("battery_died_penalty", [0.0, 5.0, 25.0, 50.0]),
-        }
+        # parameters and values to sweep: config.toml [mdp.sensitivity]
+        sweeps = {name: sweep(name, list(values), theta=args.theta)
+                  for name, values in get("mdp.sensitivity").items()}
         rows = [r for rs in sweeps.values() for r in rs]
         with (out / "sensitivity.csv").open("w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
