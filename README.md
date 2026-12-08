@@ -163,5 +163,5 @@ Inspection stops being worthwhile when downtime cost exceeds VPI
 
 ## Schema sign-off
 
-- [ ] Partner A reviewed `shared/schemas.py`
+- [x] Partner A reviewed `shared/schemas.py` (signed off 2026-12-07)
 - [x] Partner B reviewed `shared/schemas.py`

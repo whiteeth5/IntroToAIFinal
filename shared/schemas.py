@@ -4,8 +4,8 @@ Both partners import from here and nowhere else. Partner A's search/CSP/game
 code and Partner B's MDP/RL/Bayes code talk ONLY through these types, so
 either side can change its internals without breaking the other.
 
-DRAFT: agreed by Partner B; Partner A must review and sign off before
-module code diverges (see README, "Schema sign-off").
+Signed off by both partners on 2026-12-07 (see README, "Schema sign-off").
+Change only with both partners' agreement.
 
 Option 4: Automated Fulfillment Warehouse and Drone Picker.
 """
