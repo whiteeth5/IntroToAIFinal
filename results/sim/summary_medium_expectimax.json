@@ -15,7 +15,7 @@
     "assignments_tried": 5,
     "pruned": 0,
     "ac3_revisions": 0,
-    "runtime_ms": 0.2470420440658927
+    "runtime_ms": 0.26008300483226776
   },
   "initial_route_check": {
     "goal": [
