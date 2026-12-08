@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 results/mdp/mdp_events.jsonl
 results/rl/rl_events.jsonl
+results/integration/logs/

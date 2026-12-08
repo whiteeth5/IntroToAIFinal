@@ -15,7 +15,7 @@
     "assignments_tried": 5,
     "pruned": 0,
     "ac3_revisions": 0,
-    "runtime_ms": 0.26008300483226776
+    "runtime_ms": 0.30767799999864565
   },
   "initial_route_check": {
     "goal": [
@@ -111,7 +111,7 @@
         4,
         2
       ],
-      "score": -9.0,
+      "score": -1.2,
       "battery_kwh": 8.8,
       "congested_next": []
     },
