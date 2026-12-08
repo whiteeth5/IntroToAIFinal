@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import time
 from dataclasses import asdict, dataclass, field, replace
-from typing import Dict, List, Optional
+from typing import Dict, Iterator, List, Optional
 
 from bayes.network import B, C, D, M, R, W, CPTs, sample_evidence
 from csp.tote_csp import TotePackingCSP, ToteSlot
@@ -115,6 +115,19 @@ def _nearest(cells, frm):
 def run_episode(cfg: RunConfig, logger: EventLogger = NULL_LOGGER,
                 policy: Optional[HighLevelPolicy] = None) -> RunResult:
     t0 = time.perf_counter()
+    res = RunResult(config=asdict(cfg))
+    for _ in iter_episode(cfg, logger, policy, res):
+        pass
+    res.runtime_s = time.perf_counter() - t0
+    return res
+
+
+def iter_episode(cfg: RunConfig, logger: EventLogger = NULL_LOGGER,
+                 policy: Optional[HighLevelPolicy] = None,
+                 res: Optional[RunResult] = None) -> Iterator[dict]:
+    """The episode loop as a generator: yields one frame (a plain dict describing
+    what every component did) per turn, so the visualization can step it live.
+    `res` is filled in as the episode runs; run_episode just drains this."""
     seed = cfg.seed if cfg.seed is not None else DIFFICULTY_SEEDS[cfg.difficulty]
     world = World(WorldConfig(difficulty=cfg.difficulty), seed=seed)
     layout = world.layout
@@ -122,7 +135,8 @@ def run_episode(cfg: RunConfig, logger: EventLogger = NULL_LOGGER,
     belief = JamBelief()
     game = WarehouseGameSolver(layout, seed=seed, logger=logger)
     sensor_rng = make_rng(seed + 2)      # package sensors and motor readings
-    res = RunResult(config=asdict(cfg))
+    if res is None:
+        res = RunResult(config=asdict(cfg))
     shelves = shelf_cells(layout)
     cpts = CPTs()
 
@@ -150,6 +164,9 @@ def run_episode(cfg: RunConfig, logger: EventLogger = NULL_LOGGER,
     for _ in range(world.cfg.horizon):
         ws = world.snapshot()
         reward = 0.0
+        frame = {"t": world.t, "robot_before": world.robot, "path": [], "game": None,
+                 "packages": [], "decided": False, "override": False, "died": False,
+                 "picked": None}
         cong_high = congestion_level(ws).name == "HIGH"
 
         # 1. belief update: this turn's motor reading -> P(conveyor jam)
@@ -157,6 +174,7 @@ def run_episode(cfg: RunConfig, logger: EventLogger = NULL_LOGGER,
         jam = sensor_rng.random() < p_jam_true
         motor_hot = sensor_rng.random() < (cpts.p_motor_hot_jam if jam else cpts.p_motor_hot_ok)
         p_jam = belief.update(motor_hot, cong_high)
+        frame.update(motor_hot=motor_hot, p_jam=p_jam, congestion_high=cong_high)
         logger.log("bayes", "jam_belief", world.t, {"motor_hot": motor_hot, "p_jam": p_jam})
 
         # 3. high-level action from the MDP / Q policy.
@@ -170,6 +188,7 @@ def run_episode(cfg: RunConfig, logger: EventLogger = NULL_LOGGER,
         if action is None or done or (key != last_key and not charging):
             action = policy.act(s)
             res.policy_decisions += 1
+            frame["decided"] = True
             logger.log("mdp", "decision", world.t, {"state": s.short(), "action": action.value,
                                                      "policy": cfg.policy})
         last_key, done = key, False
@@ -181,6 +200,7 @@ def run_episode(cfg: RunConfig, logger: EventLogger = NULL_LOGGER,
             # battery drain). Counted, so the report can show it.
             logger.log("loop", "safety_override", world.t, {"state": s.short(), "policy_action": action.value})
             res.safety_overrides += 1
+            frame["override"] = True
             action = Action.RECHARGE
         res.actions[action.value] = res.actions.get(action.value, 0) + 1
 
@@ -206,6 +226,7 @@ def run_episode(cfg: RunConfig, logger: EventLogger = NULL_LOGGER,
                                    logger=logger, step=world.t)
             res.astar_calls += 1
             res.astar_nodes_expanded += m["nodes_expanded"]
+            frame["path"] = list(path)
             if len(path) > 1:
                 nxt = path[1]
             near = any(abs(c[0] - world.robot[0]) + abs(c[1] - world.robot[1]) <= cfg.game_radius
@@ -218,6 +239,10 @@ def run_episode(cfg: RunConfig, logger: EventLogger = NULL_LOGGER,
                 res.game_pruned += info.get("pruned_branches", 0)
                 if move is not None:
                     nxt = tuple(move)
+                frame["game"] = {"algorithm": cfg.game, "move": nxt,
+                                 "astar_move": path[1] if len(path) > 1 else None,
+                                 "nodes": info["nodes_evaluated"],
+                                 "pruned": info.get("pruned_branches", 0)}
         world.move(nxt)
 
         if action == Action.RECHARGE and world.robot == layout.charging_cell:
@@ -230,6 +255,7 @@ def run_episode(cfg: RunConfig, logger: EventLogger = NULL_LOGGER,
         # pick up
         if pickup is not None and world.robot == pickup.item_cell:
             world.carrying.append(world.pending.pop(pickup.order_id))
+            frame["picked"] = pickup.order_id
             logger.log("loop", "picked", world.t, {"order": pickup.order_id, "tote": trip_tote,
                                                    "carrying": len(world.carrying)})
 
@@ -252,6 +278,9 @@ def run_episode(cfg: RunConfig, logger: EventLogger = NULL_LOGGER,
                 res.packages_discarded += dec.action == "discard"
                 res.damaged_shipped += dec.action == "ship" and truth[D]
                 res.good_discarded += dec.action == "discard" and not truth[D]
+                frame["packages"].append({"order": o.order_id, "on_time": on_time,
+                                          "evidence": evidence, "damaged": truth[D],
+                                          **asdict(dec)})
                 logger.log("loop", "package", world.t, {
                     "order": o.order_id, "tote": tote_of(o.order_id), "on_time": on_time,
                     "evidence": evidence, "damaged": truth[D], **asdict(dec)})
@@ -268,6 +297,7 @@ def run_episode(cfg: RunConfig, logger: EventLogger = NULL_LOGGER,
             trip_tote = None
             world.tow_to_dock()
             done = True
+            frame["died"] = True
             logger.log("loop", "battery_died", world.t, {})
 
         res.net_utility += reward
@@ -278,13 +308,25 @@ def run_episode(cfg: RunConfig, logger: EventLogger = NULL_LOGGER,
                                              "carrying": [o.order_id for o in world.carrying],
                                              "reward": reward, "net_utility": res.net_utility})
 
+        frame.update(state=s.short(), action=action.value, target=target, robot=world.robot,
+                     battery=world.battery, battery_capacity=world.cfg.battery_capacity,
+                     congested=sorted(world.congested), reward=reward,
+                     net_utility=res.net_utility, trip_tote=trip_tote,
+                     carrying=[o.order_id for o in world.carrying],
+                     pending=[{"id": o.order_id, "cell": o.item_cell, "deadline": o.deadline,
+                               "tote": tote_of(o.order_id)} for o in world.pending.values()],
+                     delivered_on_time=res.delivered_on_time, delivered_late=res.delivered_late,
+                     total_orders=world.total_orders, csp_solved=None)
+
         # 2. newly arrived orders -> CSP packs every pending order into totes
         if world.advance():
-            totes.update(solve_totes(world, logger, res))
-
-    res.undelivered = len(world.pending) + len(world.carrying)
-    res.runtime_s = time.perf_counter() - t0
-    return res
+            before = res.csp_excluded_orders
+            new_totes = solve_totes(world, logger, res)
+            totes.update(new_totes)
+            frame["csp_solved"] = {"t": world.t, "assignment": dict(new_totes),
+                                   "excluded": res.csp_excluded_orders - before}
+        res.undelivered = len(world.pending) + len(world.carrying)
+        yield frame
 
 
 def _nearest_order(orders, frm):

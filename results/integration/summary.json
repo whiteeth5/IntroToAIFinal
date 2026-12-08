@@ -32,7 +32,7 @@
       "csp_solved": 3,
       "csp_backtracks": 0,
       "csp_excluded_orders": 3,
-      "runtime_s": 0.07143960100000868,
+      "runtime_s": 0.07534791300003008,
       "actions": "{\"pick\": 223, \"recharge\": 59, \"reposition\": 18}"
     },
     {
@@ -66,7 +66,7 @@
       "csp_solved": 4,
       "csp_backtracks": 0,
       "csp_excluded_orders": 8,
-      "runtime_s": 0.08096401000000242,
+      "runtime_s": 0.08525972899997214,
       "actions": "{\"pick\": 248, \"recharge\": 49, \"wait\": 3}"
     },
     {
@@ -100,7 +100,7 @@
       "csp_solved": 5,
       "csp_backtracks": 0,
       "csp_excluded_orders": 17,
-      "runtime_s": 0.07789752300004693,
+      "runtime_s": 0.09003726600002437,
       "actions": "{\"pick\": 201, \"wait\": 11, \"recharge\": 88}"
     },
     {
@@ -134,7 +134,7 @@
       "csp_solved": 3,
       "csp_backtracks": 0,
       "csp_excluded_orders": 3,
-      "runtime_s": 0.078586496000014,
+      "runtime_s": 0.073949865999964,
       "actions": "{\"pick\": 223, \"recharge\": 59, \"wait\": 18}"
     },
     {
@@ -168,7 +168,7 @@
       "csp_solved": 4,
       "csp_backtracks": 0,
       "csp_excluded_orders": 8,
-      "runtime_s": 0.09647553899998229,
+      "runtime_s": 0.0824912060000429,
       "actions": "{\"pick\": 244, \"recharge\": 49, \"wait\": 7}"
     },
     {
@@ -202,7 +202,7 @@
       "csp_solved": 5,
       "csp_backtracks": 0,
       "csp_excluded_orders": 17,
-      "runtime_s": 0.10308330300000534,
+      "runtime_s": 0.0772003330000075,
       "actions": "{\"pick\": 201, \"wait\": 11, \"recharge\": 88}"
     },
     {
@@ -236,7 +236,7 @@
       "csp_solved": 3,
       "csp_backtracks": 0,
       "csp_excluded_orders": 3,
-      "runtime_s": 0.0806573429999844,
+      "runtime_s": 0.07736653500001012,
       "actions": "{\"pick\": 225, \"recharge\": 67, \"reposition\": 8}"
     },
     {
@@ -264,13 +264,13 @@
       "astar_calls": 281,
       "astar_nodes_expanded": 13483,
       "game_calls": 15,
-      "game_nodes": 230,
-      "game_pruned": 31,
+      "game_nodes": 224,
+      "game_pruned": 33,
       "csp_calls": 4,
       "csp_solved": 4,
       "csp_backtracks": 0,
       "csp_excluded_orders": 8,
-      "runtime_s": 0.06516569300003994,
+      "runtime_s": 0.06614364500001102,
       "actions": "{\"pick\": 251, \"recharge\": 48, \"wait\": 1}"
     },
     {
@@ -304,7 +304,7 @@
       "csp_solved": 5,
       "csp_backtracks": 0,
       "csp_excluded_orders": 17,
-      "runtime_s": 0.05903249800002186,
+      "runtime_s": 0.057038664999993216,
       "actions": "{\"pick\": 201, \"wait\": 11, \"recharge\": 88}"
     },
     {
@@ -338,7 +338,7 @@
       "csp_solved": 3,
       "csp_backtracks": 0,
       "csp_excluded_orders": 3,
-      "runtime_s": 0.08818154100003994,
+      "runtime_s": 0.07645689100002073,
       "actions": "{\"pick\": 225, \"recharge\": 67, \"wait\": 8}"
     },
     {
@@ -366,13 +366,13 @@
       "astar_calls": 276,
       "astar_nodes_expanded": 13439,
       "game_calls": 8,
-      "game_nodes": 121,
-      "game_pruned": 16,
+      "game_nodes": 115,
+      "game_pruned": 18,
       "csp_calls": 4,
       "csp_solved": 4,
       "csp_backtracks": 0,
       "csp_excluded_orders": 8,
-      "runtime_s": 0.06393727300002183,
+      "runtime_s": 0.06627203499999723,
       "actions": "{\"pick\": 246, \"recharge\": 48, \"wait\": 6}"
     },
     {
@@ -406,7 +406,7 @@
       "csp_solved": 5,
       "csp_backtracks": 0,
       "csp_excluded_orders": 17,
-      "runtime_s": 0.06624494800001912,
+      "runtime_s": 0.060426025000026584,
       "actions": "{\"pick\": 201, \"wait\": 11, \"recharge\": 88}"
     }
   ],
