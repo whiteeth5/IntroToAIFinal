@@ -23,6 +23,8 @@ python -m scripts.run_integration  # all five components, easy/medium/hard seeds
 python -m scripts.run_warehouse_sim  # Partner A's demo: CSP + UCS/A* + game tree, 6 steps (medium) -> results/sim/
 python -m scripts.visualize        # live Pygame view of the agent (see Visualization below)
 python -m pytest tests -q          # unit tests
+python3 -m scripts.run_search_experiments
+python3 -m scripts.run_warehouse_sim
 ```
 
 ## Layout
@@ -54,6 +56,12 @@ python -m pytest tests -q          # unit tests
 | `tests/test_integration.py` | B | Every run uses all five components; reproducible; no battery deaths |
 | `tests/test_viz.py` | B | Live session matches the batch run; back/forward history; every control works headless |
 | `docs/decision_log.md` | both | Design decisions (8 needed) |
+
+| `search/` | A | Grid pathfinding and admissible/consistent heuristics (`BFS`, `UCS`, `A*`) |
+| `csp/` | A | Order-to-tote assignment CSP with MRV, LCV, forward checking, and AC-3 |
+| `game/` | A | Minimax with alpha-beta pruning and Expectimax for aisle contention |
+| `scripts/run_search_experiments.py` | A | Benchmark runner comparing search algorithms and heuristics across trials |
+| `scripts/run_warehouse_sim.py` | A | Unified warehouse simulation runner connecting core AI modules |
 
 ## Component 3: the MDP
 
@@ -258,5 +266,6 @@ The simulation code (`viz/session.py`) is separate from the frame loop
 
 ## Schema sign-off
 
+- [x] Partner A reviewed `shared/schemas.py`
 - [x] Partner A reviewed `shared/schemas.py` (signed off 2026-12-07)
 - [x] Partner B reviewed `shared/schemas.py`
