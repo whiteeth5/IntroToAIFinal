@@ -1,0 +1,1218 @@
+{
+  "summary": {
+    "easy": {
+      "valid_trials": 20,
+      "astar_ucs_cost_mismatches": 0,
+      "manhattan_consistency_violations": 0,
+      "one_way_consistency_violations": 0,
+      "avg_nodes_expanded": {
+        "bfs": 105.4,
+        "ucs": 105.4,
+        "astar_manhattan": 53.15,
+        "astar_one_way": 53.15
+      },
+      "avg_max_frontier": {
+        "bfs": 14.0,
+        "ucs": 14.0,
+        "astar_manhattan": 14.4,
+        "astar_one_way": 14.55
+      },
+      "avg_runtime_ms": {
+        "bfs": 0.18,
+        "ucs": 0.24,
+        "astar_manhattan": 0.14,
+        "astar_one_way": 0.14
+      }
+    },
+    "medium": {
+      "valid_trials": 20,
+      "astar_ucs_cost_mismatches": 0,
+      "manhattan_consistency_violations": 0,
+      "one_way_consistency_violations": 0,
+      "avg_nodes_expanded": {
+        "bfs": 107.45,
+        "ucs": 107.45,
+        "astar_manhattan": 61.7,
+        "astar_one_way": 61.1
+      },
+      "avg_max_frontier": {
+        "bfs": 12.35,
+        "ucs": 12.35,
+        "astar_manhattan": 12.15,
+        "astar_one_way": 13.1
+      },
+      "avg_runtime_ms": {
+        "bfs": 0.18,
+        "ucs": 0.25,
+        "astar_manhattan": 0.16,
+        "astar_one_way": 0.17
+      }
+    },
+    "hard": {
+      "valid_trials": 20,
+      "astar_ucs_cost_mismatches": 0,
+      "manhattan_consistency_violations": 0,
+      "one_way_consistency_violations": 0,
+      "avg_nodes_expanded": {
+        "bfs": 108.75,
+        "ucs": 108.75,
+        "astar_manhattan": 43.05,
+        "astar_one_way": 42.8
+      },
+      "avg_max_frontier": {
+        "bfs": 13.15,
+        "ucs": 13.15,
+        "astar_manhattan": 15.0,
+        "astar_one_way": 15.35
+      },
+      "avg_runtime_ms": {
+        "bfs": 0.18,
+        "ucs": 0.24,
+        "astar_manhattan": 0.11,
+        "astar_one_way": 0.12
+      }
+    }
+  },
+  "trials": [
+    {
+      "difficulty": "easy",
+      "trial": 1,
+      "start": [
+        14,
+        14
+      ],
+      "goal": [
+        4,
+        0
+      ],
+      "ucs_cost": 32.0,
+      "astar_man_cost": 32.0,
+      "astar_ow_cost": 32.0,
+      "bfs_expanded": 170,
+      "ucs_expanded": 170,
+      "astar_man_expanded": 169,
+      "astar_ow_expanded": 169
+    },
+    {
+      "difficulty": "easy",
+      "trial": 2,
+      "start": [
+        6,
+        13
+      ],
+      "goal": [
+        8,
+        5
+      ],
+      "ucs_cost": 14.0,
+      "astar_man_cost": 14.0,
+      "astar_ow_cost": 14.0,
+      "bfs_expanded": 121,
+      "ucs_expanded": 121,
+      "astar_man_expanded": 40,
+      "astar_ow_expanded": 40
+    },
+    {
+      "difficulty": "easy",
+      "trial": 3,
+      "start": [
+        1,
+        0
+      ],
+      "goal": [
+        9,
+        4
+      ],
+      "ucs_cost": 16.0,
+      "astar_man_cost": 16.0,
+      "astar_ow_cost": 16.0,
+      "bfs_expanded": 103,
+      "ucs_expanded": 103,
+      "astar_man_expanded": 56,
+      "astar_ow_expanded": 56
+    },
+    {
+      "difficulty": "easy",
+      "trial": 4,
+      "start": [
+        6,
+        8
+      ],
+      "goal": [
+        1,
+        4
+      ],
+      "ucs_cost": 9.0,
+      "astar_man_cost": 9.0,
+      "astar_ow_cost": 9.0,
+      "bfs_expanded": 91,
+      "ucs_expanded": 91,
+      "astar_man_expanded": 25,
+      "astar_ow_expanded": 25
+    },
+    {
+      "difficulty": "easy",
+      "trial": 5,
+      "start": [
+        6,
+        1
+      ],
+      "goal": [
+        8,
+        0
+      ],
+      "ucs_cost": 3.0,
+      "astar_man_cost": 3.0,
+      "astar_ow_cost": 3.0,
+      "bfs_expanded": 15,
+      "ucs_expanded": 15,
+      "astar_man_expanded": 5,
+      "astar_ow_expanded": 5
+    },
+    {
+      "difficulty": "easy",
+      "trial": 6,
+      "start": [
+        14,
+        10
+      ],
+      "goal": [
+        6,
+        5
+      ],
+      "ucs_cost": 13.0,
+      "astar_man_cost": 13.0,
+      "astar_ow_cost": 13.0,
+      "bfs_expanded": 106,
+      "ucs_expanded": 106,
+      "astar_man_expanded": 39,
+      "astar_ow_expanded": 39
+    },
+    {
+      "difficulty": "easy",
+      "trial": 7,
+      "start": [
+        7,
+        10
+      ],
+      "goal": [
+        1,
+        0
+      ],
+      "ucs_cost": 18.0,
+      "astar_man_cost": 18.0,
+      "astar_ow_cost": 18.0,
+      "bfs_expanded": 164,
+      "ucs_expanded": 164,
+      "astar_man_expanded": 69,
+      "astar_ow_expanded": 69
+    },
+    {
+      "difficulty": "easy",
+      "trial": 8,
+      "start": [
+        9,
+        14
+      ],
+      "goal": [
+        0,
+        5
+      ],
+      "ucs_cost": 18.0,
+      "astar_man_cost": 18.0,
+      "astar_ow_cost": 18.0,
+      "bfs_expanded": 145,
+      "ucs_expanded": 145,
+      "astar_man_expanded": 72,
+      "astar_ow_expanded": 72
+    },
+    {
+      "difficulty": "easy",
+      "trial": 9,
+      "start": [
+        13,
+        12
+      ],
+      "goal": [
+        7,
+        2
+      ],
+      "ucs_cost": 16.0,
+      "astar_man_cost": 16.0,
+      "astar_ow_cost": 16.0,
+      "bfs_expanded": 135,
+      "ucs_expanded": 135,
+      "astar_man_expanded": 53,
+      "astar_ow_expanded": 53
+    },
+    {
+      "difficulty": "easy",
+      "trial": 10,
+      "start": [
+        13,
+        0
+      ],
+      "goal": [
+        10,
+        0
+      ],
+      "ucs_cost": 3.0,
+      "astar_man_cost": 3.0,
+      "astar_ow_cost": 3.0,
+      "bfs_expanded": 8,
+      "ucs_expanded": 8,
+      "astar_man_expanded": 3,
+      "astar_ow_expanded": 3
+    },
+    {
+      "difficulty": "easy",
+      "trial": 11,
+      "start": [
+        13,
+        6
+      ],
+      "goal": [
+        12,
+        14
+      ],
+      "ucs_cost": 9.0,
+      "astar_man_cost": 9.0,
+      "astar_ow_cost": 9.0,
+      "bfs_expanded": 77,
+      "ucs_expanded": 77,
+      "astar_man_expanded": 15,
+      "astar_ow_expanded": 15
+    },
+    {
+      "difficulty": "easy",
+      "trial": 12,
+      "start": [
+        11,
+        4
+      ],
+      "goal": [
+        3,
+        7
+      ],
+      "ucs_cost": 11.0,
+      "astar_man_cost": 11.0,
+      "astar_ow_cost": 11.0,
+      "bfs_expanded": 80,
+      "ucs_expanded": 80,
+      "astar_man_expanded": 27,
+      "astar_ow_expanded": 27
+    },
+    {
+      "difficulty": "easy",
+      "trial": 13,
+      "start": [
+        3,
+        9
+      ],
+      "goal": [
+        7,
+        8
+      ],
+      "ucs_cost": 5.0,
+      "astar_man_cost": 5.0,
+      "astar_ow_cost": 5.0,
+      "bfs_expanded": 32,
+      "ucs_expanded": 32,
+      "astar_man_expanded": 5,
+      "astar_ow_expanded": 5
+    },
+    {
+      "difficulty": "easy",
+      "trial": 14,
+      "start": [
+        13,
+        11
+      ],
+      "goal": [
+        9,
+        0
+      ],
+      "ucs_cost": 33.0,
+      "astar_man_cost": 33.0,
+      "astar_ow_cost": 33.0,
+      "bfs_expanded": 180,
+      "ucs_expanded": 180,
+      "astar_man_expanded": 173,
+      "astar_ow_expanded": 173
+    },
+    {
+      "difficulty": "easy",
+      "trial": 15,
+      "start": [
+        11,
+        0
+      ],
+      "goal": [
+        14,
+        9
+      ],
+      "ucs_cost": 34.0,
+      "astar_man_cost": 34.0,
+      "astar_ow_cost": 34.0,
+      "bfs_expanded": 170,
+      "ucs_expanded": 170,
+      "astar_man_expanded": 105,
+      "astar_ow_expanded": 105
+    },
+    {
+      "difficulty": "easy",
+      "trial": 16,
+      "start": [
+        1,
+        10
+      ],
+      "goal": [
+        1,
+        0
+      ],
+      "ucs_cost": 12.0,
+      "astar_man_cost": 12.0,
+      "astar_ow_cost": 12.0,
+      "bfs_expanded": 101,
+      "ucs_expanded": 101,
+      "astar_man_expanded": 27,
+      "astar_ow_expanded": 27
+    },
+    {
+      "difficulty": "easy",
+      "trial": 17,
+      "start": [
+        5,
+        7
+      ],
+      "goal": [
+        9,
+        14
+      ],
+      "ucs_cost": 11.0,
+      "astar_man_cost": 11.0,
+      "astar_ow_cost": 11.0,
+      "bfs_expanded": 132,
+      "ucs_expanded": 132,
+      "astar_man_expanded": 21,
+      "astar_ow_expanded": 21
+    },
+    {
+      "difficulty": "easy",
+      "trial": 18,
+      "start": [
+        10,
+        5
+      ],
+      "goal": [
+        9,
+        8
+      ],
+      "ucs_cost": 4.0,
+      "astar_man_cost": 4.0,
+      "astar_ow_cost": 4.0,
+      "bfs_expanded": 25,
+      "ucs_expanded": 25,
+      "astar_man_expanded": 6,
+      "astar_ow_expanded": 6
+    },
+    {
+      "difficulty": "easy",
+      "trial": 19,
+      "start": [
+        7,
+        0
+      ],
+      "goal": [
+        5,
+        3
+      ],
+      "ucs_cost": 19.0,
+      "astar_man_cost": 19.0,
+      "astar_ow_cost": 19.0,
+      "bfs_expanded": 79,
+      "ucs_expanded": 79,
+      "astar_man_expanded": 58,
+      "astar_ow_expanded": 58
+    },
+    {
+      "difficulty": "easy",
+      "trial": 20,
+      "start": [
+        9,
+        2
+      ],
+      "goal": [
+        9,
+        14
+      ],
+      "ucs_cost": 30.0,
+      "astar_man_cost": 30.0,
+      "astar_ow_cost": 30.0,
+      "bfs_expanded": 174,
+      "ucs_expanded": 174,
+      "astar_man_expanded": 95,
+      "astar_ow_expanded": 95
+    },
+    {
+      "difficulty": "medium",
+      "trial": 1,
+      "start": [
+        0,
+        0
+      ],
+      "goal": [
+        13,
+        2
+      ],
+      "ucs_cost": 15.0,
+      "astar_man_cost": 15.0,
+      "astar_ow_cost": 15.0,
+      "bfs_expanded": 101,
+      "ucs_expanded": 101,
+      "astar_man_expanded": 41,
+      "astar_ow_expanded": 29
+    },
+    {
+      "difficulty": "medium",
+      "trial": 2,
+      "start": [
+        13,
+        12
+      ],
+      "goal": [
+        8,
+        5
+      ],
+      "ucs_cost": 14.0,
+      "astar_man_cost": 14.0,
+      "astar_ow_cost": 14.0,
+      "bfs_expanded": 109,
+      "ucs_expanded": 109,
+      "astar_man_expanded": 59,
+      "astar_ow_expanded": 59
+    },
+    {
+      "difficulty": "medium",
+      "trial": 3,
+      "start": [
+        1,
+        0
+      ],
+      "goal": [
+        9,
+        10
+      ],
+      "ucs_cost": 20.0,
+      "astar_man_cost": 20.0,
+      "astar_ow_cost": 20.0,
+      "bfs_expanded": 140,
+      "ucs_expanded": 140,
+      "astar_man_expanded": 87,
+      "astar_ow_expanded": 87
+    },
+    {
+      "difficulty": "medium",
+      "trial": 4,
+      "start": [
+        7,
+        9
+      ],
+      "goal": [
+        2,
+        11
+      ],
+      "ucs_cost": 7.0,
+      "astar_man_cost": 7.0,
+      "astar_ow_cost": 7.0,
+      "bfs_expanded": 60,
+      "ucs_expanded": 60,
+      "astar_man_expanded": 9,
+      "astar_ow_expanded": 9
+    },
+    {
+      "difficulty": "medium",
+      "trial": 5,
+      "start": [
+        12,
+        7
+      ],
+      "goal": [
+        12,
+        0
+      ],
+      "ucs_cost": 33.0,
+      "astar_man_cost": 33.0,
+      "astar_ow_cost": 33.0,
+      "bfs_expanded": 182,
+      "ucs_expanded": 182,
+      "astar_man_expanded": 161,
+      "astar_ow_expanded": 161
+    },
+    {
+      "difficulty": "medium",
+      "trial": 6,
+      "start": [
+        6,
+        4
+      ],
+      "goal": [
+        5,
+        7
+      ],
+      "ucs_cost": 4.0,
+      "astar_man_cost": 4.0,
+      "astar_ow_cost": 4.0,
+      "bfs_expanded": 21,
+      "ucs_expanded": 21,
+      "astar_man_expanded": 6,
+      "astar_ow_expanded": 6
+    },
+    {
+      "difficulty": "medium",
+      "trial": 7,
+      "start": [
+        3,
+        14
+      ],
+      "goal": [
+        11,
+        5
+      ],
+      "ucs_cost": 17.0,
+      "astar_man_cost": 17.0,
+      "astar_ow_cost": 17.0,
+      "bfs_expanded": 131,
+      "ucs_expanded": 131,
+      "astar_man_expanded": 48,
+      "astar_ow_expanded": 48
+    },
+    {
+      "difficulty": "medium",
+      "trial": 8,
+      "start": [
+        5,
+        10
+      ],
+      "goal": [
+        9,
+        10
+      ],
+      "ucs_cost": 4.0,
+      "astar_man_cost": 4.0,
+      "astar_ow_cost": 4.0,
+      "bfs_expanded": 11,
+      "ucs_expanded": 11,
+      "astar_man_expanded": 4,
+      "astar_ow_expanded": 4
+    },
+    {
+      "difficulty": "medium",
+      "trial": 9,
+      "start": [
+        13,
+        1
+      ],
+      "goal": [
+        7,
+        14
+      ],
+      "ucs_cost": 33.0,
+      "astar_man_cost": 33.0,
+      "astar_ow_cost": 33.0,
+      "bfs_expanded": 159,
+      "ucs_expanded": 159,
+      "astar_man_expanded": 114,
+      "astar_ow_expanded": 114
+    },
+    {
+      "difficulty": "medium",
+      "trial": 10,
+      "start": [
+        13,
+        4
+      ],
+      "goal": [
+        10,
+        7
+      ],
+      "ucs_cost": 6.0,
+      "astar_man_cost": 6.0,
+      "astar_ow_cost": 6.0,
+      "bfs_expanded": 30,
+      "ucs_expanded": 30,
+      "astar_man_expanded": 12,
+      "astar_ow_expanded": 12
+    },
+    {
+      "difficulty": "medium",
+      "trial": 11,
+      "start": [
+        10,
+        11
+      ],
+      "goal": [
+        0,
+        2
+      ],
+      "ucs_cost": 19.0,
+      "astar_man_cost": 19.0,
+      "astar_ow_cost": 19.0,
+      "bfs_expanded": 155,
+      "ucs_expanded": 155,
+      "astar_man_expanded": 66,
+      "astar_ow_expanded": 66
+    },
+    {
+      "difficulty": "medium",
+      "trial": 12,
+      "start": [
+        0,
+        12
+      ],
+      "goal": [
+        11,
+        5
+      ],
+      "ucs_cost": 18.0,
+      "astar_man_cost": 18.0,
+      "astar_ow_cost": 18.0,
+      "bfs_expanded": 146,
+      "ucs_expanded": 146,
+      "astar_man_expanded": 66,
+      "astar_ow_expanded": 66
+    },
+    {
+      "difficulty": "medium",
+      "trial": 13,
+      "start": [
+        1,
+        0
+      ],
+      "goal": [
+        14,
+        6
+      ],
+      "ucs_cost": 21.0,
+      "astar_man_cost": 21.0,
+      "astar_ow_cost": 21.0,
+      "bfs_expanded": 144,
+      "ucs_expanded": 144,
+      "astar_man_expanded": 82,
+      "astar_ow_expanded": 82
+    },
+    {
+      "difficulty": "medium",
+      "trial": 14,
+      "start": [
+        14,
+        4
+      ],
+      "goal": [
+        11,
+        10
+      ],
+      "ucs_cost": 9.0,
+      "astar_man_cost": 9.0,
+      "astar_ow_cost": 9.0,
+      "bfs_expanded": 52,
+      "ucs_expanded": 52,
+      "astar_man_expanded": 23,
+      "astar_ow_expanded": 23
+    },
+    {
+      "difficulty": "medium",
+      "trial": 15,
+      "start": [
+        14,
+        6
+      ],
+      "goal": [
+        12,
+        0
+      ],
+      "ucs_cost": 32.0,
+      "astar_man_cost": 32.0,
+      "astar_ow_cost": 32.0,
+      "bfs_expanded": 182,
+      "ucs_expanded": 182,
+      "astar_man_expanded": 147,
+      "astar_ow_expanded": 147
+    },
+    {
+      "difficulty": "medium",
+      "trial": 16,
+      "start": [
+        11,
+        13
+      ],
+      "goal": [
+        5,
+        4
+      ],
+      "ucs_cost": 15.0,
+      "astar_man_cost": 15.0,
+      "astar_ow_cost": 15.0,
+      "bfs_expanded": 121,
+      "ucs_expanded": 121,
+      "astar_man_expanded": 27,
+      "astar_ow_expanded": 27
+    },
+    {
+      "difficulty": "medium",
+      "trial": 17,
+      "start": [
+        1,
+        9
+      ],
+      "goal": [
+        7,
+        8
+      ],
+      "ucs_cost": 9.0,
+      "astar_man_cost": 9.0,
+      "astar_ow_cost": 9.0,
+      "bfs_expanded": 60,
+      "ucs_expanded": 60,
+      "astar_man_expanded": 11,
+      "astar_ow_expanded": 11
+    },
+    {
+      "difficulty": "medium",
+      "trial": 18,
+      "start": [
+        11,
+        13
+      ],
+      "goal": [
+        10,
+        1
+      ],
+      "ucs_cost": 33.0,
+      "astar_man_cost": 33.0,
+      "astar_ow_cost": 33.0,
+      "bfs_expanded": 175,
+      "ucs_expanded": 175,
+      "astar_man_expanded": 163,
+      "astar_ow_expanded": 163
+    },
+    {
+      "difficulty": "medium",
+      "trial": 19,
+      "start": [
+        2,
+        14
+      ],
+      "goal": [
+        4,
+        12
+      ],
+      "ucs_cost": 4.0,
+      "astar_man_cost": 4.0,
+      "astar_ow_cost": 4.0,
+      "bfs_expanded": 15,
+      "ucs_expanded": 15,
+      "astar_man_expanded": 5,
+      "astar_ow_expanded": 5
+    },
+    {
+      "difficulty": "medium",
+      "trial": 20,
+      "start": [
+        8,
+        1
+      ],
+      "goal": [
+        13,
+        8
+      ],
+      "ucs_cost": 28.0,
+      "astar_man_cost": 28.0,
+      "astar_ow_cost": 28.0,
+      "bfs_expanded": 155,
+      "ucs_expanded": 155,
+      "astar_man_expanded": 103,
+      "astar_ow_expanded": 103
+    },
+    {
+      "difficulty": "hard",
+      "trial": 1,
+      "start": [
+        12,
+        10
+      ],
+      "goal": [
+        8,
+        13
+      ],
+      "ucs_cost": 7.0,
+      "astar_man_cost": 7.0,
+      "astar_ow_cost": 7.0,
+      "bfs_expanded": 49,
+      "ucs_expanded": 49,
+      "astar_man_expanded": 16,
+      "astar_ow_expanded": 16
+    },
+    {
+      "difficulty": "hard",
+      "trial": 2,
+      "start": [
+        13,
+        3
+      ],
+      "goal": [
+        7,
+        11
+      ],
+      "ucs_cost": 14.0,
+      "astar_man_cost": 14.0,
+      "astar_ow_cost": 14.0,
+      "bfs_expanded": 101,
+      "ucs_expanded": 101,
+      "astar_man_expanded": 39,
+      "astar_ow_expanded": 39
+    },
+    {
+      "difficulty": "hard",
+      "trial": 3,
+      "start": [
+        9,
+        3
+      ],
+      "goal": [
+        1,
+        0
+      ],
+      "ucs_cost": 13.0,
+      "astar_man_cost": 13.0,
+      "astar_ow_cost": 13.0,
+      "bfs_expanded": 97,
+      "ucs_expanded": 97,
+      "astar_man_expanded": 25,
+      "astar_ow_expanded": 25
+    },
+    {
+      "difficulty": "hard",
+      "trial": 4,
+      "start": [
+        8,
+        2
+      ],
+      "goal": [
+        11,
+        13
+      ],
+      "ucs_cost": 30.0,
+      "astar_man_cost": 30.0,
+      "astar_ow_cost": 30.0,
+      "bfs_expanded": 172,
+      "ucs_expanded": 172,
+      "astar_man_expanded": 102,
+      "astar_ow_expanded": 102
+    },
+    {
+      "difficulty": "hard",
+      "trial": 5,
+      "start": [
+        2,
+        0
+      ],
+      "goal": [
+        9,
+        0
+      ],
+      "ucs_cost": 7.0,
+      "astar_man_cost": 7.0,
+      "astar_ow_cost": 7.0,
+      "bfs_expanded": 29,
+      "ucs_expanded": 29,
+      "astar_man_expanded": 7,
+      "astar_ow_expanded": 7
+    },
+    {
+      "difficulty": "hard",
+      "trial": 6,
+      "start": [
+        13,
+        9
+      ],
+      "goal": [
+        3,
+        13
+      ],
+      "ucs_cost": 14.0,
+      "astar_man_cost": 14.0,
+      "astar_ow_cost": 14.0,
+      "bfs_expanded": 117,
+      "ucs_expanded": 117,
+      "astar_man_expanded": 34,
+      "astar_ow_expanded": 34
+    },
+    {
+      "difficulty": "hard",
+      "trial": 7,
+      "start": [
+        2,
+        10
+      ],
+      "goal": [
+        6,
+        1
+      ],
+      "ucs_cost": 17.0,
+      "astar_man_cost": 17.0,
+      "astar_ow_cost": 17.0,
+      "bfs_expanded": 151,
+      "ucs_expanded": 151,
+      "astar_man_expanded": 67,
+      "astar_ow_expanded": 66
+    },
+    {
+      "difficulty": "hard",
+      "trial": 8,
+      "start": [
+        8,
+        0
+      ],
+      "goal": [
+        9,
+        0
+      ],
+      "ucs_cost": 1.0,
+      "astar_man_cost": 1.0,
+      "astar_ow_cost": 1.0,
+      "bfs_expanded": 2,
+      "ucs_expanded": 2,
+      "astar_man_expanded": 1,
+      "astar_ow_expanded": 1
+    },
+    {
+      "difficulty": "hard",
+      "trial": 9,
+      "start": [
+        9,
+        3
+      ],
+      "goal": [
+        2,
+        2
+      ],
+      "ucs_cost": 8.0,
+      "astar_man_cost": 8.0,
+      "astar_ow_cost": 8.0,
+      "bfs_expanded": 40,
+      "ucs_expanded": 40,
+      "astar_man_expanded": 8,
+      "astar_ow_expanded": 8
+    },
+    {
+      "difficulty": "hard",
+      "trial": 10,
+      "start": [
+        6,
+        10
+      ],
+      "goal": [
+        5,
+        2
+      ],
+      "ucs_cost": 15.0,
+      "astar_man_cost": 15.0,
+      "astar_ow_cost": 15.0,
+      "bfs_expanded": 141,
+      "ucs_expanded": 141,
+      "astar_man_expanded": 35,
+      "astar_ow_expanded": 35
+    },
+    {
+      "difficulty": "hard",
+      "trial": 11,
+      "start": [
+        8,
+        2
+      ],
+      "goal": [
+        12,
+        10
+      ],
+      "ucs_cost": 28.0,
+      "astar_man_cost": 28.0,
+      "astar_ow_cost": 28.0,
+      "bfs_expanded": 161,
+      "ucs_expanded": 161,
+      "astar_man_expanded": 77,
+      "astar_ow_expanded": 77
+    },
+    {
+      "difficulty": "hard",
+      "trial": 12,
+      "start": [
+        1,
+        10
+      ],
+      "goal": [
+        8,
+        13
+      ],
+      "ucs_cost": 10.0,
+      "astar_man_cost": 10.0,
+      "astar_ow_cost": 10.0,
+      "bfs_expanded": 80,
+      "ucs_expanded": 80,
+      "astar_man_expanded": 26,
+      "astar_ow_expanded": 26
+    },
+    {
+      "difficulty": "hard",
+      "trial": 13,
+      "start": [
+        3,
+        4
+      ],
+      "goal": [
+        10,
+        0
+      ],
+      "ucs_cost": 17.0,
+      "astar_man_cost": 17.0,
+      "astar_ow_cost": 17.0,
+      "bfs_expanded": 158,
+      "ucs_expanded": 158,
+      "astar_man_expanded": 66,
+      "astar_ow_expanded": 63
+    },
+    {
+      "difficulty": "hard",
+      "trial": 14,
+      "start": [
+        7,
+        1
+      ],
+      "goal": [
+        13,
+        8
+      ],
+      "ucs_cost": 27.0,
+      "astar_man_cost": 27.0,
+      "astar_ow_cost": 27.0,
+      "bfs_expanded": 154,
+      "ucs_expanded": 154,
+      "astar_man_expanded": 100,
+      "astar_ow_expanded": 100
+    },
+    {
+      "difficulty": "hard",
+      "trial": 15,
+      "start": [
+        13,
+        5
+      ],
+      "goal": [
+        3,
+        10
+      ],
+      "ucs_cost": 15.0,
+      "astar_man_cost": 15.0,
+      "astar_ow_cost": 15.0,
+      "bfs_expanded": 122,
+      "ucs_expanded": 122,
+      "astar_man_expanded": 38,
+      "astar_ow_expanded": 38
+    },
+    {
+      "difficulty": "hard",
+      "trial": 16,
+      "start": [
+        9,
+        11
+      ],
+      "goal": [
+        10,
+        2
+      ],
+      "ucs_cost": 16.0,
+      "astar_man_cost": 16.0,
+      "astar_ow_cost": 16.0,
+      "bfs_expanded": 144,
+      "ucs_expanded": 144,
+      "astar_man_expanded": 51,
+      "astar_ow_expanded": 50
+    },
+    {
+      "difficulty": "hard",
+      "trial": 17,
+      "start": [
+        0,
+        7
+      ],
+      "goal": [
+        12,
+        10
+      ],
+      "ucs_cost": 15.0,
+      "astar_man_cost": 15.0,
+      "astar_ow_cost": 15.0,
+      "bfs_expanded": 128,
+      "ucs_expanded": 128,
+      "astar_man_expanded": 39,
+      "astar_ow_expanded": 39
+    },
+    {
+      "difficulty": "hard",
+      "trial": 18,
+      "start": [
+        10,
+        2
+      ],
+      "goal": [
+        4,
+        12
+      ],
+      "ucs_cost": 24.0,
+      "astar_man_cost": 24.0,
+      "astar_ow_cost": 24.0,
+      "bfs_expanded": 113,
+      "ucs_expanded": 113,
+      "astar_man_expanded": 50,
+      "astar_ow_expanded": 50
+    },
+    {
+      "difficulty": "hard",
+      "trial": 19,
+      "start": [
+        10,
+        14
+      ],
+      "goal": [
+        11,
+        4
+      ],
+      "ucs_cost": 15.0,
+      "astar_man_cost": 15.0,
+      "astar_ow_cost": 15.0,
+      "bfs_expanded": 111,
+      "ucs_expanded": 111,
+      "astar_man_expanded": 43,
+      "astar_ow_expanded": 43
+    },
+    {
+      "difficulty": "hard",
+      "trial": 20,
+      "start": [
+        0,
+        3
+      ],
+      "goal": [
+        3,
+        13
+      ],
+      "ucs_cost": 13.0,
+      "astar_man_cost": 13.0,
+      "astar_ow_cost": 13.0,
+      "bfs_expanded": 105,
+      "ucs_expanded": 105,
+      "astar_man_expanded": 37,
+      "astar_ow_expanded": 37
+    }
+  ]
+}
