@@ -51,3 +51,16 @@ def test_world_to_mdp_state_bucketing():
     s = to_mdp_state(WorldState(t=0, robot_cell=(7, 7), battery_kwh=1.0, battery_capacity=6.0,
                                 queue=(), congested_cells=((1, 1), (2, 2))), layout)
     assert (s.battery, s.zone, s.congestion) == (Battery.LOW, Zone.PICK, Congestion.HIGH)
+
+
+def test_minimax_does_not_freeze_in_one_way_corridor():
+    # Regression: a single adversarial congestion cell in the one-way column used to
+    # score every move -50, so alpha-beta chose to stand still forever.
+    from game.warehouse_games import WarehouseGameSolver
+    layout = build_warehouse("medium")
+    solver = WarehouseGameSolver(layout, seed=22)
+    start = (layout.rows - 1, 2)
+    world = WorldState(t=0, robot_cell=start, battery_kwh=9.0, battery_capacity=10.0,
+                       congested_cells=())
+    move, _, _ = solver.minimax_alpha_beta(world, (13, 8), depth=2)
+    assert move is not None and tuple(move) != start

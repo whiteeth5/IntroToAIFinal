@@ -97,3 +97,14 @@ Format: decision · alternatives considered · evidence for the choice.
   is full, so it does not leave at 71% and turn straight back.
   Fetching a whole CSP tote per trip uses the CSP's output and cut the number of
   ~60-cell round trips; one order per trip delivered only 4 orders in 300 turns.
+
+## 10. Game-tree evaluation: a blocked route is a delay, not a dead end (Partners A and B)
+
+- **Alternatives:** keep −50 for "no path around congestion"; shorten the one-way column.
+- **Evidence:** in `run_warehouse_sim` the alpha-beta drone stood still for all 6 steps.
+  One adversarial congestion cell in one-way column 2 removes every path, so every
+  move scored about −44 and the slightly lower battery drain of waiting broke the tie.
+  Scoring a blocked route as clear-route distance + 5 (wait cost) makes the drone
+  move every step under both minimax and expectimax. The integration results are
+  unchanged. A regression test is in `tests/test_integration.py`. Shortening the
+  one-way column is still open as a layout decision.

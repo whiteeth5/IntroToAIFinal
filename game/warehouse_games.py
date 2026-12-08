@@ -135,7 +135,11 @@ class WarehouseGameSolver:
             congested=set(state.congested_cells),
         )
         if not path:
-            dist_penalty = -50.0
+            # Congestion is temporary: score the clear-route distance plus a wait
+            # cost instead of a flat -50, so a single blocked cell in a corridor
+            # does not make every move tie (which made minimax stand still).
+            free_path, _ = astar_search(self.layout, state.robot_cell, state.goal_cell)
+            dist_penalty = -float(len(free_path) - 1) - 5.0 if free_path else -50.0
         else:
             dist_penalty = -float(len(path) - 1)
 
