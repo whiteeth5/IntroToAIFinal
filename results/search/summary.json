@@ -6,22 +6,22 @@
       "manhattan_consistency_violations": 0,
       "one_way_consistency_violations": 0,
       "avg_nodes_expanded": {
-        "bfs": 105.4,
-        "ucs": 105.4,
-        "astar_manhattan": 53.15,
-        "astar_one_way": 53.15
+        "bfs": 102.55,
+        "ucs": 102.55,
+        "astar_manhattan": 38.55,
+        "astar_one_way": 38.35
       },
       "avg_max_frontier": {
-        "bfs": 14.0,
-        "ucs": 14.0,
-        "astar_manhattan": 14.4,
-        "astar_one_way": 14.55
+        "bfs": 14.8,
+        "ucs": 14.8,
+        "astar_manhattan": 16.0,
+        "astar_one_way": 16.3
       },
       "avg_runtime_ms": {
-        "bfs": 0.18,
-        "ucs": 0.24,
-        "astar_manhattan": 0.14,
-        "astar_one_way": 0.14
+        "bfs": 0.32,
+        "ucs": 0.43,
+        "astar_manhattan": 0.18,
+        "astar_one_way": 0.19
       }
     },
     "medium": {
@@ -30,21 +30,21 @@
       "manhattan_consistency_violations": 0,
       "one_way_consistency_violations": 0,
       "avg_nodes_expanded": {
-        "bfs": 107.45,
-        "ucs": 107.45,
-        "astar_manhattan": 61.7,
-        "astar_one_way": 61.1
+        "bfs": 93.7,
+        "ucs": 93.7,
+        "astar_manhattan": 38.8,
+        "astar_one_way": 37.15
       },
       "avg_max_frontier": {
-        "bfs": 12.35,
-        "ucs": 12.35,
-        "astar_manhattan": 12.15,
-        "astar_one_way": 13.1
+        "bfs": 12.95,
+        "ucs": 12.95,
+        "astar_manhattan": 12.35,
+        "astar_one_way": 13.9
       },
       "avg_runtime_ms": {
-        "bfs": 0.18,
-        "ucs": 0.25,
-        "astar_manhattan": 0.16,
+        "bfs": 0.28,
+        "ucs": 0.38,
+        "astar_manhattan": 0.19,
         "astar_one_way": 0.17
       }
     },
@@ -54,22 +54,22 @@
       "manhattan_consistency_violations": 0,
       "one_way_consistency_violations": 0,
       "avg_nodes_expanded": {
-        "bfs": 108.75,
-        "ucs": 108.75,
-        "astar_manhattan": 43.05,
-        "astar_one_way": 42.8
+        "bfs": 107.85,
+        "ucs": 107.85,
+        "astar_manhattan": 36.75,
+        "astar_one_way": 35.85
       },
       "avg_max_frontier": {
-        "bfs": 13.15,
-        "ucs": 13.15,
-        "astar_manhattan": 15.0,
-        "astar_one_way": 15.35
+        "bfs": 13.9,
+        "ucs": 13.9,
+        "astar_manhattan": 18.35,
+        "astar_one_way": 19.15
       },
       "avg_runtime_ms": {
-        "bfs": 0.18,
-        "ucs": 0.24,
-        "astar_manhattan": 0.11,
-        "astar_one_way": 0.12
+        "bfs": 0.31,
+        "ucs": 0.39,
+        "astar_manhattan": 0.16,
+        "astar_one_way": 0.17
       }
     }
   },
@@ -85,13 +85,13 @@
         4,
         0
       ],
-      "ucs_cost": 32.0,
-      "astar_man_cost": 32.0,
-      "astar_ow_cost": 32.0,
-      "bfs_expanded": 170,
-      "ucs_expanded": 170,
-      "astar_man_expanded": 169,
-      "astar_ow_expanded": 169
+      "ucs_cost": 24.0,
+      "astar_man_cost": 24.0,
+      "astar_ow_cost": 24.0,
+      "bfs_expanded": 179,
+      "ucs_expanded": 179,
+      "astar_man_expanded": 133,
+      "astar_ow_expanded": 132
     },
     {
       "difficulty": "easy",
@@ -123,13 +123,13 @@
         9,
         4
       ],
-      "ucs_cost": 16.0,
-      "astar_man_cost": 16.0,
-      "astar_ow_cost": 16.0,
-      "bfs_expanded": 103,
-      "ucs_expanded": 103,
-      "astar_man_expanded": 56,
-      "astar_ow_expanded": 56
+      "ucs_cost": 14.0,
+      "astar_man_cost": 14.0,
+      "astar_ow_cost": 14.0,
+      "bfs_expanded": 101,
+      "ucs_expanded": 101,
+      "astar_man_expanded": 52,
+      "astar_ow_expanded": 52
     },
     {
       "difficulty": "easy",
@@ -183,8 +183,8 @@
       "ucs_cost": 13.0,
       "astar_man_cost": 13.0,
       "astar_ow_cost": 13.0,
-      "bfs_expanded": 106,
-      "ucs_expanded": 106,
+      "bfs_expanded": 113,
+      "ucs_expanded": 113,
       "astar_man_expanded": 39,
       "astar_ow_expanded": 39
     },
@@ -199,13 +199,13 @@
         1,
         0
       ],
-      "ucs_cost": 18.0,
-      "astar_man_cost": 18.0,
-      "astar_ow_cost": 18.0,
+      "ucs_cost": 16.0,
+      "astar_man_cost": 16.0,
+      "astar_ow_cost": 16.0,
       "bfs_expanded": 164,
       "ucs_expanded": 164,
-      "astar_man_expanded": 69,
-      "astar_ow_expanded": 69
+      "astar_man_expanded": 48,
+      "astar_ow_expanded": 48
     },
     {
       "difficulty": "easy",
@@ -221,8 +221,8 @@
       "ucs_cost": 18.0,
       "astar_man_cost": 18.0,
       "astar_ow_cost": 18.0,
-      "bfs_expanded": 145,
-      "ucs_expanded": 145,
+      "bfs_expanded": 146,
+      "ucs_expanded": 146,
       "astar_man_expanded": 72,
       "astar_ow_expanded": 72
     },
@@ -240,8 +240,8 @@
       "ucs_cost": 16.0,
       "astar_man_cost": 16.0,
       "astar_ow_cost": 16.0,
-      "bfs_expanded": 135,
-      "ucs_expanded": 135,
+      "bfs_expanded": 146,
+      "ucs_expanded": 146,
       "astar_man_expanded": 53,
       "astar_ow_expanded": 53
     },
@@ -278,8 +278,8 @@
       "ucs_cost": 9.0,
       "astar_man_cost": 9.0,
       "astar_ow_cost": 9.0,
-      "bfs_expanded": 77,
-      "ucs_expanded": 77,
+      "bfs_expanded": 88,
+      "ucs_expanded": 88,
       "astar_man_expanded": 15,
       "astar_ow_expanded": 15
     },
@@ -297,8 +297,8 @@
       "ucs_cost": 11.0,
       "astar_man_cost": 11.0,
       "astar_ow_cost": 11.0,
-      "bfs_expanded": 80,
-      "ucs_expanded": 80,
+      "bfs_expanded": 93,
+      "ucs_expanded": 93,
       "astar_man_expanded": 27,
       "astar_ow_expanded": 27
     },
@@ -332,13 +332,13 @@
         9,
         0
       ],
-      "ucs_cost": 33.0,
-      "astar_man_cost": 33.0,
-      "astar_ow_cost": 33.0,
-      "bfs_expanded": 180,
-      "ucs_expanded": 180,
-      "astar_man_expanded": 173,
-      "astar_ow_expanded": 173
+      "ucs_cost": 15.0,
+      "astar_man_cost": 15.0,
+      "astar_ow_cost": 15.0,
+      "bfs_expanded": 147,
+      "ucs_expanded": 147,
+      "astar_man_expanded": 47,
+      "astar_ow_expanded": 46
     },
     {
       "difficulty": "easy",
@@ -351,13 +351,13 @@
         14,
         9
       ],
-      "ucs_cost": 34.0,
-      "astar_man_cost": 34.0,
-      "astar_ow_cost": 34.0,
-      "bfs_expanded": 170,
-      "ucs_expanded": 170,
-      "astar_man_expanded": 105,
-      "astar_ow_expanded": 105
+      "ucs_cost": 12.0,
+      "astar_man_cost": 12.0,
+      "astar_ow_cost": 12.0,
+      "bfs_expanded": 71,
+      "ucs_expanded": 71,
+      "astar_man_expanded": 25,
+      "astar_ow_expanded": 23
     },
     {
       "difficulty": "easy",
@@ -370,13 +370,13 @@
         1,
         0
       ],
-      "ucs_cost": 12.0,
-      "astar_man_cost": 12.0,
-      "astar_ow_cost": 12.0,
-      "bfs_expanded": 101,
-      "ucs_expanded": 101,
-      "astar_man_expanded": 27,
-      "astar_ow_expanded": 27
+      "ucs_cost": 10.0,
+      "astar_man_cost": 10.0,
+      "astar_ow_cost": 10.0,
+      "bfs_expanded": 92,
+      "ucs_expanded": 92,
+      "astar_man_expanded": 10,
+      "astar_ow_expanded": 10
     },
     {
       "difficulty": "easy",
@@ -392,8 +392,8 @@
       "ucs_cost": 11.0,
       "astar_man_cost": 11.0,
       "astar_ow_cost": 11.0,
-      "bfs_expanded": 132,
-      "ucs_expanded": 132,
+      "bfs_expanded": 135,
+      "ucs_expanded": 135,
       "astar_man_expanded": 21,
       "astar_ow_expanded": 21
     },
@@ -427,13 +427,13 @@
         5,
         3
       ],
-      "ucs_cost": 19.0,
-      "astar_man_cost": 19.0,
-      "astar_ow_cost": 19.0,
-      "bfs_expanded": 79,
-      "ucs_expanded": 79,
-      "astar_man_expanded": 58,
-      "astar_ow_expanded": 58
+      "ucs_cost": 17.0,
+      "astar_man_cost": 17.0,
+      "astar_ow_cost": 17.0,
+      "bfs_expanded": 110,
+      "ucs_expanded": 110,
+      "astar_man_expanded": 55,
+      "astar_ow_expanded": 55
     },
     {
       "difficulty": "easy",
@@ -446,13 +446,13 @@
         9,
         14
       ],
-      "ucs_cost": 30.0,
-      "astar_man_cost": 30.0,
-      "astar_ow_cost": 30.0,
+      "ucs_cost": 28.0,
+      "astar_man_cost": 28.0,
+      "astar_ow_cost": 28.0,
       "bfs_expanded": 174,
       "ucs_expanded": 174,
-      "astar_man_expanded": 95,
-      "astar_ow_expanded": 95
+      "astar_man_expanded": 90,
+      "astar_ow_expanded": 90
     },
     {
       "difficulty": "medium",
@@ -471,7 +471,7 @@
       "bfs_expanded": 101,
       "ucs_expanded": 101,
       "astar_man_expanded": 41,
-      "astar_ow_expanded": 29
+      "astar_ow_expanded": 31
     },
     {
       "difficulty": "medium",
@@ -487,8 +487,8 @@
       "ucs_cost": 14.0,
       "astar_man_cost": 14.0,
       "astar_ow_cost": 14.0,
-      "bfs_expanded": 109,
-      "ucs_expanded": 109,
+      "bfs_expanded": 112,
+      "ucs_expanded": 112,
       "astar_man_expanded": 59,
       "astar_ow_expanded": 59
     },
@@ -503,13 +503,13 @@
         9,
         10
       ],
-      "ucs_cost": 20.0,
-      "astar_man_cost": 20.0,
-      "astar_ow_cost": 20.0,
+      "ucs_cost": 18.0,
+      "astar_man_cost": 18.0,
+      "astar_ow_cost": 18.0,
       "bfs_expanded": 140,
       "ucs_expanded": 140,
-      "astar_man_expanded": 87,
-      "astar_ow_expanded": 87
+      "astar_man_expanded": 70,
+      "astar_ow_expanded": 63
     },
     {
       "difficulty": "medium",
@@ -541,13 +541,13 @@
         12,
         0
       ],
-      "ucs_cost": 33.0,
-      "astar_man_cost": 33.0,
-      "astar_ow_cost": 33.0,
-      "bfs_expanded": 182,
-      "ucs_expanded": 182,
-      "astar_man_expanded": 161,
-      "astar_ow_expanded": 161
+      "ucs_cost": 11.0,
+      "astar_man_cost": 11.0,
+      "astar_ow_cost": 11.0,
+      "bfs_expanded": 92,
+      "ucs_expanded": 92,
+      "astar_man_expanded": 25,
+      "astar_ow_expanded": 24
     },
     {
       "difficulty": "medium",
@@ -582,8 +582,8 @@
       "ucs_cost": 17.0,
       "astar_man_cost": 17.0,
       "astar_ow_cost": 17.0,
-      "bfs_expanded": 131,
-      "ucs_expanded": 131,
+      "bfs_expanded": 132,
+      "ucs_expanded": 132,
       "astar_man_expanded": 48,
       "astar_ow_expanded": 48
     },
@@ -617,13 +617,13 @@
         7,
         14
       ],
-      "ucs_cost": 33.0,
-      "astar_man_cost": 33.0,
-      "astar_ow_cost": 33.0,
-      "bfs_expanded": 159,
-      "ucs_expanded": 159,
-      "astar_man_expanded": 114,
-      "astar_ow_expanded": 114
+      "ucs_cost": 21.0,
+      "astar_man_cost": 21.0,
+      "astar_ow_cost": 21.0,
+      "bfs_expanded": 162,
+      "ucs_expanded": 162,
+      "astar_man_expanded": 98,
+      "astar_ow_expanded": 97
     },
     {
       "difficulty": "medium",
@@ -639,8 +639,8 @@
       "ucs_cost": 6.0,
       "astar_man_cost": 6.0,
       "astar_ow_cost": 6.0,
-      "bfs_expanded": 30,
-      "ucs_expanded": 30,
+      "bfs_expanded": 33,
+      "ucs_expanded": 33,
       "astar_man_expanded": 12,
       "astar_ow_expanded": 12
     },
@@ -658,8 +658,8 @@
       "ucs_cost": 19.0,
       "astar_man_cost": 19.0,
       "astar_ow_cost": 19.0,
-      "bfs_expanded": 155,
-      "ucs_expanded": 155,
+      "bfs_expanded": 165,
+      "ucs_expanded": 165,
       "astar_man_expanded": 66,
       "astar_ow_expanded": 66
     },
@@ -693,13 +693,13 @@
         14,
         6
       ],
-      "ucs_cost": 21.0,
-      "astar_man_cost": 21.0,
-      "astar_ow_cost": 21.0,
+      "ucs_cost": 19.0,
+      "astar_man_cost": 19.0,
+      "astar_ow_cost": 19.0,
       "bfs_expanded": 144,
       "ucs_expanded": 144,
-      "astar_man_expanded": 82,
-      "astar_ow_expanded": 82
+      "astar_man_expanded": 76,
+      "astar_ow_expanded": 66
     },
     {
       "difficulty": "medium",
@@ -715,8 +715,8 @@
       "ucs_cost": 9.0,
       "astar_man_cost": 9.0,
       "astar_ow_cost": 9.0,
-      "bfs_expanded": 52,
-      "ucs_expanded": 52,
+      "bfs_expanded": 63,
+      "ucs_expanded": 63,
       "astar_man_expanded": 23,
       "astar_ow_expanded": 23
     },
@@ -731,13 +731,13 @@
         12,
         0
       ],
-      "ucs_cost": 32.0,
-      "astar_man_cost": 32.0,
-      "astar_ow_cost": 32.0,
-      "bfs_expanded": 182,
-      "ucs_expanded": 182,
-      "astar_man_expanded": 147,
-      "astar_ow_expanded": 147
+      "ucs_cost": 8.0,
+      "astar_man_cost": 8.0,
+      "astar_ow_cost": 8.0,
+      "bfs_expanded": 57,
+      "ucs_expanded": 57,
+      "astar_man_expanded": 17,
+      "astar_ow_expanded": 16
     },
     {
       "difficulty": "medium",
@@ -788,13 +788,13 @@
         10,
         1
       ],
-      "ucs_cost": 33.0,
-      "astar_man_cost": 33.0,
-      "astar_ow_cost": 33.0,
-      "bfs_expanded": 175,
-      "ucs_expanded": 175,
-      "astar_man_expanded": 163,
-      "astar_ow_expanded": 163
+      "ucs_cost": 19.0,
+      "astar_man_cost": 19.0,
+      "astar_ow_cost": 19.0,
+      "bfs_expanded": 157,
+      "ucs_expanded": 157,
+      "astar_man_expanded": 81,
+      "astar_ow_expanded": 79
     },
     {
       "difficulty": "medium",
@@ -826,13 +826,13 @@
         13,
         8
       ],
-      "ucs_cost": 28.0,
-      "astar_man_cost": 28.0,
-      "astar_ow_cost": 28.0,
-      "bfs_expanded": 155,
-      "ucs_expanded": 155,
-      "astar_man_expanded": 103,
-      "astar_ow_expanded": 103
+      "ucs_cost": 14.0,
+      "astar_man_cost": 14.0,
+      "astar_ow_cost": 14.0,
+      "bfs_expanded": 82,
+      "ucs_expanded": 82,
+      "astar_man_expanded": 32,
+      "astar_ow_expanded": 31
     },
     {
       "difficulty": "hard",
@@ -867,8 +867,8 @@
       "ucs_cost": 14.0,
       "astar_man_cost": 14.0,
       "astar_ow_cost": 14.0,
-      "bfs_expanded": 101,
-      "ucs_expanded": 101,
+      "bfs_expanded": 128,
+      "ucs_expanded": 128,
       "astar_man_expanded": 39,
       "astar_ow_expanded": 39
     },
@@ -883,13 +883,13 @@
         1,
         0
       ],
-      "ucs_cost": 13.0,
-      "astar_man_cost": 13.0,
-      "astar_ow_cost": 13.0,
-      "bfs_expanded": 97,
-      "ucs_expanded": 97,
-      "astar_man_expanded": 25,
-      "astar_ow_expanded": 25
+      "ucs_cost": 11.0,
+      "astar_man_cost": 11.0,
+      "astar_ow_cost": 11.0,
+      "bfs_expanded": 86,
+      "ucs_expanded": 86,
+      "astar_man_expanded": 13,
+      "astar_ow_expanded": 13
     },
     {
       "difficulty": "hard",
@@ -902,13 +902,13 @@
         11,
         13
       ],
-      "ucs_cost": 30.0,
-      "astar_man_cost": 30.0,
-      "astar_ow_cost": 30.0,
+      "ucs_cost": 28.0,
+      "astar_man_cost": 28.0,
+      "astar_ow_cost": 28.0,
       "bfs_expanded": 172,
       "ucs_expanded": 172,
-      "astar_man_expanded": 102,
-      "astar_ow_expanded": 102
+      "astar_man_expanded": 103,
+      "astar_ow_expanded": 100
     },
     {
       "difficulty": "hard",
@@ -924,8 +924,8 @@
       "ucs_cost": 7.0,
       "astar_man_cost": 7.0,
       "astar_ow_cost": 7.0,
-      "bfs_expanded": 29,
-      "ucs_expanded": 29,
+      "bfs_expanded": 34,
+      "ucs_expanded": 34,
       "astar_man_expanded": 7,
       "astar_ow_expanded": 7
     },
@@ -943,8 +943,8 @@
       "ucs_cost": 14.0,
       "astar_man_cost": 14.0,
       "astar_ow_cost": 14.0,
-      "bfs_expanded": 117,
-      "ucs_expanded": 117,
+      "bfs_expanded": 132,
+      "ucs_expanded": 132,
       "astar_man_expanded": 34,
       "astar_ow_expanded": 34
     },
@@ -959,13 +959,13 @@
         6,
         1
       ],
-      "ucs_cost": 17.0,
-      "astar_man_cost": 17.0,
-      "astar_ow_cost": 17.0,
-      "bfs_expanded": 151,
-      "ucs_expanded": 151,
-      "astar_man_expanded": 67,
-      "astar_ow_expanded": 66
+      "ucs_cost": 15.0,
+      "astar_man_cost": 15.0,
+      "astar_ow_cost": 15.0,
+      "bfs_expanded": 140,
+      "ucs_expanded": 140,
+      "astar_man_expanded": 51,
+      "astar_ow_expanded": 49
     },
     {
       "difficulty": "hard",
@@ -1019,8 +1019,8 @@
       "ucs_cost": 15.0,
       "astar_man_cost": 15.0,
       "astar_ow_cost": 15.0,
-      "bfs_expanded": 141,
-      "ucs_expanded": 141,
+      "bfs_expanded": 146,
+      "ucs_expanded": 146,
       "astar_man_expanded": 35,
       "astar_ow_expanded": 35
     },
@@ -1035,13 +1035,13 @@
         12,
         10
       ],
-      "ucs_cost": 28.0,
-      "astar_man_cost": 28.0,
-      "astar_ow_cost": 28.0,
+      "ucs_cost": 26.0,
+      "astar_man_cost": 26.0,
+      "astar_ow_cost": 26.0,
       "bfs_expanded": 161,
       "ucs_expanded": 161,
-      "astar_man_expanded": 77,
-      "astar_ow_expanded": 77
+      "astar_man_expanded": 83,
+      "astar_ow_expanded": 79
     },
     {
       "difficulty": "hard",
@@ -1057,8 +1057,8 @@
       "ucs_cost": 10.0,
       "astar_man_cost": 10.0,
       "astar_ow_cost": 10.0,
-      "bfs_expanded": 80,
-      "ucs_expanded": 80,
+      "bfs_expanded": 82,
+      "ucs_expanded": 82,
       "astar_man_expanded": 26,
       "astar_ow_expanded": 26
     },
@@ -1073,13 +1073,13 @@
         10,
         0
       ],
-      "ucs_cost": 17.0,
-      "astar_man_cost": 17.0,
-      "astar_ow_cost": 17.0,
-      "bfs_expanded": 158,
-      "ucs_expanded": 158,
-      "astar_man_expanded": 66,
-      "astar_ow_expanded": 63
+      "ucs_cost": 15.0,
+      "astar_man_cost": 15.0,
+      "astar_ow_cost": 15.0,
+      "bfs_expanded": 146,
+      "ucs_expanded": 146,
+      "astar_man_expanded": 50,
+      "astar_ow_expanded": 48
     },
     {
       "difficulty": "hard",
@@ -1092,13 +1092,13 @@
         13,
         8
       ],
-      "ucs_cost": 27.0,
-      "astar_man_cost": 27.0,
-      "astar_ow_cost": 27.0,
-      "bfs_expanded": 154,
-      "ucs_expanded": 154,
-      "astar_man_expanded": 100,
-      "astar_ow_expanded": 100
+      "ucs_cost": 13.0,
+      "astar_man_cost": 13.0,
+      "astar_ow_cost": 13.0,
+      "bfs_expanded": 81,
+      "ucs_expanded": 81,
+      "astar_man_expanded": 19,
+      "astar_ow_expanded": 13
     },
     {
       "difficulty": "hard",
@@ -1114,8 +1114,8 @@
       "ucs_cost": 15.0,
       "astar_man_cost": 15.0,
       "astar_ow_cost": 15.0,
-      "bfs_expanded": 122,
-      "ucs_expanded": 122,
+      "bfs_expanded": 146,
+      "ucs_expanded": 146,
       "astar_man_expanded": 38,
       "astar_ow_expanded": 38
     },
@@ -1133,8 +1133,8 @@
       "ucs_cost": 16.0,
       "astar_man_cost": 16.0,
       "astar_ow_cost": 16.0,
-      "bfs_expanded": 144,
-      "ucs_expanded": 144,
+      "bfs_expanded": 149,
+      "ucs_expanded": 149,
       "astar_man_expanded": 51,
       "astar_ow_expanded": 50
     },
@@ -1168,13 +1168,13 @@
         4,
         12
       ],
-      "ucs_cost": 24.0,
-      "astar_man_cost": 24.0,
-      "astar_ow_cost": 24.0,
-      "bfs_expanded": 113,
-      "ucs_expanded": 113,
-      "astar_man_expanded": 50,
-      "astar_ow_expanded": 50
+      "ucs_cost": 22.0,
+      "astar_man_cost": 22.0,
+      "astar_ow_cost": 22.0,
+      "bfs_expanded": 116,
+      "ucs_expanded": 116,
+      "astar_man_expanded": 42,
+      "astar_ow_expanded": 42
     },
     {
       "difficulty": "hard",
@@ -1209,8 +1209,8 @@
       "ucs_cost": 13.0,
       "astar_man_cost": 13.0,
       "astar_ow_cost": 13.0,
-      "bfs_expanded": 105,
-      "ucs_expanded": 105,
+      "bfs_expanded": 108,
+      "ucs_expanded": 108,
       "astar_man_expanded": 37,
       "astar_ow_expanded": 37
     }

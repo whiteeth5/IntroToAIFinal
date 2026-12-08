@@ -50,8 +50,10 @@ def build_warehouse(difficulty: str = "easy", rows: int = 15, cols: int = 15) ->
             if (r + c) % 4 != 0:
                 blocked.add((r, c))
 
-    # One-way northbound aisle on column 2
-    for r in range(rows - 1, 0, -1):
+    # One-way northbound aisle on column 2, through the shelving rows only
+    # (rows 2 .. rows-3). The top and bottom cross-aisles stay two-way so the
+    # dock and packing station are not cut off from the shelves.
+    for r in range(rows - 3, 2, -1):
         src, dst = (r, 2), (r - 1, 2)
         if src not in blocked and dst not in blocked:
             one_way[src] = dst

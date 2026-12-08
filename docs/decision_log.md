@@ -107,4 +107,16 @@ Format: decision · alternatives considered · evidence for the choice.
   Scoring a blocked route as clear-route distance + 5 (wait cost) makes the drone
   move every step under both minimax and expectimax. The integration results are
   unchanged. A regression test is in `tests/test_integration.py`. Shortening the
-  one-way column is still open as a layout decision.
+  one-way column was done next (entry 11).
+
+## 11. One-way aisle only through the shelving rows (Partners A and B)
+
+- **Alternatives:** keep column 2 one-way for the full grid height; remove the one-way aisle.
+- **Evidence:** the full-height version blocked every east–west crossing of column 2
+  except row 0, so the dock and packing station (bottom-left) reached the shelves
+  only by a ~30-cell detour. Integration (MDP, expectimax) delivered 2/5/3 orders
+  on time and left 0/4/5 undelivered on easy/medium/hard. With the aisle limited to
+  rows 2–12 (bottom and top cross-aisles two-way) it delivers 8/6/7 on time and
+  nothing undelivered; net utility goes from 174/222/253 to 235/324/367. The search
+  experiment still shows the point of the aisle: all algorithms find the same
+  optimal costs, and A* with the one-way-aware heuristic expands the fewest nodes.

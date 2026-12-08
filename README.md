@@ -197,20 +197,24 @@ Results on the difficulty seeds (`results/integration/`, MDP policy, expectimax)
 
 | Seed | Net utility | On time | Late | Undelivered | Battery deaths | Game-tree calls |
 |---|---|---|---|---|---|---|
-| easy (11) | 174 | 2 | 6 | 0 | 0 | 3 |
-| medium (22) | 222 | 5 | 3 | 4 | 0 | 11 |
-| hard (33) | 253 | 3 | 7 | 5 | 0 | 8 |
+| easy (11) | 235 | 8 | 0 | 0 | 0 | 1 |
+| medium (22) | 324 | 6 | 6 | 0 | 0 | 7 |
+| hard (33) | 367 | 7 | 8 | 0 | 0 | 9 |
 
-The Q-learning policy gives identical runs with expectimax; with alpha-beta it
-needed one safety override (an EMPTY-battery state it rarely saw in training).
-Inspection over 10 seeds per difficulty: the VPI gate earns $19.68 / $16.25 /
-$16.98 per package vs $15.00 / $11.82 / $11.49 for always inspecting; never
-inspecting is close ($18.08 / $16.20 / $17.48) because few packages are
+Every order is delivered on every seed, with no battery deaths and no safety
+overrides. The Q-learning policy scores 240 / 324 / 362 with expectimax. With
+alpha-beta the drone plays more cautiously around congestion (medium 239, hard 360),
+because it assumes congestion appears at the worst cell.
+Inspection over 10 seeds per difficulty: the VPI gate earns $14.75 / $17.29 /
+$17.18 per package vs $11.12 / $13.33 / $13.13 for always inspecting; never
+inspecting is close ($13.50 / $17.46 / $16.29) because few packages are
 suspicious. Plots: `integration.png`. Full per-turn event logs: `logs/`.
 
-Most orders are late because of the layout: the one-way column 2 runs the full
-height of the grid, so the dock and packing station (bottom-left) connect to the
-shelves only through row 0, and every trip is about 30 cells each way.
+Layout note: the one-way northbound aisle (column 2) covers the shelving rows
+only (rows 2–12). It first ran the full grid height, which cut the dock and
+packing station off from the shelves except through row 0: trips were about
+30 cells each way, most orders were late and 9 were never delivered
+(decision log entry 11).
 
 ## Visualization (Day 7): live Pygame view
 
