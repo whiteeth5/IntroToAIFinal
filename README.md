@@ -13,13 +13,14 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-## Reproduce the MDP results (fixed, deterministic)
+## Reproduce the results (fixed, deterministic)
 
 ```bash
 python -m scripts.run_mdp          # solve, compare VI/PI, export, sensitivity -> results/mdp/
 python -m scripts.run_rl           # Q-learning, 2 strategies x 10 seeds (~25 s) -> results/rl/
 python -m scripts.run_bayes        # Bayes' net, VE vs enumeration, VPI sweep -> results/bayes/
 python -m scripts.run_integration  # all five components, easy/medium/hard seeds (~10 s) -> results/integration/
+python -m scripts.run_warehouse_sim  # Partner A's demo: CSP + UCS/A* + game tree, 6 steps (medium) -> results/sim/
 python -m pytest tests -q          # unit tests
 ```
 
