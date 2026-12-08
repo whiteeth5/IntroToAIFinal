@@ -3,7 +3,7 @@ from __future__ import annotations
 from collections import defaultdict
 import json
 from pathlib import Path
-from typing import Dict, List
+from typing import Dict, List, Optional
 
 from search.grid_search import (
     WarehouseLayout,
@@ -14,6 +14,7 @@ from search.grid_search import (
     h_one_way_aware,
     ucs_search,
 )
+from shared.config import get
 from shared.logging_hooks import EventLogger
 from shared.schemas import Cell, DIFFICULTY_SEEDS, make_rng
 
@@ -47,7 +48,9 @@ def check_path_consistency(layout: WarehouseLayout, path: List[Cell], goal: Cell
     return True
 
 
-def run_experiments(trials_per_difficulty: int = 20, out_dir: str = "results/search") -> dict:
+def run_experiments(trials_per_difficulty: Optional[int] = None, out_dir: str = "results/search") -> dict:
+    if trials_per_difficulty is None:
+        trials_per_difficulty = get("search.trials_per_difficulty")
     out_path = Path(out_dir)
     out_path.mkdir(parents=True, exist_ok=True)
     logger = EventLogger(out_path / "search_events.jsonl")
@@ -154,5 +157,5 @@ def run_experiments(trials_per_difficulty: int = 20, out_dir: str = "results/sea
 
 
 if __name__ == "__main__":
-    results = run_experiments(trials_per_difficulty=20)
+    results = run_experiments()
     print(json.dumps(results, indent=2))

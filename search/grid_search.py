@@ -6,6 +6,7 @@ import heapq
 import time
 from typing import Callable, Dict, List, Optional, Set, Tuple
 
+from shared.config import get
 from shared.logging_hooks import EventLogger, NULL_LOGGER
 from shared.schemas import Cell, DIFFICULTY_SEEDS, Order, WorldState, make_rng
 
@@ -38,7 +39,10 @@ class WarehouseLayout:
         return [p for p in candidates if self.in_bounds(p) and p not in blocked]
 
 
-def build_warehouse(difficulty: str = "easy", rows: int = 15, cols: int = 15) -> WarehouseLayout:
+def build_warehouse(difficulty: str = "easy", rows: Optional[int] = None,
+                    cols: Optional[int] = None) -> WarehouseLayout:
+    rows = get("grid.rows") if rows is None else rows
+    cols = get("grid.cols") if cols is None else cols
     seed = DIFFICULTY_SEEDS.get(difficulty, 11)
     rng = make_rng(seed)
 
@@ -61,7 +65,8 @@ def build_warehouse(difficulty: str = "easy", rows: int = 15, cols: int = 15) ->
     blocked.discard(packing)
     blocked.discard(dock)
 
-    extra_blocks = {"easy": 2, "medium": 6, "hard": 12}.get(difficulty, 2)
+    extra = get("grid.extra_blocks")
+    extra_blocks = extra.get(difficulty, extra["easy"])
     for _ in range(extra_blocks):
         cand: Cell = (int(rng.integers(1, rows - 1)), int(rng.integers(3, cols - 1)))
         if cand not in (packing, dock) and cand not in one_way:

@@ -21,6 +21,7 @@ from bayes.network import B, C, D, M, R, W, CPTs, sample_evidence
 from csp.tote_csp import TotePackingCSP, ToteSlot
 from game.warehouse_games import WarehouseGameSolver
 from search.grid_search import astar_search
+from shared.config import config_defaults, get
 from shared.logging_hooks import EventLogger, NULL_LOGGER
 from shared.schemas import DIFFICULTY_SEEDS, Action, Battery, Cell, Order, make_rng
 
@@ -28,13 +29,14 @@ from .partner_b import (HighLevelPolicy, JamBelief, congestion_level, decide_pac
                         to_mdp_state)
 from .world import World, WorldConfig, shelf_cells
 
-# rewards (same scale as the MDP)
-ON_TIME_REWARD = 10.0
-LATE_REWARD = 4.0
-BATTERY_DIED_PENALTY = 25.0
+# rewards (same scale as the MDP), from config.toml [sim.rewards]
+ON_TIME_REWARD = get("sim.rewards.on_time")
+LATE_REWARD = get("sim.rewards.late")
+BATTERY_DIED_PENALTY = get("sim.rewards.battery_died_penalty")
 
 
 @dataclass
+@config_defaults("sim.run")   # values: config.toml [sim.run]
 class RunConfig:
     difficulty: str = "easy"
     policy: str = "mdp"            # "mdp" | "q"
@@ -78,7 +80,8 @@ class RunResult:
     runtime_s: float = 0.0
 
 
-TOTE_SLOTS = [ToteSlot(f"T{i}", "drone-1", 20.0, 4) for i in range(1, 6)]
+TOTE_SLOTS = [ToteSlot(f"T{i}", "drone-1", get("sim.agent.tote_max_weight"), get("sim.agent.tote_max_items"))
+              for i in range(1, get("sim.agent.totes") + 1)]
 
 
 def solve_totes(world: World, logger: EventLogger, res: RunResult) -> Dict[int, str]:

@@ -25,12 +25,39 @@ python -m scripts.visualize        # live Pygame view of the agent (see Visualiz
 python -m pytest tests -q          # unit tests
 ```
 
+## Changing values (config.toml)
+
+Every tunable number lives in [`config.toml`](config.toml) at the project root,
+with a comment on each value. Edit it and re-run the script; no code changes needed.
+The shipped values are the ones behind `results/`.
+
+| Section | Controls |
+|---|---|
+| `[seeds]`, `[grid]` | difficulty seeds (11 / 22 / 33), grid size, extra obstacles per difficulty |
+| `[mdp]` | discount `gamma`, transition probabilities (arrival, congestion, pick success, battery drain, charging), rewards and penalties |
+| `[mdp.solver]`, `[mdp.sensitivity]` | VI stopping threshold `theta`; which parameters and values the sensitivity study sweeps |
+| `[rl]`, `[rl.epsilon_decay]`, `[rl.optimistic]` | seeds, episodes, steps, learning-rate exponent, exploration settings for both strategies |
+| `[bayes.cpts]`, `[bayes.utilities]` | every CPT entry; ship / discard utilities and the camera downtime cost |
+| `[sim.world]`, `[sim.run]`, `[sim.rewards]`, `[sim.agent]` | integrated simulator: horizon, battery, orders and congestion per difficulty, default policy / game / inspection, rewards, totes |
+| `[integration]`, `[search]`, `[warehouse_sim]` | experiment sizes for the remaining scripts |
+
+To try a variant without editing the main file, put only the changed keys in another
+file and point `WAREHOUSE_CONFIG` at it (a misspelled key is an error):
+
+```bash
+printf '[mdp]\ngamma = 0.9\n' > high_discount.toml
+WAREHOUSE_CONFIG=high_discount.toml python -m scripts.run_mdp --out results/mdp_gamma09
+```
+
+Command-line flags such as `--episodes` still override the file for one run.
+
 ## Layout
 
 | Path | Owner | What |
 |---|---|---|
 | `shared/schemas.py` | both | Shared `State`, `Action`, `WorldState`, `Order` schemas; seed convention; bucket mapping |
 | `shared/logging_hooks.py` | both | JSON-lines event format the visualization reads |
+| `config.toml`, `shared/config.py` | both | Every tunable value, and its loader (see "Changing values") |
 | `mdp/core.py` | B | Generic `TabularMDP` (`T(s,a) -> [(p, s')]`, `R(s,a,s')`) + sanity validation |
 | `mdp/warehouse.py` | B | Option 4 robot-management MDP (72 states) and its parameters |
 | `mdp/solvers.py` | B | Value Iteration (per-sweep history) and Policy Iteration (linear or iterative evaluation) |

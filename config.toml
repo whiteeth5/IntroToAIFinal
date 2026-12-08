@@ -1,0 +1,158 @@
+# Central config: every tunable number in the project, in one place.
+#
+# Edit a value here and re-run the script; no code changes needed.
+# The values below are the ones used for the results in results/ and the report.
+#
+# Use a different file without touching this one:
+#     WAREHOUSE_CONFIG=my_experiment.toml python -m scripts.run_mdp
+# A custom file only needs the keys you want to change; anything left out keeps
+# the value from this file. A misspelled key is an error, so a typo can't be
+# silently ignored.
+#
+# Command-line flags (e.g. `python -m scripts.run_rl --episodes 1000`) still win
+# over this file for that one run.
+
+# ---------------------------------------------------------------------------
+# Seeds and the warehouse grid (shared by every component)
+# ---------------------------------------------------------------------------
+[seeds]
+easy = 11            # difficulty seeds for integrated runs (brief, Section 3)
+medium = 22
+hard = 33
+
+[grid]
+rows = 15
+cols = 15
+extra_blocks = { easy = 2, medium = 6, hard = 12 }   # random extra obstacles per difficulty
+
+# ---------------------------------------------------------------------------
+# Component 3: MDP (mdp/warehouse.py, scripts/run_mdp.py)
+# ---------------------------------------------------------------------------
+[mdp]
+gamma = 0.95                  # discount factor
+# dynamics ("noise")
+p_arrival = 0.35              # a new order arrives this step
+p_congest = 0.20              # LOW -> HIGH congestion
+p_clear = 0.40                # HIGH -> LOW congestion
+pick_success_dock = 0.30      # chance a PICK finishes an order, by zone
+pick_success_transit = 0.60
+pick_success_pick = 0.90
+congestion_factor = 0.60      # success multiplier when aisles are congested
+drain_pick = 0.60             # chance a PICK drops battery one level
+drain_pick_congested = 0.80
+drain_reposition = 0.40
+drain_wait = 0.05
+charge_rate = 0.90            # chance RECHARGE at the dock adds one level
+# rewards
+order_reward = 10.0           # order delivered on time
+late_order_reward = 4.0       # delivered while the queue was LONG (late)
+backlog_cost = 1.0            # per queue level per step (idle orders)
+move_cost = 0.5               # energy/time of PICK or REPOSITION
+recharge_cost = 0.5           # dock time while charging
+battery_died_penalty = 25.0   # battery hits EMPTY away from the dock
+
+[mdp.solver]
+theta = 1e-6                  # Value Iteration stops when max|dV| < theta
+
+[mdp.sensitivity]             # values swept by scripts/run_mdp.py
+gamma = [0.5, 0.8, 0.9, 0.95, 0.99]
+drain_pick = [0.3, 0.45, 0.6, 0.75, 0.9]
+order_reward = [5.0, 10.0, 20.0, 40.0]
+battery_died_penalty = [0.0, 5.0, 25.0, 50.0]
+
+# ---------------------------------------------------------------------------
+# Component 4: Q-learning (rl/qlearning.py, scripts/run_rl.py)
+# ---------------------------------------------------------------------------
+[rl]
+seeds = 10                    # independent runs per strategy
+episodes = 3000               # training episodes per run
+steps = 50                    # steps per episode
+alpha_power = 0.6             # learning rate alpha = 1 / N(s,a)^alpha_power
+agent_seed_offset = 10000     # agent RNG seed = offset + run seed (env uses the run seed)
+eval_every = 100              # evaluate the greedy policy every N episodes (plots only)
+min_visits = 100              # a state counts as "visited" after this many updates
+near_tol = 0.01               # "near-optimal" if Q*(s,a) >= V*(s) - near_tol
+
+[rl.epsilon_decay]            # strategy A
+start = 1.0
+end = 0.05
+decay_frac = 0.7              # reaches `end` after this fraction of training
+q_init = 0.0
+
+[rl.optimistic]               # strategy B
+q_init = 20.0
+eps = 0.05
+
+# ---------------------------------------------------------------------------
+# Component 5: Bayes' net + VPI (bayes/network.py, bayes/decision.py)
+# ---------------------------------------------------------------------------
+[bayes.cpts]                  # P(node = True | parents)
+p_rough = 0.30
+p_damage_rough = 0.15
+p_damage_smooth = 0.03
+p_jam_low_congestion = 0.05
+p_jam_high_congestion = 0.20
+p_weight_dev = [0.05, 0.40, 0.80, 0.90]   # (Damaged, Jam) = (F,F), (F,T), (T,F), (T,T)
+p_barcode_fail_damaged = 0.40
+p_barcode_fail_ok = 0.05
+p_motor_hot_jam = 0.80
+p_motor_hot_ok = 0.10
+camera_sensitivity = 0.95     # P(camera flags | damaged)
+camera_specificity = 0.98     # P(no flag | not damaged)
+
+[bayes.utilities]             # dollars
+ship_ok = 20.0
+ship_damaged = -60.0
+discard_ok = -30.0
+discard_damaged = -5.0
+downtime_cost = 5.0           # pausing the line for the camera
+
+# ---------------------------------------------------------------------------
+# Integrated simulation (sim/, scripts/run_integration.py, scripts/visualize.py)
+# ---------------------------------------------------------------------------
+[sim.world]
+horizon = 300                 # turns per episode
+battery_capacity = 6.0        # kWh
+move_drain = 0.05             # kWh per cell moved
+idle_drain = 0.01             # kWh per turn standing still
+charge_rate = 0.60            # kWh per turn at the dock
+# per-difficulty settings: [easy, medium, hard]
+n_orders = [8, 12, 15]
+n_bursts = [3, 4, 5]
+deadline_slack = [[90, 150], [70, 130], [55, 110]]
+p_congest = [0.10, 0.20, 0.30]   # chance a new cell congests per turn
+p_clear = 0.25                # chance each congested cell clears per turn
+max_congested = 4
+
+[sim.run]                     # defaults for each integrated run
+policy = "mdp"                # "mdp" | "q"
+inspection = "vpi"            # "vpi" | "never" | "always"
+downtime_cost = 5.0
+game = "expectimax"           # "expectimax" | "alphabeta"
+game_depth = 2
+game_radius = 2               # use the game tree when congestion is this close
+
+[sim.rewards]                 # same scale as the MDP
+on_time = 10.0
+late = 4.0
+battery_died_penalty = 25.0
+
+[sim.agent]
+congestion_high_cells = 2     # this many congested cells counts as HIGH congestion
+q_policy_episodes = 3000      # training episodes for the integrated Q-learning policy
+totes = 5                     # tote slots the CSP packs into
+tote_max_weight = 20.0
+tote_max_items = 4
+
+[integration]
+extra_seeds = 10              # seeds per difficulty in the inspection experiment
+
+# ---------------------------------------------------------------------------
+# Partner A's experiments (scripts/run_search_experiments.py, run_warehouse_sim.py)
+# ---------------------------------------------------------------------------
+[search]
+trials_per_difficulty = 20
+
+[warehouse_sim]
+difficulty = "medium"
+steps = 6

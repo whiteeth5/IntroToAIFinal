@@ -20,7 +20,10 @@ from typing import Tuple
 # its own numpy Generator with make_rng(seed). Never use the global RNG.
 # Difficulty seeds for integrated runs (brief, Section 3):
 # ---------------------------------------------------------------------------
-DIFFICULTY_SEEDS = {"easy": 11, "medium": 22, "hard": 33}
+# Values live in config.toml [seeds] (defaults: easy 11, medium 22, hard 33).
+from shared.config import get as _cfg
+
+DIFFICULTY_SEEDS = dict(_cfg("seeds"))
 
 
 def make_rng(seed: int):
