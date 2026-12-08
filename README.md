@@ -19,6 +19,7 @@ pip install -r requirements.txt
 python -m scripts.run_mdp          # solve, compare VI/PI, export, sensitivity -> results/mdp/
 python -m scripts.run_rl           # Q-learning, 2 strategies x 10 seeds (~25 s) -> results/rl/
 python -m scripts.run_bayes        # Bayes' net, VE vs enumeration, VPI sweep -> results/bayes/
+python -m scripts.run_integration  # all five components, easy/medium/hard seeds (~10 s) -> results/integration/
 python -m pytest tests -q          # unit tests
 ```
 
@@ -39,9 +40,13 @@ python -m pytest tests -q          # unit tests
 | `bayes/factors.py` | B | Factors, Variable Elimination (min-degree order), brute-force enumeration |
 | `bayes/network.py` | B | 6-node package-quality Bayes' net + camera node, CPTs, evidence sampler |
 | `bayes/decision.py` | B | Ship/discard/inspect decision network, VPI, `should_inspect()` gate |
+| `sim/world.py` | B | Simulator on Partner A's grid: seeded order bursts, congestion, battery |
+| `sim/partner_b.py` | B | WorldState → MDP state, MDP/Q policy, per-turn jam belief, VPI package gate |
+| `sim/episode.py` | both | The integrated episode loop calling all five components |
 | `tests/test_mdp.py` | B | Row sums, VI == PI, hand-solved MDPs, env sampling |
 | `tests/test_rl.py` | B | Learner never imports the model, solves a hand MDP, reproducible |
 | `tests/test_bayes.py` | B | CPT rows, VE == enumeration, explaining away, VPI ≥ 0 and edge cases |
+| `tests/test_integration.py` | B | Every run uses all five components; reproducible; no battery deaths |
 | `docs/decision_log.md` | both | Design decisions (8 needed) |
 
 ## Component 3: the MDP
@@ -160,6 +165,46 @@ Inspection stops being worthwhile when downtime cost exceeds VPI
 (`results/bayes/vpi_sweep.png`). The main loop calls
 `bayes.decision.should_inspect(evidence, downtime_cost)`, and
 `bayes.network.sample_evidence(rng, congestion_high=...)` produces seeded readings.
+
+## Integration (Days 5–6)
+
+`sim/episode.py` runs one episode loop (300 turns, one drone, Partner A's 15×15
+grid for the difficulty). Each turn the agent:
+
+1. **Updates beliefs:** a motor-temperature reading → P(ConveyorJam) by VE.
+2. **Solves the assignment subproblem:** when orders arrive, Partner A's CSP packs
+   every pending order into totes (5 totes, 20 kg, 4 items, fragile/heavy rule).
+   Partner A's CSP treats `deadline` as a time budget from now, so the loop passes
+   deadlines as time remaining and leaves out orders that can no longer make it.
+3. **Selects a high-level action** from the MDP (or Q-learning) policy on the
+   bucketed state. The policy is re-queried only at decision points: the action
+   finished, or the battery or queue bucket changed. Without this the drone
+   oscillated between PICK and RECHARGE whenever congestion flickered.
+4. **Plans movement with A\*** to that action's target: the next item in the
+   current tote (one trip fetches one tote, up to 4 orders), the packing station,
+   the dock, or the pick area.
+5. **Reacts through the game tree** (expectimax, or alpha-beta with `game="alphabeta"`)
+   when a congested cell is within 2 cells.
+6. **Decides via VPI** for each delivered package: inspect only when VPI > downtime cost.
+
+Results on the difficulty seeds (`results/integration/`, MDP policy, expectimax):
+
+| Seed | Net utility | On time | Late | Undelivered | Battery deaths | Game-tree calls |
+|---|---|---|---|---|---|---|
+| easy (11) | 174 | 2 | 6 | 0 | 0 | 3 |
+| medium (22) | 222 | 5 | 3 | 4 | 0 | 11 |
+| hard (33) | 253 | 3 | 7 | 5 | 0 | 8 |
+
+The Q-learning policy gives identical runs with expectimax; with alpha-beta it
+needed one safety override (an EMPTY-battery state it rarely saw in training).
+Inspection over 10 seeds per difficulty: the VPI gate earns $19.68 / $16.25 /
+$16.98 per package vs $15.00 / $11.82 / $11.49 for always inspecting; never
+inspecting is close ($18.08 / $16.20 / $17.48) because few packages are
+suspicious. Plots: `integration.png`. Full per-turn event logs: `logs/`.
+
+Most orders are late because of the layout: the one-way column 2 runs the full
+height of the grid, so the dock and packing station (bottom-left) connect to the
+shelves only through row 0, and every trip is about 30 cells each way.
 
 ## Schema sign-off
 

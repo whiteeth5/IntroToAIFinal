@@ -86,3 +86,14 @@ Format: decision · alternatives considered · evidence for the choice.
   perfect camera makes VPI trivial, and a test checks VPI = 0 when the camera is pure noise.
   VPI(Camera) is $2.51 with no evidence but $18.23 after a barcode failure and $23.35 after a
   scale deviation, so with the default $5 downtime the robot inspects only suspicious packages.
+
+## 9. Integration: re-decide only at decision points; one tote per trip (Partner B)
+
+- **Alternatives:** query the MDP policy every turn; fetch one order per trip.
+- **Evidence:** querying every turn made the drone turn back mid-aisle whenever
+  congestion flickered between LOW and HIGH (B2-T-Q2-C1 → RECHARGE, B2-T-Q2-C0 → PICK).
+  Re-deciding only when the action finishes or the battery or queue bucket changes
+  removed the oscillation; while charging at the dock it also waits until the battery
+  is full, so it does not leave at 71% and turn straight back.
+  Fetching a whole CSP tote per trip uses the CSP's output and cut the number of
+  ~60-cell round trips; one order per trip delivered only 4 orders in 300 turns.
